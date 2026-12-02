@@ -1,0 +1,28 @@
+# Static analysis rules for Duo.
+# Strict lint set from very_good_analysis (listed in the project's tech stack).
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    # Generated code is not hand-written and is excluded from lint rules.
+    - "**/*.g.dart"
+    - "lib/core/localization/generated/**"
+    - web/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Pending decision: Flutter 3.50 deprecates package:flutter/material.dart
+    # in favor of package:material_ui, which is not yet in the stack.
+    # Remove this once that decision is made (see the README).
+    deprecated_member_use: ignore
+    migrate_design_widgets: ignore
+
+linter:
+  rules:
+    # The project uses explicit class names in constructors (`const Foo(...)`).
+    unnecessary_type_name_in_constructor: false

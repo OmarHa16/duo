@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appName": "loveCo-op",
+  "@appName": {
+    "description": "The app's display name shown on the splash screen and OS launcher."
+  },
+  "splashTagline": "Closer, even apart.",
+  "@splashTagline": {
+    "description": "Short tagline shown under the logo on the splash screen."
+  },
+  "devBadge": "DEV",
+  "@devBadge": {
+    "description": "Small badge shown only in the development flavor."
+  }
+}
