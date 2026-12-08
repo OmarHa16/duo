@@ -372,5 +372,61 @@
   "sameBrainCardCaption": "Same Brain, made in Duo",
   "sameBrainErrorExpired": "The lobby closed after five minutes. Send a new invite.",
   "sameBrainErrorBusy": "A round is already in progress.",
-  "sameBrainErrorGeneric": "Something went wrong. Please try again."
+  "sameBrainErrorGeneric": "Something went wrong. Please try again.",
+  "locationTitle": "Location",
+  "locationAddPlace": "Add place",
+  "locationEditPlace": "Edit place",
+  "locationPartnerLabel": "Your partner",
+  "locationYou": "You",
+  "locationSharingTitle": "Share my location",
+  "locationSharingOn": "Your partner can see you live.",
+  "locationSharingOff": "Your partner can't see you right now.",
+  "locationPartnerPaused": "Paused. Your partner has stopped sharing.",
+  "locationPartnerWaiting": "Waiting for your partner's location",
+  "locationDistanceMeters": "{value} m away",
+  "@locationDistanceMeters": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "locationDistanceKilometers": "{value} km away",
+  "@locationDistanceKilometers": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "locationDistanceUnknown": "Turn on sharing to see the distance",
+  "locationPermissionDenied": "Location permission is off. Allow it to share your location.",
+  "locationPermissionForever": "Location is blocked for Duo. Allow it in system settings.",
+  "locationServiceOff": "Turn on location services on this device to share.",
+  "locationTryAgain": "Try again",
+  "locationOpenSettings": "Open settings",
+  "locationPlacesTitle": "Saved places",
+  "locationNoPlaces": "No saved places yet. Add your first one.",
+  "locationPlaceName": "Name",
+  "locationPlaceCategory": "Category",
+  "locationCategoryFavorite": "Favorite",
+  "locationCategoryLove": "Love",
+  "locationCategoryHome": "Home",
+  "locationCategoryWantToGo": "Want to go",
+  "locationSavePlace": "Save",
+  "locationDeletePlace": "Delete",
+  "locationDeleteTitle": "Delete this place?",
+  "locationDeleteBody": "It will be removed for both of you.",
+  "locationCancel": "Cancel",
+  "locationNameEmpty": "Enter a name for this place",
+  "locationNameTooLong": "Keep the name to {max} characters or fewer",
+  "@locationNameTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNoCurrentFix": "Could not read your location. Try again when you have a signal.",
+  "locationSaveFailed": "Could not save. Check your connection and try again."
 }

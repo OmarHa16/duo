@@ -7,6 +7,7 @@ import 'package:duo/features/games/presentation/story_builder_screen.dart';
 import 'package:duo/features/games/presentation/two_truths_screen.dart';
 import 'package:duo/features/games/presentation/would_you_rather_screen.dart';
 import 'package:duo/features/home/presentation/home_screen.dart';
+import 'package:duo/features/location/presentation/location_screen.dart';
 import 'package:duo/features/onboarding/onboarding_screen.dart';
 import 'package:duo/features/pairing/pairing_screen.dart';
 import 'package:duo/features/settings/settings_screen.dart';
@@ -52,6 +53,9 @@ abstract final class AppRoutes {
 
   /// Same Brain lobby and round.
   static const String sameBrain = '/games/same-brain';
+
+  /// Location tracker: saved places and partner pin (spec §5, always free).
+  static const String location = '/location';
 }
 
 /// Where a session should land once the splash is done.
@@ -86,6 +90,7 @@ String? redirectFor({
           AppRoutes.twoTruths,
           AppRoutes.storyBuilder,
           AppRoutes.sameBrain,
+          AppRoutes.location,
         }
       : {target};
   return allowed.contains(location) ? null : target;
@@ -168,6 +173,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.sameBrain,
         name: 'sameBrain',
         builder: (context, state) => const SameBrainScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.location,
+        name: 'location',
+        builder: (context, state) => const LocationScreen(),
       ),
     ],
   );

@@ -659,4 +659,122 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sameBrainErrorGeneric => 'कुछ गलत हो गया। फिर से कोशिश करें।';
+
+  @override
+  String get locationTitle => 'स्थान';
+
+  @override
+  String get locationAddPlace => 'जगह जोड़ें';
+
+  @override
+  String get locationEditPlace => 'जगह बदलें';
+
+  @override
+  String get locationPartnerLabel => 'आपका साथी';
+
+  @override
+  String get locationYou => 'आप';
+
+  @override
+  String get locationSharingTitle => 'मेरी लोकेशन साझा करें';
+
+  @override
+  String get locationSharingOn => 'आपका साथी आपको लाइव देख सकता है।';
+
+  @override
+  String get locationSharingOff => 'आपका साथी अभी आपको नहीं देख सकता।';
+
+  @override
+  String get locationPartnerPaused =>
+      'रुका हुआ है। आपके साथी ने साझा करना बंद कर दिया है।';
+
+  @override
+  String get locationPartnerWaiting => 'आपके साथी की लोकेशन का इंतज़ार है';
+
+  @override
+  String locationDistanceMeters(String value) {
+    return '$value मीटर दूर';
+  }
+
+  @override
+  String locationDistanceKilometers(String value) {
+    return '$value किमी दूर';
+  }
+
+  @override
+  String get locationDistanceUnknown => 'दूरी देखने के लिए साझा करना चालू करें';
+
+  @override
+  String get locationPermissionDenied =>
+      'लोकेशन की अनुमति बंद है। अपनी लोकेशन साझा करने के लिए इसे अनुमति दें।';
+
+  @override
+  String get locationPermissionForever =>
+      'Duo के लिए लोकेशन ब्लॉक है। सिस्टम सेटिंग्स में इसे अनुमति दें।';
+
+  @override
+  String get locationServiceOff =>
+      'साझा करने के लिए इस डिवाइस पर लोकेशन सेवाएँ चालू करें।';
+
+  @override
+  String get locationTryAgain => 'फिर से कोशिश करें';
+
+  @override
+  String get locationOpenSettings => 'सेटिंग्स खोलें';
+
+  @override
+  String get locationPlacesTitle => 'सहेजी गई जगहें';
+
+  @override
+  String get locationNoPlaces =>
+      'अभी कोई जगह सहेजी नहीं गई है। पहली जगह जोड़ें।';
+
+  @override
+  String get locationPlaceName => 'नाम';
+
+  @override
+  String get locationPlaceCategory => 'श्रेणी';
+
+  @override
+  String get locationCategoryFavorite => 'पसंदीदा';
+
+  @override
+  String get locationCategoryLove => 'प्यार';
+
+  @override
+  String get locationCategoryHome => 'घर';
+
+  @override
+  String get locationCategoryWantToGo => 'जाना है';
+
+  @override
+  String get locationSavePlace => 'सहेजें';
+
+  @override
+  String get locationDeletePlace => 'हटाएँ';
+
+  @override
+  String get locationDeleteTitle => 'यह जगह हटाएँ?';
+
+  @override
+  String get locationDeleteBody => 'यह आप दोनों के लिए हटा दी जाएगी।';
+
+  @override
+  String get locationCancel => 'रद्द करें';
+
+  @override
+  String get locationNameEmpty => 'इस जगह का नाम लिखें';
+
+  @override
+  String locationNameTooLong(String max) {
+    return 'नाम $max अक्षरों या उससे कम रखें';
+  }
+
+  @override
+  String get locationNoCurrentFix =>
+      'आपकी लोकेशन नहीं पढ़ी जा सकी। सिग्नल होने पर फिर कोशिश करें।';
+
+  @override
+  String get locationSaveFailed =>
+      'सहेजा नहीं जा सका। अपना कनेक्शन जांचें और फिर कोशिश करें।';
 }

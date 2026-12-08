@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:duo/app.dart';
 import 'package:duo/core/config/app_config.dart';
 import 'package:duo/core/config/env.dart';
@@ -8,6 +9,8 @@ import 'package:duo/features/auth/data/firebase_duo_backend.dart';
 import 'package:duo/features/games/application/games_providers.dart';
 import 'package:duo/features/games/data/firebase_games_backend.dart';
 import 'package:duo/features/games/data/firebase_same_brain_backend.dart';
+import 'package:duo/features/location/application/location_providers.dart';
+import 'package:duo/features/location/data/firebase_location_backend.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -40,6 +43,9 @@ Future<void> bootstrap(AppConfig config) async {
       ),
       sameBrainBackendProvider.overrideWithValue(
         FirebaseSameBrainBackend(region: backendRegion),
+      ),
+      locationBackendProvider.overrideWithValue(
+        FirebaseLocationBackend(firestore: FirebaseFirestore.instance),
       ),
     ],
   );

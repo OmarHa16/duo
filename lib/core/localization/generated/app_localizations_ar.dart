@@ -657,4 +657,119 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sameBrainErrorGeneric => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get locationTitle => 'الموقع';
+
+  @override
+  String get locationAddPlace => 'إضافة مكان';
+
+  @override
+  String get locationEditPlace => 'تعديل المكان';
+
+  @override
+  String get locationPartnerLabel => 'شريكك';
+
+  @override
+  String get locationYou => 'أنت';
+
+  @override
+  String get locationSharingTitle => 'مشاركة موقعي';
+
+  @override
+  String get locationSharingOn => 'يمكن لشريكك رؤيتك مباشرةً.';
+
+  @override
+  String get locationSharingOff => 'لا يستطيع شريكك رؤيتك الآن.';
+
+  @override
+  String get locationPartnerPaused => 'متوقف. أوقف شريكك المشاركة.';
+
+  @override
+  String get locationPartnerWaiting => 'في انتظار موقع شريكك';
+
+  @override
+  String locationDistanceMeters(String value) {
+    return 'على بعد $value م';
+  }
+
+  @override
+  String locationDistanceKilometers(String value) {
+    return 'على بعد $value كم';
+  }
+
+  @override
+  String get locationDistanceUnknown => 'فعّل المشاركة لرؤية المسافة';
+
+  @override
+  String get locationPermissionDenied =>
+      'إذن الموقع متوقف. اسمح به لمشاركة موقعك.';
+
+  @override
+  String get locationPermissionForever =>
+      'الموقع محظور لتطبيق Duo. اسمح به من إعدادات النظام.';
+
+  @override
+  String get locationServiceOff => 'فعّل خدمات الموقع على هذا الجهاز للمشاركة.';
+
+  @override
+  String get locationTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get locationOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get locationPlacesTitle => 'الأماكن المحفوظة';
+
+  @override
+  String get locationNoPlaces => 'لا توجد أماكن محفوظة بعد. أضف أول مكان.';
+
+  @override
+  String get locationPlaceName => 'الاسم';
+
+  @override
+  String get locationPlaceCategory => 'الفئة';
+
+  @override
+  String get locationCategoryFavorite => 'المفضلة';
+
+  @override
+  String get locationCategoryLove => 'الحب';
+
+  @override
+  String get locationCategoryHome => 'المنزل';
+
+  @override
+  String get locationCategoryWantToGo => 'أرغب في زيارته';
+
+  @override
+  String get locationSavePlace => 'حفظ';
+
+  @override
+  String get locationDeletePlace => 'حذف';
+
+  @override
+  String get locationDeleteTitle => 'حذف هذا المكان؟';
+
+  @override
+  String get locationDeleteBody => 'سيُحذف لكما معاً.';
+
+  @override
+  String get locationCancel => 'إلغاء';
+
+  @override
+  String get locationNameEmpty => 'أدخل اسماً لهذا المكان';
+
+  @override
+  String locationNameTooLong(String max) {
+    return 'اجعل الاسم $max حرفاً أو أقل';
+  }
+
+  @override
+  String get locationNoCurrentFix =>
+      'تعذّر تحديد موقعك. حاول مرة أخرى عند توفر الإشارة.';
+
+  @override
+  String get locationSaveFailed =>
+      'تعذّر الحفظ. تحقق من اتصالك وحاول مرة أخرى.';
 }

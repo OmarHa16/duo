@@ -1254,6 +1254,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get sameBrainErrorGeneric;
+
+  /// No description provided for @locationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationTitle;
+
+  /// No description provided for @locationAddPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add place'**
+  String get locationAddPlace;
+
+  /// No description provided for @locationEditPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit place'**
+  String get locationEditPlace;
+
+  /// No description provided for @locationPartnerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner'**
+  String get locationPartnerLabel;
+
+  /// No description provided for @locationYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get locationYou;
+
+  /// No description provided for @locationSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get locationSharingTitle;
+
+  /// No description provided for @locationSharingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner can see you live.'**
+  String get locationSharingOn;
+
+  /// No description provided for @locationSharingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner can\'t see you right now.'**
+  String get locationSharingOff;
+
+  /// No description provided for @locationPartnerPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused. Your partner has stopped sharing.'**
+  String get locationPartnerPaused;
+
+  /// No description provided for @locationPartnerWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner\'s location'**
+  String get locationPartnerWaiting;
+
+  /// No description provided for @locationDistanceMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} m away'**
+  String locationDistanceMeters(String value);
+
+  /// No description provided for @locationDistanceKilometers.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} km away'**
+  String locationDistanceKilometers(String value);
+
+  /// No description provided for @locationDistanceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on sharing to see the distance'**
+  String get locationDistanceUnknown;
+
+  /// No description provided for @locationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is off. Allow it to share your location.'**
+  String get locationPermissionDenied;
+
+  /// No description provided for @locationPermissionForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is blocked for Duo. Allow it in system settings.'**
+  String get locationPermissionForever;
+
+  /// No description provided for @locationServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location services on this device to share.'**
+  String get locationServiceOff;
+
+  /// No description provided for @locationTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get locationTryAgain;
+
+  /// No description provided for @locationOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get locationOpenSettings;
+
+  /// No description provided for @locationPlacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved places'**
+  String get locationPlacesTitle;
+
+  /// No description provided for @locationNoPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved places yet. Add your first one.'**
+  String get locationNoPlaces;
+
+  /// No description provided for @locationPlaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get locationPlaceName;
+
+  /// No description provided for @locationPlaceCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get locationPlaceCategory;
+
+  /// No description provided for @locationCategoryFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get locationCategoryFavorite;
+
+  /// No description provided for @locationCategoryLove.
+  ///
+  /// In en, this message translates to:
+  /// **'Love'**
+  String get locationCategoryLove;
+
+  /// No description provided for @locationCategoryHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get locationCategoryHome;
+
+  /// No description provided for @locationCategoryWantToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to go'**
+  String get locationCategoryWantToGo;
+
+  /// No description provided for @locationSavePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get locationSavePlace;
+
+  /// No description provided for @locationDeletePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get locationDeletePlace;
+
+  /// No description provided for @locationDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this place?'**
+  String get locationDeleteTitle;
+
+  /// No description provided for @locationDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed for both of you.'**
+  String get locationDeleteBody;
+
+  /// No description provided for @locationCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get locationCancel;
+
+  /// No description provided for @locationNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for this place'**
+  String get locationNameEmpty;
+
+  /// No description provided for @locationNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the name to {max} characters or fewer'**
+  String locationNameTooLong(String max);
+
+  /// No description provided for @locationNoCurrentFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read your location. Try again when you have a signal.'**
+  String get locationNoCurrentFix;
+
+  /// No description provided for @locationSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Check your connection and try again.'**
+  String get locationSaveFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,11 @@
+import java.util.Properties
+
+// Local-only settings such as MAPS_API_KEY. The file is git-ignored.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -27,6 +35,9 @@ android {
         targetSdk = flutter.targetSdkVersion
         // Launcher label; overridden per flavor below.
         manifestPlaceholders["appLabel"] = "Duo"
+        // Google Maps key from android/local.properties (MAPS_API_KEY). Empty
+        // until set, so the map stays blank rather than using a placeholder key.
+        manifestPlaceholders["mapsApiKey"] = localProperties.getProperty("MAPS_API_KEY", "")
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`

@@ -661,4 +661,121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sameBrainErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get locationTitle => 'Location';
+
+  @override
+  String get locationAddPlace => 'Add place';
+
+  @override
+  String get locationEditPlace => 'Edit place';
+
+  @override
+  String get locationPartnerLabel => 'Your partner';
+
+  @override
+  String get locationYou => 'You';
+
+  @override
+  String get locationSharingTitle => 'Share my location';
+
+  @override
+  String get locationSharingOn => 'Your partner can see you live.';
+
+  @override
+  String get locationSharingOff => 'Your partner can\'t see you right now.';
+
+  @override
+  String get locationPartnerPaused =>
+      'Paused. Your partner has stopped sharing.';
+
+  @override
+  String get locationPartnerWaiting => 'Waiting for your partner\'s location';
+
+  @override
+  String locationDistanceMeters(String value) {
+    return '$value m away';
+  }
+
+  @override
+  String locationDistanceKilometers(String value) {
+    return '$value km away';
+  }
+
+  @override
+  String get locationDistanceUnknown => 'Turn on sharing to see the distance';
+
+  @override
+  String get locationPermissionDenied =>
+      'Location permission is off. Allow it to share your location.';
+
+  @override
+  String get locationPermissionForever =>
+      'Location is blocked for Duo. Allow it in system settings.';
+
+  @override
+  String get locationServiceOff =>
+      'Turn on location services on this device to share.';
+
+  @override
+  String get locationTryAgain => 'Try again';
+
+  @override
+  String get locationOpenSettings => 'Open settings';
+
+  @override
+  String get locationPlacesTitle => 'Saved places';
+
+  @override
+  String get locationNoPlaces => 'No saved places yet. Add your first one.';
+
+  @override
+  String get locationPlaceName => 'Name';
+
+  @override
+  String get locationPlaceCategory => 'Category';
+
+  @override
+  String get locationCategoryFavorite => 'Favorite';
+
+  @override
+  String get locationCategoryLove => 'Love';
+
+  @override
+  String get locationCategoryHome => 'Home';
+
+  @override
+  String get locationCategoryWantToGo => 'Want to go';
+
+  @override
+  String get locationSavePlace => 'Save';
+
+  @override
+  String get locationDeletePlace => 'Delete';
+
+  @override
+  String get locationDeleteTitle => 'Delete this place?';
+
+  @override
+  String get locationDeleteBody => 'It will be removed for both of you.';
+
+  @override
+  String get locationCancel => 'Cancel';
+
+  @override
+  String get locationNameEmpty => 'Enter a name for this place';
+
+  @override
+  String locationNameTooLong(String max) {
+    return 'Keep the name to $max characters or fewer';
+  }
+
+  @override
+  String get locationNoCurrentFix =>
+      'Could not read your location. Try again when you have a signal.';
+
+  @override
+  String get locationSaveFailed =>
+      'Could not save. Check your connection and try again.';
 }

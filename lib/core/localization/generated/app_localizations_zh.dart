@@ -643,4 +643,115 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sameBrainErrorGeneric => '出了点问题，请重试。';
+
+  @override
+  String get locationTitle => '位置';
+
+  @override
+  String get locationAddPlace => '添加地点';
+
+  @override
+  String get locationEditPlace => '编辑地点';
+
+  @override
+  String get locationPartnerLabel => '你的伴侣';
+
+  @override
+  String get locationYou => '你';
+
+  @override
+  String get locationSharingTitle => '分享我的位置';
+
+  @override
+  String get locationSharingOn => '你的伴侣可以实时看到你。';
+
+  @override
+  String get locationSharingOff => '你的伴侣现在看不到你。';
+
+  @override
+  String get locationPartnerPaused => '已暂停，你的伴侣已停止分享。';
+
+  @override
+  String get locationPartnerWaiting => '等待伴侣的位置';
+
+  @override
+  String locationDistanceMeters(String value) {
+    return '相距 $value 米';
+  }
+
+  @override
+  String locationDistanceKilometers(String value) {
+    return '相距 $value 公里';
+  }
+
+  @override
+  String get locationDistanceUnknown => '开启分享即可查看距离';
+
+  @override
+  String get locationPermissionDenied => '位置权限已关闭，请允许后再分享位置。';
+
+  @override
+  String get locationPermissionForever => 'Duo 的位置权限已被阻止，请在系统设置中允许。';
+
+  @override
+  String get locationServiceOff => '请在此设备上开启定位服务后再分享。';
+
+  @override
+  String get locationTryAgain => '重试';
+
+  @override
+  String get locationOpenSettings => '打开设置';
+
+  @override
+  String get locationPlacesTitle => '已保存的地点';
+
+  @override
+  String get locationNoPlaces => '还没有保存的地点，添加第一个吧。';
+
+  @override
+  String get locationPlaceName => '名称';
+
+  @override
+  String get locationPlaceCategory => '类别';
+
+  @override
+  String get locationCategoryFavorite => '最爱';
+
+  @override
+  String get locationCategoryLove => '心动';
+
+  @override
+  String get locationCategoryHome => '家';
+
+  @override
+  String get locationCategoryWantToGo => '想去';
+
+  @override
+  String get locationSavePlace => '保存';
+
+  @override
+  String get locationDeletePlace => '删除';
+
+  @override
+  String get locationDeleteTitle => '删除这个地点？';
+
+  @override
+  String get locationDeleteBody => '将为你们两人一起删除。';
+
+  @override
+  String get locationCancel => '取消';
+
+  @override
+  String get locationNameEmpty => '请为这个地点输入名称';
+
+  @override
+  String locationNameTooLong(String max) {
+    return '名称请不超过 $max 个字符';
+  }
+
+  @override
+  String get locationNoCurrentFix => '无法读取你的位置，请在有信号时重试。';
+
+  @override
+  String get locationSaveFailed => '保存失败，请检查网络后重试。';
 }
