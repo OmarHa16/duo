@@ -46,17 +46,32 @@ const String _sessionKey = 'session_uid';
 
 /// Owns the signed-in user and their profile.
 class SessionController extends Notifier<SessionState> {
+  StreamSubscription<UserProfile?>? _profileSub;
+
   @override
   SessionState build() {
+    ref.onDispose(() => unawaited(_profileSub?.cancel()));
     final uid = ref.read(sharedPreferencesProvider).getString(_sessionKey);
     if (uid == null) return const SessionState(loading: false);
     unawaited(_loadProfile(uid));
     return SessionState(uid: uid);
   }
 
+  /// Loads the profile once, then keeps it live so a pairing made on the
+  /// partner's device updates this session without a restart.
   Future<void> _loadProfile(String uid) async {
     final profile = await ref.read(duoBackendProvider).getProfile(uid);
     state = SessionState(uid: uid, profile: profile, loading: false);
+    _listenProfile(uid);
+  }
+
+  void _listenProfile(String uid) {
+    unawaited(_profileSub?.cancel());
+    _profileSub = ref.read(duoBackendProvider).watchProfile(uid).listen((
+      profile,
+    ) {
+      state = SessionState(uid: uid, profile: profile, loading: false);
+    });
   }
 
   /// Signs in with Google (fake until Firebase) and loads the profile.
@@ -89,6 +104,8 @@ class SessionController extends Notifier<SessionState> {
 
   /// Signs out and forgets the session.
   Future<void> signOut() async {
+    await _profileSub?.cancel();
+    _profileSub = null;
     await ref.read(sharedPreferencesProvider).remove(_sessionKey);
     state = const SessionState(loading: false);
   }
