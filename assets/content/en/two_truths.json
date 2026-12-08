@@ -1,0 +1,28 @@
+{
+  "game": "two_truths",
+  "language": "en",
+  "templates": [
+    {"id": "tt_001", "category": "about_me", "prompt": "Something you have never told your partner about your childhood"},
+    {"id": "tt_002", "category": "about_me", "prompt": "A skill you taught yourself this year"},
+    {"id": "tt_003", "category": "about_me", "prompt": "A food you pretend to like"},
+    {"id": "tt_004", "category": "about_me", "prompt": "A place you have been that you never talk about"},
+    {"id": "tt_005", "category": "about_me", "prompt": "A small fear you still have as an adult"},
+    {"id": "tt_006", "category": "about_me", "prompt": "Something you were convinced of as a child that turned out wrong"},
+    {"id": "tt_007", "category": "relationship", "prompt": "The first thing you noticed about your partner"},
+    {"id": "tt_008", "category": "relationship", "prompt": "A moment you knew it was serious"},
+    {"id": "tt_009", "category": "relationship", "prompt": "A gift your partner gave you that you still have"},
+    {"id": "tt_010", "category": "relationship", "prompt": "Something your partner does that makes you laugh every time"},
+    {"id": "tt_011", "category": "relationship", "prompt": "A fight you two had that ended up being funny"},
+    {"id": "tt_012", "category": "relationship", "prompt": "Something you secretly like about your partner's family"},
+    {"id": "tt_013", "category": "shared_memory", "prompt": "The first trip you took together"},
+    {"id": "tt_014", "category": "shared_memory", "prompt": "A meal you cooked together that went wrong"},
+    {"id": "tt_015", "category": "shared_memory", "prompt": "A song that reminds you of a night together"},
+    {"id": "tt_016", "category": "shared_memory", "prompt": "A day out that turned into an adventure"},
+    {"id": "tt_017", "category": "shared_memory", "prompt": "The best surprise you have ever planned for them"},
+    {"id": "tt_018", "category": "shared_memory", "prompt": "A small moment from this year you think about often"},
+    {"id": "tt_019", "category": "playful", "prompt": "A famous person you have accidentally waved at"},
+    {"id": "tt_020", "category": "playful", "prompt": "The strangest job you have ever had"},
+    {"id": "tt_021", "category": "playful", "prompt": "A place you got lost and somehow found a great meal"},
+    {"id": "tt_022", "category": "playful", "prompt": "A talent you wish you had"}
+  ]
+}

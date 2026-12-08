@@ -10,11 +10,653 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appName => 'loveCo-op';
+  String get appName => 'Duo';
 
   @override
-  String get splashTagline => 'दूरी में भी, एक-दूसरे के करीब।';
+  String get splashTagline => 'दूर रहकर भी करीब।';
 
   @override
   String get devBadge => 'DEV';
+
+  @override
+  String get signInTitle => 'Duo में आपका स्वागत है';
+
+  @override
+  String get signInBody => 'अपने साथी से जुड़ने के लिए साइन इन करें।';
+
+  @override
+  String get signInGoogle => 'Google से जारी रखें';
+
+  @override
+  String get signInFailed => 'साइन इन नहीं हो सका। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get onboardingNext => 'आगे';
+
+  @override
+  String get onboardingBack => 'पीछे';
+
+  @override
+  String get onboardingFinish => 'समाप्त करें';
+
+  @override
+  String get onboardingNameTitle => 'हम आपको किस नाम से बुलाएँ?';
+
+  @override
+  String get onboardingNameHint => 'आपका नाम';
+
+  @override
+  String get onboardingNameError => '30 अक्षरों तक का नाम लिखें।';
+
+  @override
+  String get onboardingBirthTitle => 'आपका जन्म कब हुआ था?';
+
+  @override
+  String get onboardingBirthPick => 'अपनी जन्मतिथि चुनें';
+
+  @override
+  String get onboardingBirthAdultOnly =>
+      'Duo इस्तेमाल करने के लिए आपकी उम्र 18 या उससे अधिक होनी चाहिए।';
+
+  @override
+  String get onboardingPhotoTitle => 'फ़ोटो जोड़ें';
+
+  @override
+  String get onboardingPhotoBody => 'आपका साथी इसे होम स्क्रीन पर देखेगा।';
+
+  @override
+  String get onboardingPhotoAdd => 'फ़ोटो चुनें';
+
+  @override
+  String get onboardingPhotoSkip => 'अभी छोड़ें';
+
+  @override
+  String get onboardingLanguageTitle => 'अपनी भाषा चुनें';
+
+  @override
+  String get onboardingConsentTitle => 'शुरू करने से पहले';
+
+  @override
+  String get onboardingConsentTerms => 'मैं सेवा की शर्तों से सहमत हूँ';
+
+  @override
+  String get onboardingConsentPrivacy => 'मैं गोपनीयता नीति से सहमत हूँ';
+
+  @override
+  String get onboardingConsentRequired =>
+      'आगे बढ़ने के लिए दोनों समझौतों से सहमत होना ज़रूरी है।';
+
+  @override
+  String get pairingTitle => 'अपने साथी से जुड़ें';
+
+  @override
+  String get pairingYourCode => 'आपका कोड';
+
+  @override
+  String pairingExpiresIn(String time) {
+    return '$time में समाप्त';
+  }
+
+  @override
+  String get pairingExpired => 'यह कोड समाप्त हो चुका है।';
+
+  @override
+  String get pairingNewCode => 'नया कोड लें';
+
+  @override
+  String get pairingEnterTitle => 'साथी का कोड है?';
+
+  @override
+  String get pairingEnterHint => 'उनका कोड लिखें';
+
+  @override
+  String get pairingEnterButton => 'जुड़ें';
+
+  @override
+  String pairingConfirmTitle(String name) {
+    return '$name से जुड़ें?';
+  }
+
+  @override
+  String get pairingConfirmBody =>
+      'आप मूड, मुलाकात की योजनाएँ और खेल साझा करेंगे। बाद में सेटिंग्स में अलग हो सकते हैं।';
+
+  @override
+  String get pairingConfirm => 'पुष्टि करें';
+
+  @override
+  String get pairingDecline => 'अभी नहीं';
+
+  @override
+  String get pairingErrorNotFound =>
+      'यह कोड नहीं मिला। जाँचकर फिर से कोशिश करें।';
+
+  @override
+  String get pairingErrorExpired =>
+      'यह कोड समाप्त हो चुका है। साथी से नया कोड माँगें।';
+
+  @override
+  String get pairingErrorOwnCode =>
+      'यह आपका अपना कोड है। इसे अपने साथी के साथ साझा करें।';
+
+  @override
+  String get pairingErrorAlreadyPaired =>
+      'आप दोनों में से एक पहले से किसी और से जुड़ा है।';
+
+  @override
+  String get homeTitle => 'होम';
+
+  @override
+  String get homeComingSoon => 'आपका होम पेज अगले भाग में आएगा।';
+
+  @override
+  String get homeOpenSettings => 'सेटिंग्स';
+
+  @override
+  String get settingsTitle => 'सेटिंग्स';
+
+  @override
+  String get settingsLogout => 'लॉग आउट';
+
+  @override
+  String get settingsUnpair => 'जुड़ाव हटाएँ';
+
+  @override
+  String get settingsLogoutBody =>
+      'Duo इस्तेमाल करने के लिए आपको दोबारा साइन इन करना होगा।';
+
+  @override
+  String get settingsUnpairBody => 'आप और आपका साथी दोनों अलग हो जाएँगे।';
+
+  @override
+  String get confirmCancel => 'रद्द करें';
+
+  @override
+  String get confirmLogout => 'लॉग आउट';
+
+  @override
+  String get confirmUnpair => 'जुड़ाव हटाएँ';
+
+  @override
+  String get homeMeetupTitle => 'अगली मुलाकात';
+
+  @override
+  String get homeMeetupEmpty => 'अभी कोई मुलाकात तय नहीं है।';
+
+  @override
+  String get homeMeetupSuggest => 'मुलाकात का सुझाव दें';
+
+  @override
+  String homeMeetupWaiting(String name) {
+    return '$name की सहमति का इंतज़ार है।';
+  }
+
+  @override
+  String homeMeetupIncoming(String name) {
+    return '$name ने एक मुलाकात सुझाई है।';
+  }
+
+  @override
+  String get homeMeetupAgree => 'सहमत हैं';
+
+  @override
+  String get homeMeetupSuggestAnother => 'कोई और सुझाएँ';
+
+  @override
+  String get homeMeetupChange => 'बदलें';
+
+  @override
+  String get homeMeetupNow => 'मिलने का समय हो गया है!';
+
+  @override
+  String homeMeetupWhen(String when, String place) {
+    return '$when · $place';
+  }
+
+  @override
+  String get countdownDays => 'दिन';
+
+  @override
+  String get countdownHours => 'घंटे';
+
+  @override
+  String get countdownMinutes => 'मिनट';
+
+  @override
+  String get countdownSeconds => 'सेकंड';
+
+  @override
+  String get meetupSheetTitle => 'मुलाकात की योजना बनाएँ';
+
+  @override
+  String get meetupSheetDate => 'तारीख';
+
+  @override
+  String get meetupSheetTime => 'समय';
+
+  @override
+  String get meetupSheetPlace => 'जगह';
+
+  @override
+  String get meetupSheetPlaceHint => 'जैसे, हमारा पसंदीदा कैफ़े';
+
+  @override
+  String get meetupSheetPlaceError => 'जगह लिखें, 60 अक्षरों तक।';
+
+  @override
+  String get meetupSheetSave => 'सुझाएँ';
+
+  @override
+  String moodCardTitle(String name) {
+    return '$name का मूड';
+  }
+
+  @override
+  String get moodNotShared => 'अभी तक साझा नहीं किया गया।';
+
+  @override
+  String get moodUpdateMine => 'मेरा मूड बदलें';
+
+  @override
+  String get moodSheetTitle => 'आप कैसा महसूस कर रहे हैं?';
+
+  @override
+  String get moodEcstatic => 'बेहद खुश';
+
+  @override
+  String get moodHappy => 'खुश';
+
+  @override
+  String get moodCalm => 'शांत';
+
+  @override
+  String get moodNeutral => 'सामान्य';
+
+  @override
+  String get moodTired => 'थका हुआ';
+
+  @override
+  String get moodStressed => 'तनाव में';
+
+  @override
+  String get moodSad => 'उदास';
+
+  @override
+  String get moodAnxious => 'बेचैन';
+
+  @override
+  String get moodAngry => 'गुस्से में';
+
+  @override
+  String get moodLonely => 'अकेला';
+
+  @override
+  String get moodSick => 'बीमार';
+
+  @override
+  String get moodExcited => 'उत्साहित';
+
+  @override
+  String get updatedJustNow => 'अभी अपडेट किया गया';
+
+  @override
+  String updatedMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मिनट पहले अपडेट किया गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updatedHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count घंटे पहले अपडेट किया गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updatedDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन पहले अपडेट किया गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get affectionCardTitle => 'नज़दीकी की ज़रूरतें';
+
+  @override
+  String affectionCardPartner(String name) {
+    return '$name की ज़रूरतें';
+  }
+
+  @override
+  String get affectionLevel1 => 'बस एक गले लगना है';
+
+  @override
+  String get affectionLevel2 => 'नज़दीकी की चाह';
+
+  @override
+  String get affectionLevel3 => 'तुम्हारी बहुत याद आ रही है';
+
+  @override
+  String get affectionLevel4 => 'क्वालिटी टाइम की ज़रूरत';
+
+  @override
+  String get affectionLevel5 => 'अभी तुम्हारा साथ चाहिए';
+
+  @override
+  String get affectionUpdateMine => 'मेरी ज़रूरतें बदलें';
+
+  @override
+  String get affectionSheetTitle => 'अभी आपको क्या चाहिए?';
+
+  @override
+  String get affectionSave => 'सहेजें';
+
+  @override
+  String get affectionHide => 'यह कार्ड छिपाएँ';
+
+  @override
+  String get affectionShow => 'यह कार्ड दिखाएँ';
+
+  @override
+  String get affectionHiddenByMe =>
+      'आपने यह कार्ड छिपाया है। यह आपके साथी के लिए भी छिपा रहेगा।';
+
+  @override
+  String affectionHiddenByPartner(String name) {
+    return '$name ने यह कार्ड छिपाया है, इसलिए यह आपके लिए भी छिपा है।';
+  }
+
+  @override
+  String get homePartnerFallback => 'आपका साथी';
+
+  @override
+  String get homeSaveError => 'सहेजा नहीं जा सका। फिर से कोशिश करें।';
+
+  @override
+  String get homeLoadError =>
+      'लोड नहीं हो सका। दोबारा कोशिश के लिए नीचे खींचें।';
+
+  @override
+  String get gamesTitle => 'खेल';
+
+  @override
+  String get gamesGuessTitle => 'मेरा दिन अंदाज़ा लगाओ';
+
+  @override
+  String get gamesGuessBlurb => 'एक जवाब देता है, दूसरा अंदाज़ा लगाता है।';
+
+  @override
+  String get gamesWyrTitle => 'आप क्या चुनेंगे?';
+
+  @override
+  String get gamesWyrBlurb => 'एक पक्ष चुनें, फिर देखें कहाँ मेल है।';
+
+  @override
+  String get gamesComingSoon => 'जल्द आ रहा है';
+
+  @override
+  String get gamesFreeRoundLeft => 'आज एक मुफ़्त राउंड';
+
+  @override
+  String get gamesLocked => 'खेलने के लिए आज अनलॉक करें';
+
+  @override
+  String get gamesPlay => 'खेलें';
+
+  @override
+  String get gamesUnlockTitle => 'आज अनलॉक करें';
+
+  @override
+  String get gamesUnlockBody =>
+      'आज हर गेम खेलने के लिए 3 छोटे विज्ञापन देखें, या प्रीमियम लें।';
+
+  @override
+  String gamesAdsProgress(int done, int total) {
+    return '$done/$total विज्ञापन देखे गए';
+  }
+
+  @override
+  String get gamesWatchAd => 'विज्ञापन देखें';
+
+  @override
+  String get gamesUpgrade => 'प्रीमियम लें';
+
+  @override
+  String get gamesUpgradeSoon => 'प्रीमियम बाद के अपडेट में आएगा।';
+
+  @override
+  String get gamesAdDevNote => 'डेव बिल्ड: नकली विज्ञापन तुरंत गिना जाता है।';
+
+  @override
+  String get gamesPassPhone => 'फ़ोन अपने साथी को दें। झाँकना मना है!';
+
+  @override
+  String get gamesReady => 'मैं तैयार हूँ';
+
+  @override
+  String get gamesAnswerPrompt => 'अपना जवाब दें';
+
+  @override
+  String get gamesGuessPrompt => 'उन्होंने क्या चुना, अंदाज़ा लगाएँ';
+
+  @override
+  String gamesQuestionCount(int current, int total) {
+    return 'प्रश्न $current / $total';
+  }
+
+  @override
+  String get gamesNext => 'आगे';
+
+  @override
+  String get gamesFinish => 'परिणाम देखें';
+
+  @override
+  String gamesScore(int score, int total) {
+    return '$total में से $score सही';
+  }
+
+  @override
+  String get gamesPlayAgain => 'फिर से खेलें';
+
+  @override
+  String get gamesBackToHub => 'खेलों पर वापस जाएँ';
+
+  @override
+  String gamesWyrSame(int count) {
+    return '$count/10 एक ही सोच';
+  }
+
+  @override
+  String get gamesOptionA => 'विकल्प A';
+
+  @override
+  String get gamesOptionB => 'विकल्प B';
+
+  @override
+  String get gamesMatch => 'मेल';
+
+  @override
+  String get gamesMismatch => 'अलग';
+
+  @override
+  String get gamesWhyLabel => 'क्यों? (वैकल्पिक)';
+
+  @override
+  String get gamesWhyHint => 'अपनी पसंद पर एक पंक्ति';
+
+  @override
+  String get gamesSwipeHint =>
+      'A के लिए दाएँ, B के लिए बाएँ स्वाइप करें, या बटन दबाएँ।';
+
+  @override
+  String gamesSliderValue(int value) {
+    return 'आपका जवाब: 5 में से $value';
+  }
+
+  @override
+  String get settingsLanguage => 'भाषा';
+
+  @override
+  String get twoTruthsTitle => 'दो सच और एक झूठ';
+
+  @override
+  String get twoTruthsBlurb =>
+      'तीन बातें, एक झूठ। क्या आपका साथी उसे पहचान पाएगा?';
+
+  @override
+  String get twoTruthsWriteTitle => 'तीन बातें लिखें';
+
+  @override
+  String twoTruthsStatementLabel(int number) {
+    return 'बात $number';
+  }
+
+  @override
+  String get twoTruthsLieLabel => 'यह झूठ है';
+
+  @override
+  String get twoTruthsSubmit => 'छिपाएँ और फ़ोन दें';
+
+  @override
+  String get twoTruthsError => 'तीनों भरें और झूठ चुनें।';
+
+  @override
+  String get twoTruthsGuessTitle => 'कौन सा झूठ है?';
+
+  @override
+  String get twoTruthsGuessButton => 'यह अनुमान लगाएँ';
+
+  @override
+  String get twoTruthsRightGuess => 'आपने पकड़ लिया!';
+
+  @override
+  String get twoTruthsWrongGuess => 'इस बार नहीं।';
+
+  @override
+  String twoTruthsRevealLie(int number) {
+    return 'झूठ बात $number थी।';
+  }
+
+  @override
+  String get storyBuilderTitle => 'कहानी बनाने वाला';
+
+  @override
+  String get storyBuilderBlurb => 'बारी-बारी से आठ बार में एक कहानी लिखें।';
+
+  @override
+  String storyBuilderTurnOf(int number, int total) {
+    return 'बारी $number / $total';
+  }
+
+  @override
+  String get storyBuilderSeedLabel => 'इससे शुरू करें';
+
+  @override
+  String get storyBuilderSentenceHint => 'अगला वाक्य लिखें';
+
+  @override
+  String get storyBuilderOrPick => 'या कोई विकल्प चुनें';
+
+  @override
+  String get storyBuilderAdd => 'कहानी में जोड़ें';
+
+  @override
+  String get storyBuilderEmpty => 'पहले एक वाक्य लिखें।';
+
+  @override
+  String get storyBuilderPassTo => 'फ़ोन अपने साथी को दें।';
+
+  @override
+  String get storyBuilderEnd => 'अंत';
+
+  @override
+  String get storyBuilderShare => 'कहानी कार्ड साझा करें';
+
+  @override
+  String get storyBuilderCardCaption => 'हमारी कहानी, Duo में बनी';
+
+  @override
+  String get storyBuilderShareFailed =>
+      'कार्ड साझा नहीं हो सका। फिर से कोशिश करें।';
+
+  @override
+  String get sameBrainTitle => 'एक जैसा दिमाग';
+
+  @override
+  String get sameBrainBlurb =>
+      'दस तेज़ सवाल, हर एक के लिए दस सेकंड। आप दोनों कितने मिलते हैं?';
+
+  @override
+  String get sameBrainInvite => 'अपने साथी को आमंत्रित करें';
+
+  @override
+  String get sameBrainWaiting => 'आपके साथी के जुड़ने का इंतज़ार है…';
+
+  @override
+  String get sameBrainJoin => 'अभी जुड़ें';
+
+  @override
+  String get sameBrainJoinInvite => 'आपके साथी ने आपको खेलने के लिए बुलाया है।';
+
+  @override
+  String get sameBrainExpired => 'यह निमंत्रण समाप्त हो गया है। नया भेजें।';
+
+  @override
+  String sameBrainQuestionOf(int number, int total) {
+    return 'सवाल $number / $total';
+  }
+
+  @override
+  String sameBrainSecondsLeft(int seconds) {
+    return '$seconds सेकंड';
+  }
+
+  @override
+  String get sameBrainWaitingAnswer => 'आपके साथी के जवाब का इंतज़ार है…';
+
+  @override
+  String get sameBrainMatch => 'आप दोनों एक जैसे रहे!';
+
+  @override
+  String get sameBrainMismatch => 'इस बार अलग रहे।';
+
+  @override
+  String get sameBrainNext => 'अगला सवाल';
+
+  @override
+  String get sameBrainScoreTitle => 'आपका एक जैसा दिमाग स्कोर';
+
+  @override
+  String sameBrainScorePercent(int percent) {
+    return '$percent% एक जैसा दिमाग';
+  }
+
+  @override
+  String get sameBrainShare => 'स्कोर कार्ड साझा करें';
+
+  @override
+  String get sameBrainRematch => 'फिर से खेलें';
+
+  @override
+  String get sameBrainCardCaption => 'एक जैसा दिमाग, Duo में बना';
+
+  @override
+  String get sameBrainErrorExpired =>
+      'लॉबी पाँच मिनट बाद बंद हो गई। नया निमंत्रण भेजें।';
+
+  @override
+  String get sameBrainErrorBusy => 'एक राउंड पहले से चल रहा है।';
+
+  @override
+  String get sameBrainErrorGeneric => 'कुछ गलत हो गया। फिर से कोशिश करें।';
 }

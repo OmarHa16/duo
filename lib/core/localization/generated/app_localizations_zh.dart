@@ -10,11 +10,637 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appName => 'loveCo-op';
+  String get appName => 'Duo';
 
   @override
-  String get splashTagline => '即使相隔千里，也更贴近彼此。';
+  String get splashTagline => '即使相隔千里，也更亲近。';
 
   @override
   String get devBadge => 'DEV';
+
+  @override
+  String get signInTitle => '欢迎使用 Duo';
+
+  @override
+  String get signInBody => '登录后即可与伴侣配对。';
+
+  @override
+  String get signInGoogle => '使用 Google 继续';
+
+  @override
+  String get signInFailed => '登录失败，请重试。';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingBack => '返回';
+
+  @override
+  String get onboardingFinish => '完成';
+
+  @override
+  String get onboardingNameTitle => '我们该怎么称呼你？';
+
+  @override
+  String get onboardingNameHint => '你的名字';
+
+  @override
+  String get onboardingNameError => '请输入不超过 30 个字符的名字。';
+
+  @override
+  String get onboardingBirthTitle => '你的生日是哪天？';
+
+  @override
+  String get onboardingBirthPick => '选择生日';
+
+  @override
+  String get onboardingBirthAdultOnly => '需年满 18 岁才能使用 Duo。';
+
+  @override
+  String get onboardingPhotoTitle => '添加照片';
+
+  @override
+  String get onboardingPhotoBody => '你的伴侣会在主页看到它。';
+
+  @override
+  String get onboardingPhotoAdd => '选择照片';
+
+  @override
+  String get onboardingPhotoSkip => '暂时跳过';
+
+  @override
+  String get onboardingLanguageTitle => '选择语言';
+
+  @override
+  String get onboardingConsentTitle => '开始之前';
+
+  @override
+  String get onboardingConsentTerms => '我同意《服务条款》';
+
+  @override
+  String get onboardingConsentPrivacy => '我同意《隐私政策》';
+
+  @override
+  String get onboardingConsentRequired => '需同意两项协议才能继续。';
+
+  @override
+  String get pairingTitle => '与伴侣配对';
+
+  @override
+  String get pairingYourCode => '你的代码';
+
+  @override
+  String pairingExpiresIn(String time) {
+    return '$time 后过期';
+  }
+
+  @override
+  String get pairingExpired => '此代码已过期。';
+
+  @override
+  String get pairingNewCode => '获取新代码';
+
+  @override
+  String get pairingEnterTitle => '有伴侣的代码吗？';
+
+  @override
+  String get pairingEnterHint => '输入对方的代码';
+
+  @override
+  String get pairingEnterButton => '配对';
+
+  @override
+  String pairingConfirmTitle(String name) {
+    return '与 $name 配对？';
+  }
+
+  @override
+  String get pairingConfirmBody => '你们将共享心情、见面计划和游戏。之后可在设置中解除配对。';
+
+  @override
+  String get pairingConfirm => '确认';
+
+  @override
+  String get pairingDecline => '暂不';
+
+  @override
+  String get pairingErrorNotFound => '找不到该代码，请检查后重试。';
+
+  @override
+  String get pairingErrorExpired => '该代码已过期，请让伴侣获取新代码。';
+
+  @override
+  String get pairingErrorOwnCode => '这是你自己的代码，请把它分享给伴侣。';
+
+  @override
+  String get pairingErrorAlreadyPaired => '你们中有一方已与他人配对。';
+
+  @override
+  String get homeTitle => '主页';
+
+  @override
+  String get homeComingSoon => '主页将在下一部分上线。';
+
+  @override
+  String get homeOpenSettings => '设置';
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get settingsLogout => '退出登录';
+
+  @override
+  String get settingsUnpair => '解除配对';
+
+  @override
+  String get settingsLogoutBody => '需要重新登录才能继续使用 Duo。';
+
+  @override
+  String get settingsUnpairBody => '你和伴侣都将解除配对。';
+
+  @override
+  String get confirmCancel => '取消';
+
+  @override
+  String get confirmLogout => '退出登录';
+
+  @override
+  String get confirmUnpair => '解除配对';
+
+  @override
+  String get homeMeetupTitle => '下次见面';
+
+  @override
+  String get homeMeetupEmpty => '还没有安排见面。';
+
+  @override
+  String get homeMeetupSuggest => '提议见面';
+
+  @override
+  String homeMeetupWaiting(String name) {
+    return '等待 $name 确认。';
+  }
+
+  @override
+  String homeMeetupIncoming(String name) {
+    return '$name 提议了一次见面。';
+  }
+
+  @override
+  String get homeMeetupAgree => '同意';
+
+  @override
+  String get homeMeetupSuggestAnother => '再提议一个';
+
+  @override
+  String get homeMeetupChange => '更改';
+
+  @override
+  String get homeMeetupNow => '是时候见面啦！';
+
+  @override
+  String homeMeetupWhen(String when, String place) {
+    return '$when · $place';
+  }
+
+  @override
+  String get countdownDays => '天';
+
+  @override
+  String get countdownHours => '小时';
+
+  @override
+  String get countdownMinutes => '分';
+
+  @override
+  String get countdownSeconds => '秒';
+
+  @override
+  String get meetupSheetTitle => '安排见面';
+
+  @override
+  String get meetupSheetDate => '日期';
+
+  @override
+  String get meetupSheetTime => '时间';
+
+  @override
+  String get meetupSheetPlace => '地点';
+
+  @override
+  String get meetupSheetPlaceHint => '例如：我们常去的咖啡馆';
+
+  @override
+  String get meetupSheetPlaceError => '请输入地点，最多 60 个字符。';
+
+  @override
+  String get meetupSheetSave => '提议';
+
+  @override
+  String moodCardTitle(String name) {
+    return '$name的心情';
+  }
+
+  @override
+  String get moodNotShared => '还未分享。';
+
+  @override
+  String get moodUpdateMine => '更新我的心情';
+
+  @override
+  String get moodSheetTitle => '你现在感觉如何？';
+
+  @override
+  String get moodEcstatic => '超开心';
+
+  @override
+  String get moodHappy => '开心';
+
+  @override
+  String get moodCalm => '平静';
+
+  @override
+  String get moodNeutral => '一般';
+
+  @override
+  String get moodTired => '疲惫';
+
+  @override
+  String get moodStressed => '压力大';
+
+  @override
+  String get moodSad => '难过';
+
+  @override
+  String get moodAnxious => '焦虑';
+
+  @override
+  String get moodAngry => '生气';
+
+  @override
+  String get moodLonely => '孤单';
+
+  @override
+  String get moodSick => '生病';
+
+  @override
+  String get moodExcited => '兴奋';
+
+  @override
+  String get updatedJustNow => '刚刚更新';
+
+  @override
+  String updatedMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 分钟前更新',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updatedHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 小时前更新',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updatedDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天前更新',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get affectionCardTitle => '亲密需求';
+
+  @override
+  String affectionCardPartner(String name) {
+    return '$name的需求';
+  }
+
+  @override
+  String get affectionLevel1 => '只想要一个拥抱';
+
+  @override
+  String get affectionLevel2 => '渴望亲近';
+
+  @override
+  String get affectionLevel3 => '非常想你';
+
+  @override
+  String get affectionLevel4 => '需要优质相处时间';
+
+  @override
+  String get affectionLevel5 => '现在就想你在身边';
+
+  @override
+  String get affectionUpdateMine => '更新我的需求';
+
+  @override
+  String get affectionSheetTitle => '你现在需要什么？';
+
+  @override
+  String get affectionSave => '保存';
+
+  @override
+  String get affectionHide => '隐藏此卡片';
+
+  @override
+  String get affectionShow => '显示此卡片';
+
+  @override
+  String get affectionHiddenByMe => '你已隐藏此卡片，伴侣那边也会隐藏。';
+
+  @override
+  String affectionHiddenByPartner(String name) {
+    return '$name隐藏了此卡片，因此你这边也会隐藏。';
+  }
+
+  @override
+  String get homePartnerFallback => '你的伴侣';
+
+  @override
+  String get homeSaveError => '保存失败，请重试。';
+
+  @override
+  String get homeLoadError => '无法加载，下拉重试。';
+
+  @override
+  String get gamesTitle => '游戏';
+
+  @override
+  String get gamesGuessTitle => '猜猜我的一天';
+
+  @override
+  String get gamesGuessBlurb => '一人作答，另一人来猜。';
+
+  @override
+  String get gamesWyrTitle => '你更愿意……？';
+
+  @override
+  String get gamesWyrBlurb => '选一边，看看你们在哪些地方一致。';
+
+  @override
+  String get gamesComingSoon => '即将推出';
+
+  @override
+  String get gamesFreeRoundLeft => '今日免费一局';
+
+  @override
+  String get gamesLocked => '解锁今天即可游玩';
+
+  @override
+  String get gamesPlay => '开始';
+
+  @override
+  String get gamesUnlockTitle => '解锁今天';
+
+  @override
+  String get gamesUnlockBody => '观看 3 段短广告即可今天畅玩所有游戏，或升级高级版。';
+
+  @override
+  String gamesAdsProgress(int done, int total) {
+    return '已看 $done/$total 段广告';
+  }
+
+  @override
+  String get gamesWatchAd => '观看广告';
+
+  @override
+  String get gamesUpgrade => '升级高级版';
+
+  @override
+  String get gamesUpgradeSoon => '高级版将在后续更新中推出。';
+
+  @override
+  String get gamesAdDevNote => '开发版：模拟广告会立即计数。';
+
+  @override
+  String get gamesPassPhone => '把手机交给你的伴侣，别偷看！';
+
+  @override
+  String get gamesReady => '我准备好了';
+
+  @override
+  String get gamesAnswerPrompt => '为自己作答';
+
+  @override
+  String get gamesGuessPrompt => '猜猜TA选了什么';
+
+  @override
+  String gamesQuestionCount(int current, int total) {
+    return '第 $current / $total 题';
+  }
+
+  @override
+  String get gamesNext => '下一个';
+
+  @override
+  String get gamesFinish => '查看结果';
+
+  @override
+  String gamesScore(int score, int total) {
+    return '答对 $score/$total';
+  }
+
+  @override
+  String get gamesPlayAgain => '再玩一次';
+
+  @override
+  String get gamesBackToHub => '返回游戏';
+
+  @override
+  String gamesWyrSame(int count) {
+    return '$count/10 想到一起';
+  }
+
+  @override
+  String get gamesOptionA => '选项 A';
+
+  @override
+  String get gamesOptionB => '选项 B';
+
+  @override
+  String get gamesMatch => '一致';
+
+  @override
+  String get gamesMismatch => '不同';
+
+  @override
+  String get gamesWhyLabel => '为什么？（可选）';
+
+  @override
+  String get gamesWhyHint => '用一句话说说你的选择';
+
+  @override
+  String get gamesSwipeHint => '右滑选 A，左滑选 B，也可点按按钮。';
+
+  @override
+  String gamesSliderValue(int value) {
+    return '你的答案：$value/5';
+  }
+
+  @override
+  String get settingsLanguage => '语言';
+
+  @override
+  String get twoTruthsTitle => '两真一假';
+
+  @override
+  String get twoTruthsBlurb => '三句话，一句谎言。你的伴侣能找出来吗？';
+
+  @override
+  String get twoTruthsWriteTitle => '写下三句话';
+
+  @override
+  String twoTruthsStatementLabel(int number) {
+    return '第 $number 句';
+  }
+
+  @override
+  String get twoTruthsLieLabel => '这一句是谎言';
+
+  @override
+  String get twoTruthsSubmit => '藏好后交给对方';
+
+  @override
+  String get twoTruthsError => '请填写三句并选出谎言。';
+
+  @override
+  String get twoTruthsGuessTitle => '哪一句是谎言？';
+
+  @override
+  String get twoTruthsGuessButton => '猜这一句';
+
+  @override
+  String get twoTruthsRightGuess => '你猜对了！';
+
+  @override
+  String get twoTruthsWrongGuess => '这次没猜中。';
+
+  @override
+  String twoTruthsRevealLie(int number) {
+    return '谎言是第 $number 句。';
+  }
+
+  @override
+  String get storyBuilderTitle => '故事接龙';
+
+  @override
+  String get storyBuilderBlurb => '轮流写一个八轮的故事。';
+
+  @override
+  String storyBuilderTurnOf(int number, int total) {
+    return '第 $number 轮，共 $total 轮';
+  }
+
+  @override
+  String get storyBuilderSeedLabel => '从这里开始';
+
+  @override
+  String get storyBuilderSentenceHint => '写下下一句';
+
+  @override
+  String get storyBuilderOrPick => '或选择一个分支';
+
+  @override
+  String get storyBuilderAdd => '加入故事';
+
+  @override
+  String get storyBuilderEmpty => '请先写一句话。';
+
+  @override
+  String get storyBuilderPassTo => '请把手机交给伴侣。';
+
+  @override
+  String get storyBuilderEnd => '完';
+
+  @override
+  String get storyBuilderShare => '分享故事卡片';
+
+  @override
+  String get storyBuilderCardCaption => '我们的故事，来自 Duo';
+
+  @override
+  String get storyBuilderShareFailed => '无法分享卡片，请重试。';
+
+  @override
+  String get sameBrainTitle => '心有灵犀';
+
+  @override
+  String get sameBrainBlurb => '十道快问题，每题十秒。你们有多心有灵犀？';
+
+  @override
+  String get sameBrainInvite => '邀请你的伴侣';
+
+  @override
+  String get sameBrainWaiting => '等待伴侣加入…';
+
+  @override
+  String get sameBrainJoin => '立即加入';
+
+  @override
+  String get sameBrainJoinInvite => '你的伴侣邀请你一起玩。';
+
+  @override
+  String get sameBrainExpired => '该邀请已过期，请重新发送。';
+
+  @override
+  String sameBrainQuestionOf(int number, int total) {
+    return '第 $number 题，共 $total 题';
+  }
+
+  @override
+  String sameBrainSecondsLeft(int seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String get sameBrainWaitingAnswer => '等待伴侣作答…';
+
+  @override
+  String get sameBrainMatch => '你们一致！';
+
+  @override
+  String get sameBrainMismatch => '这次不一样。';
+
+  @override
+  String get sameBrainNext => '下一题';
+
+  @override
+  String get sameBrainScoreTitle => '你们的心有灵犀分数';
+
+  @override
+  String sameBrainScorePercent(int percent) {
+    return '心有灵犀 $percent%';
+  }
+
+  @override
+  String get sameBrainShare => '分享分数卡片';
+
+  @override
+  String get sameBrainRematch => '再来一局';
+
+  @override
+  String get sameBrainCardCaption => '心有灵犀，来自 Duo';
+
+  @override
+  String get sameBrainErrorExpired => '大厅在五分钟后关闭，请重新发送邀请。';
+
+  @override
+  String get sameBrainErrorBusy => '已有一局正在进行。';
+
+  @override
+  String get sameBrainErrorGeneric => '出了点问题，请重试。';
 }

@@ -2,6 +2,8 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    // Reads google-services.json for Firebase (dev flavor now; prod in Section 12).
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -19,11 +21,12 @@ android {
         applicationId = "com.lovecoop.duo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        // Spec §1: Android minSdk 23.
-        minSdk = 23
+        // minSdk uses Flutter's default. The spec asks for 23, but the Flutter
+        // build tool rewrites this line on every build. See README.
+        minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Launcher label; overridden per flavor below.
-        manifestPlaceholders["appLabel"] = "loveCo-op"
+        manifestPlaceholders["appLabel"] = "Duo"
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
@@ -47,7 +50,7 @@ android {
         create("dev") {
             dimension = "env"
             applicationIdSuffix = ".dev"
-            manifestPlaceholders["appLabel"] = "loveCo-op DEV"
+            manifestPlaceholders["appLabel"] = "Duo DEV"
         }
         create("prod") {
             dimension = "env"

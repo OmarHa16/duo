@@ -1,0 +1,28 @@
+{
+  "game": "two_truths",
+  "language": "zh",
+  "templates": [
+    {"id": "tt_001", "category": "about_me", "prompt": "你从没告诉过伴侣的一件童年往事"},
+    {"id": "tt_002", "category": "about_me", "prompt": "今年自学会的一项技能"},
+    {"id": "tt_003", "category": "about_me", "prompt": "一道你其实装作喜欢的菜"},
+    {"id": "tt_004", "category": "about_me", "prompt": "你去过、却从不提起的一个地方"},
+    {"id": "tt_005", "category": "about_me", "prompt": "长大后仍然保留的一个小小的恐惧"},
+    {"id": "tt_006", "category": "about_me", "prompt": "小时候深信不疑、后来才发现是错的一件事"},
+    {"id": "tt_007", "category": "relationship", "prompt": "你第一次注意到伴侣的是什么"},
+    {"id": "tt_008", "category": "relationship", "prompt": "你意识到这段关系是认真的那一刻"},
+    {"id": "tt_009", "category": "relationship", "prompt": "伴侣送你的一件你至今仍珍藏的礼物"},
+    {"id": "tt_010", "category": "relationship", "prompt": "伴侣的一句话，每次都能把你逗笑"},
+    {"id": "tt_011", "category": "relationship", "prompt": "你们之间一次最后变得很好笑的争吵"},
+    {"id": "tt_012", "category": "relationship", "prompt": "你暗自喜欢伴侣家人的一个地方"},
+    {"id": "tt_013", "category": "shared_memory", "prompt": "你们两人的第一次旅行"},
+    {"id": "tt_014", "category": "shared_memory", "prompt": "你们一起做的一道出了岔子的菜"},
+    {"id": "tt_015", "category": "shared_memory", "prompt": "一首让你想起某个共度夜晚的歌"},
+    {"id": "tt_016", "category": "shared_memory", "prompt": "一次原本只是一日游，却变成冒险的出游"},
+    {"id": "tt_017", "category": "shared_memory", "prompt": "你为伴侣准备过的最棒的一次惊喜"},
+    {"id": "tt_018", "category": "shared_memory", "prompt": "今年一个你常常想起的小片刻"},
+    {"id": "tt_019", "category": "playful", "prompt": "一位名人，你曾在不经意间向他挥过手"},
+    {"id": "tt_020", "category": "playful", "prompt": "你做过的最奇怪的一份工作"},
+    {"id": "tt_021", "category": "playful", "prompt": "一个你迷路后却意外吃到超棒美食的地方"},
+    {"id": "tt_022", "category": "playful", "prompt": "一项你希望自己会的才艺"}
+  ]
+}

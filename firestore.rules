@@ -1,0 +1,165 @@
+rules_version = '2';
+
+// Duo security rules (Sections 1 and 2). Not deployed yet: deploy after
+// Firebase is set up with `firebase deploy --only firestore:rules`.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    // The couple the signed-in user belongs to, or null.
+    function myCoupleId() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid))
+        .data.get('coupleId', null);
+    }
+
+    // True when the signed-in user is listed in the couple's members.
+    function isMember(coupleId) {
+      return signedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/couples/$(coupleId)).data.members;
+    }
+
+    function moodKeys() {
+      return [
+        'ecstatic', 'happy', 'calm', 'neutral', 'tired', 'stressed',
+        'sad', 'anxious', 'angry', 'lonely', 'sick', 'excited'
+      ];
+    }
+
+    // Meetup changes: a member suggests a time (proposedBy must be them), or
+    // agrees to the partner's suggestion (agreedBy must be them).
+    function meetupChangeAllowed(before, after) {
+      return (after.status == 'proposed' && after.proposedBy == request.auth.uid)
+        || (after.status == 'agreed'
+            && before.status == 'proposed'
+            && before.proposedBy != request.auth.uid
+            && after.agreedBy == request.auth.uid);
+    }
+
+    // Users read and write only their own profile, except that a partner
+    // may read the other's profile (for the shared affection-card setting).
+    // The couple link (coupleId) is owned by Cloud Functions: clients may
+    // never set or change it, so nobody can pair themselves without a
+    // confirmed code.
+    match /users/{uid} {
+      allow read: if signedIn() && (
+        request.auth.uid == uid
+        || (resource.data.get('coupleId', null) != null
+            && resource.data.coupleId == myCoupleId()));
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.get('coupleId', null) == null;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.get('coupleId', null)
+          == resource.data.get('coupleId', null);
+      allow delete: if false;
+
+      // Private data the partner must not see, such as the push token. The
+      // server reads it with admin rights to send invites.
+      match /private/{docId} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // Pairing codes: any signed-in user may read one by its id (needed to
+    // look up a partner's code). Listing is limited to the owner's own codes,
+    // so nobody can enumerate everyone's codes. Only the creator may create,
+    // replace or delete it. Confirming a pairing deletes the code, so that
+    // step runs in a Cloud Function rather than from the partner's client.
+    match /pairing_codes/{code} {
+      allow get: if signedIn();
+      allow list: if signedIn()
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.auth.uid == request.resource.data.ownerUid;
+      allow update, delete: if signedIn()
+        && request.auth.uid == resource.data.ownerUid;
+    }
+
+    // Couples: readable only by members. Created and removed by Cloud
+    // Functions (confirmPairing, unpair). Members may update only the
+    // meetup field, in the two ways meetupChangeAllowed allows.
+    match /couples/{coupleId} {
+      allow read: if isMember(coupleId);
+      allow create, delete: if false;
+      allow update: if isMember(coupleId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['meetup'])
+        && meetupChangeAllowed(
+          resource.data.get('meetup', {'status': 'none'}),
+          request.resource.data.meetup);
+    }
+
+    // Moods: each member writes only their own, and both members read them.
+    match /couples/{coupleId}/moods/{uid} {
+      allow read: if isMember(coupleId);
+      allow create, update: if isMember(coupleId)
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['mood', 'updatedAt'])
+        && request.resource.data.mood in moodKeys();
+      allow delete: if false;
+    }
+
+    // Affection levels: each member writes only their own, 1 to 5.
+    match /couples/{coupleId}/affection/{uid} {
+      allow read: if isMember(coupleId);
+      allow create, update: if isMember(coupleId)
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['level', 'updatedAt'])
+        && request.resource.data.level is int
+        && request.resource.data.level >= 1
+        && request.resource.data.level <= 5;
+      allow delete: if false;
+    }
+
+    // Sessions (games, AI fixer) belong to the couple.
+    match /couples/{coupleId}/sessions/{sessionId} {
+      allow read, write: if isMember(coupleId);
+    }
+
+    // Game state and ad progress: members read, Cloud Functions write
+    // (startGameRound, recordRewardedAd). Clients never write these, so
+    // free rounds and ad unlocks cannot be faked.
+    match /couples/{coupleId}/gameStates/{game} {
+      allow read: if isMember(coupleId);
+      allow write: if false;
+    }
+
+    match /couples/{coupleId}/adProgress/{dayKey} {
+      allow read: if isMember(coupleId);
+      allow write: if false;
+    }
+
+    // Same Brain round (one document per couple). Members read it live; the
+    // inviteSameBrain, joinSameBrain and submitSameBrainPick callables write it,
+    // so the lobby window and one-answer rule are enforced on the server.
+    match /couples/{coupleId}/sameBrainRounds/{roundId} {
+      allow read: if isMember(coupleId);
+      allow write: if false;
+    }
+
+    // Support tickets: owner writes; admins read through the custom claim.
+    match /support_tickets/{ticketId} {
+      allow create: if signedIn()
+        && request.auth.uid == request.resource.data.ownerUid;
+      allow read: if signedIn()
+        && (request.auth.uid == resource.data.ownerUid || isAdmin());
+    }
+
+    // Admin records: each admin may read only their own record. Writes go
+    // through a Cloud Function (superadmin only).
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Everything else is closed by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -11,3 +11,7 @@ String envString(String name, {String fallback = ''}) {
 /// Backend region used by Cloud Functions and Firestore (set in `.env.json`).
 String get backendRegion =>
     envString('DUO_BACKEND_REGION', fallback: 'us-central1');
+
+/// Web OAuth client ID from `google-services.json` (client_type 3). Google
+/// sign-in on Android needs it. Empty until Google sign-in is enabled.
+String get googleServerClientId => envString('GOOGLE_SERVER_CLIENT_ID');

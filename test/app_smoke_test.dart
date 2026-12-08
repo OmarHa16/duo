@@ -10,7 +10,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('Closer, even apart.'), findsOneWidget);
-    expect(find.text('loveCo-op'), findsOneWidget);
+    expect(find.text('Duo'), findsOneWidget);
     // The DEV badge only shows in the development flavor.
     expect(find.text('DEV'), findsOneWidget);
   });

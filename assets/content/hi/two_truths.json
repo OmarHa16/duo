@@ -1,0 +1,28 @@
+{
+  "game": "two_truths",
+  "language": "hi",
+  "templates": [
+    {"id": "tt_001", "category": "about_me", "prompt": "बचपन की कोई बात जो तुमने अपने साथी को कभी नहीं बताई"},
+    {"id": "tt_002", "category": "about_me", "prompt": "इस साल खुद से सीखा हुआ कोई हुनर"},
+    {"id": "tt_003", "category": "about_me", "prompt": "कोई खाना जो तुम झूठमूठ पसंद करने का नाटक करते हो"},
+    {"id": "tt_004", "category": "about_me", "prompt": "कोई जगह जहाँ तुम गए हो, पर उसके बारे में कभी बात नहीं करते"},
+    {"id": "tt_005", "category": "about_me", "prompt": "बड़े होने पर भी तुम्हारा कोई छोटा सा डर"},
+    {"id": "tt_006", "category": "about_me", "prompt": "बचपन में पक्का मानी हुई कोई बात जो गलत निकली"},
+    {"id": "tt_007", "category": "relationship", "prompt": "अपने साथी में सबसे पहले तुमने क्या नोटिस किया था"},
+    {"id": "tt_008", "category": "relationship", "prompt": "वह पल जब तुम्हें लगा कि यह रिश्ता गंभीर है"},
+    {"id": "tt_009", "category": "relationship", "prompt": "साथी का दिया कोई तोहफ़ा जो तुम अब भी सँभालकर रखते हो"},
+    {"id": "tt_010", "category": "relationship", "prompt": "साथी की कोई बात जो हर बार तुम्हें हँसा देती है"},
+    {"id": "tt_011", "category": "relationship", "prompt": "तुम दोनों की कोई बहस जो आखिर में मज़ेदार निकली"},
+    {"id": "tt_012", "category": "relationship", "prompt": "साथी के परिवार की कोई बात जो तुम्हें चुपके से पसंद है"},
+    {"id": "tt_013", "category": "shared_memory", "prompt": "तुम दोनों की पहली यात्रा"},
+    {"id": "tt_014", "category": "shared_memory", "prompt": "साथ मिलकर बनाया गया कोई खाना जो गड़बड़ हो गया"},
+    {"id": "tt_015", "category": "shared_memory", "prompt": "कोई गाना जो तुम्हें एक साथ बिताई रात की याद दिलाता है"},
+    {"id": "tt_016", "category": "shared_memory", "prompt": "एक दिन की सैर जो एक रोमांच में बदल गई"},
+    {"id": "tt_017", "category": "shared_memory", "prompt": "साथी के लिए तुम्हारा सबसे अच्छा सरप्राइज़"},
+    {"id": "tt_018", "category": "shared_memory", "prompt": "इस साल का कोई छोटा सा पल जो तुम अक्सर याद करते हो"},
+    {"id": "tt_019", "category": "playful", "prompt": "कोई मशहूर व्यक्ति जिसे तुमने अनजाने में हाथ हिला दिया"},
+    {"id": "tt_020", "category": "playful", "prompt": "अब तक की सबसे अजीब नौकरी"},
+    {"id": "tt_021", "category": "playful", "prompt": "कोई जगह जहाँ तुम रास्ता भटके और वहाँ बेहतरीन खाना मिला"},
+    {"id": "tt_022", "category": "playful", "prompt": "कोई हुनर जो तुम्हारे पास होता तो अच्छा होता"}
+  ]
+}

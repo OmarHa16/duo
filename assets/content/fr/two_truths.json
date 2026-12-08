@@ -1,0 +1,28 @@
+{
+  "game": "two_truths",
+  "language": "fr",
+  "templates": [
+    {"id": "tt_001", "category": "about_me", "prompt": "Quelque chose que tu n'as jamais raconté à ton partenaire sur ton enfance"},
+    {"id": "tt_002", "category": "about_me", "prompt": "Une compétence que tu as apprise toute seule cette année"},
+    {"id": "tt_003", "category": "about_me", "prompt": "Un plat que tu fais semblant d'aimer"},
+    {"id": "tt_004", "category": "about_me", "prompt": "Un endroit où tu es allé et dont tu ne parles jamais"},
+    {"id": "tt_005", "category": "about_me", "prompt": "Une petite peur que tu as encore en tant qu'adulte"},
+    {"id": "tt_006", "category": "about_me", "prompt": "Quelque chose dont tu étais convaincu enfant et qui s'est révélé faux"},
+    {"id": "tt_007", "category": "relationship", "prompt": "La première chose que tu as remarquée chez ton partenaire"},
+    {"id": "tt_008", "category": "relationship", "prompt": "Un moment où tu as su que c'était sérieux"},
+    {"id": "tt_009", "category": "relationship", "prompt": "Un cadeau de ton partenaire que tu gardes encore"},
+    {"id": "tt_010", "category": "relationship", "prompt": "Quelque chose que fait ton partenaire et qui te fait toujours rire"},
+    {"id": "tt_011", "category": "relationship", "prompt": "Une dispute entre vous qui a fini par être drôle"},
+    {"id": "tt_012", "category": "relationship", "prompt": "Quelque chose que tu aimes en secret dans la famille de ton partenaire"},
+    {"id": "tt_013", "category": "shared_memory", "prompt": "Le premier voyage que vous avez fait ensemble"},
+    {"id": "tt_014", "category": "shared_memory", "prompt": "Un repas que vous avez cuisiné ensemble et qui a mal tourné"},
+    {"id": "tt_015", "category": "shared_memory", "prompt": "Une chanson qui te rappelle une soirée ensemble"},
+    {"id": "tt_016", "category": "shared_memory", "prompt": "Une sortie d'une journée qui s'est transformée en aventure"},
+    {"id": "tt_017", "category": "shared_memory", "prompt": "La meilleure surprise que tu aies organisée pour ton partenaire"},
+    {"id": "tt_018", "category": "shared_memory", "prompt": "Un petit moment de cette année auquel tu penses souvent"},
+    {"id": "tt_019", "category": "playful", "prompt": "Une personne célèbre à qui tu as fait signe sans le vouloir"},
+    {"id": "tt_020", "category": "playful", "prompt": "Le métier le plus bizarre que tu aies eu"},
+    {"id": "tt_021", "category": "playful", "prompt": "Un endroit où tu t'es perdu et où tu as trouvé un excellent repas"},
+    {"id": "tt_022", "category": "playful", "prompt": "Un talent que tu aimerais avoir"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "game": "two_truths",
+  "language": "ar",
+  "templates": [
+    {"id": "tt_001", "category": "about_me", "prompt": "شيء من طفولتك لم تخبر به شريكك أبدًا"},
+    {"id": "tt_002", "category": "about_me", "prompt": "مهارة تعلمتها بنفسك هذا العام"},
+    {"id": "tt_003", "category": "about_me", "prompt": "طعام تتظاهر بأنك تحبه"},
+    {"id": "tt_004", "category": "about_me", "prompt": "مكان زرته ولا تتحدث عنه أبدًا"},
+    {"id": "tt_005", "category": "about_me", "prompt": "مخاوف صغيرة ما زالت لديك وأنت كبير"},
+    {"id": "tt_006", "category": "about_me", "prompt": "شيء كنت متأكدًا منه في طفولتك واتضح أنه خطأ"},
+    {"id": "tt_007", "category": "relationship", "prompt": "أول شيء لاحظته في شريكك"},
+    {"id": "tt_008", "category": "relationship", "prompt": "لحظة عرفت فيها أن هذه العلاقة جادة"},
+    {"id": "tt_009", "category": "relationship", "prompt": "هدية من شريكك ما زلت تحتفظ بها"},
+    {"id": "tt_010", "category": "relationship", "prompt": "شيء يفعله شريكك ويضحكك دائمًا"},
+    {"id": "tt_011", "category": "relationship", "prompt": "خلاف بينكما انتهى بشكل طريف"},
+    {"id": "tt_012", "category": "relationship", "prompt": "شيء في عائلة شريكك تحبه في سرك"},
+    {"id": "tt_013", "category": "shared_memory", "prompt": "أول رحلة قمتما بها معًا"},
+    {"id": "tt_014", "category": "shared_memory", "prompt": "وجبة طبختماها معًا وسارت بشكل خاطئ"},
+    {"id": "tt_015", "category": "shared_memory", "prompt": "أغنية تذكّرك بليلة قضيتماها معًا"},
+    {"id": "tt_016", "category": "shared_memory", "prompt": "نزهة ليوم واحد تحولت إلى مغامرة"},
+    {"id": "tt_017", "category": "shared_memory", "prompt": "أفضل مفاجأة حضّرتها لشريكك"},
+    {"id": "tt_018", "category": "shared_memory", "prompt": "لحظة صغيرة من هذا العام تتذكرها كثيرًا"},
+    {"id": "tt_019", "category": "playful", "prompt": "شخصية مشهورة لوحت لها دون قصد"},
+    {"id": "tt_020", "category": "playful", "prompt": "أغرب عمل قمت به على الإطلاق"},
+    {"id": "tt_021", "category": "playful", "prompt": "مكان تهت فيه ووجدت فيه أروع طعام"},
+    {"id": "tt_022", "category": "playful", "prompt": "موهبة تتمنى لو كانت لديك"}
+  ]
+}

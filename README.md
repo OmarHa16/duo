@@ -84,6 +84,9 @@ These are tracked so they are not forgotten:
   yet approved.
 - **Sign in with Apple.** Required by App Store guideline 4.8 when Google
   sign-in is offered on iOS. To be added in Section 1.
+- **Android minSdk.** The spec asks for 23. `flutter build` rewrites
+  `minSdk` to `flutter.minSdkVersion` on every build, so this project uses
+  Flutter's default. Decided in Section 0; revisit if the spec needs 23.
 - **Riverpod version.** The spec asks for Riverpod 2, but Riverpod 2's code
   generator cannot be used with `mockito` 5.8 (conflicting `source_gen`
   versions). This project uses Riverpod 3 (`flutter_riverpod` 3.x,

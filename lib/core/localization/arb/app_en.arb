@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "loveCo-op",
+  "appName": "Duo",
   "@appName": {
     "description": "The app's display name shown on the splash screen and OS launcher."
   },
@@ -11,5 +11,366 @@
   "devBadge": "DEV",
   "@devBadge": {
     "description": "Small badge shown only in the development flavor."
-  }
+  },
+  "signInTitle": "Welcome to Duo",
+  "signInBody": "Sign in to start pairing with your partner.",
+  "signInGoogle": "Continue with Google",
+  "signInFailed": "Sign-in didn't work. Please try again.",
+  "onboardingNext": "Next",
+  "onboardingBack": "Back",
+  "onboardingFinish": "Finish",
+  "onboardingNameTitle": "What should we call you?",
+  "onboardingNameHint": "Your name",
+  "onboardingNameError": "Enter a name up to 30 characters.",
+  "onboardingBirthTitle": "When were you born?",
+  "onboardingBirthPick": "Pick your birthday",
+  "onboardingBirthAdultOnly": "You must be 18 or older to use Duo.",
+  "onboardingPhotoTitle": "Add a photo",
+  "onboardingPhotoBody": "Your partner will see it on the home screen.",
+  "onboardingPhotoAdd": "Choose photo",
+  "onboardingPhotoSkip": "Skip for now",
+  "onboardingLanguageTitle": "Choose your language",
+  "onboardingConsentTitle": "Before you start",
+  "onboardingConsentTerms": "I agree to the Terms of Service",
+  "onboardingConsentPrivacy": "I agree to the Privacy Policy",
+  "onboardingConsentRequired": "Both agreements are required to continue.",
+  "pairingTitle": "Pair with your partner",
+  "pairingYourCode": "Your code",
+  "pairingExpiresIn": "Expires in {time}",
+  "@pairingExpiresIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pairingExpired": "This code has expired.",
+  "pairingNewCode": "Get a new code",
+  "pairingEnterTitle": "Have a partner's code?",
+  "pairingEnterHint": "Enter their code",
+  "pairingEnterButton": "Pair",
+  "pairingConfirmTitle": "Pair with {name}?",
+  "@pairingConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pairingConfirmBody": "You'll share moods, meetups and games. You can unpair later in Settings.",
+  "pairingConfirm": "Confirm",
+  "pairingDecline": "Not now",
+  "pairingErrorNotFound": "We couldn't find that code. Check it and try again.",
+  "pairingErrorExpired": "That code has expired. Ask your partner for a new one.",
+  "pairingErrorOwnCode": "That's your own code. Share it with your partner instead.",
+  "pairingErrorAlreadyPaired": "One of you is already paired with someone.",
+  "homeTitle": "Home",
+  "homeComingSoon": "Your home page arrives in the next section.",
+  "homeOpenSettings": "Settings",
+  "settingsTitle": "Settings",
+  "settingsLogout": "Log out",
+  "settingsUnpair": "Unpair",
+  "settingsLogoutBody": "You'll need to sign in again to use Duo.",
+  "settingsUnpairBody": "You and your partner will both be unpaired.",
+  "confirmCancel": "Cancel",
+  "confirmLogout": "Log out",
+  "confirmUnpair": "Unpair",
+  "homeMeetupTitle": "Next meetup",
+  "homeMeetupEmpty": "No meetup planned yet.",
+  "homeMeetupSuggest": "Suggest a meetup",
+  "homeMeetupWaiting": "Waiting for {name} to agree.",
+  "@homeMeetupWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMeetupIncoming": "{name} suggested a meetup.",
+  "@homeMeetupIncoming": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMeetupAgree": "Agree",
+  "homeMeetupSuggestAnother": "Suggest another",
+  "homeMeetupChange": "Change",
+  "homeMeetupNow": "It's time to meet up!",
+  "homeMeetupWhen": "{when} · {place}",
+  "@homeMeetupWhen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "countdownDays": "DAYS",
+  "countdownHours": "HOURS",
+  "countdownMinutes": "MINS",
+  "countdownSeconds": "SECS",
+  "meetupSheetTitle": "Plan a meetup",
+  "meetupSheetDate": "Date",
+  "meetupSheetTime": "Time",
+  "meetupSheetPlace": "Where",
+  "meetupSheetPlaceHint": "For example, our favourite café",
+  "meetupSheetPlaceError": "Add a place, up to 60 characters.",
+  "meetupSheetSave": "Suggest",
+  "moodCardTitle": "{name}’s mood",
+  "@moodCardTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moodNotShared": "Not shared yet.",
+  "moodUpdateMine": "Update my mood",
+  "moodSheetTitle": "How are you feeling?",
+  "moodEcstatic": "Ecstatic",
+  "moodHappy": "Happy",
+  "moodCalm": "Calm",
+  "moodNeutral": "Neutral",
+  "moodTired": "Tired",
+  "moodStressed": "Stressed",
+  "moodSad": "Sad",
+  "moodAnxious": "Anxious",
+  "moodAngry": "Angry",
+  "moodLonely": "Lonely",
+  "moodSick": "Sick",
+  "moodExcited": "Excited",
+  "updatedJustNow": "Updated just now",
+  "updatedMinutesAgo": "Updated {count, plural, =1{1 minute ago} other{{count} minutes ago}}",
+  "@updatedMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updatedHoursAgo": "Updated {count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@updatedHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updatedDaysAgo": "Updated {count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@updatedDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "affectionCardTitle": "Closeness needs",
+  "affectionCardPartner": "{name}’s needs",
+  "@affectionCardPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "affectionLevel1": "Just want a hug",
+  "affectionLevel2": "Craving closeness",
+  "affectionLevel3": "Miss you deeply",
+  "affectionLevel4": "Need quality time",
+  "affectionLevel5": "Want you here now",
+  "affectionUpdateMine": "Update my needs",
+  "affectionSheetTitle": "What do you need right now?",
+  "affectionSave": "Save",
+  "affectionHide": "Hide this card",
+  "affectionShow": "Show this card",
+  "affectionHiddenByMe": "You've hidden this card. It stays hidden for your partner too.",
+  "affectionHiddenByPartner": "{name} has hidden this card, so it's hidden for you too.",
+  "@affectionHiddenByPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homePartnerFallback": "Your partner",
+  "homeSaveError": "Couldn't save. Please try again.",
+  "homeLoadError": "Couldn't load this. Pull down to try again.",
+  "gamesTitle": "Games",
+  "gamesGuessTitle": "Guess My Day",
+  "gamesGuessBlurb": "One answers, the other guesses.",
+  "gamesWyrTitle": "Would You Rather",
+  "gamesWyrBlurb": "Pick a side, then see where you match.",
+  "gamesComingSoon": "Coming soon",
+  "gamesFreeRoundLeft": "Free round today",
+  "gamesLocked": "Unlock today to play",
+  "gamesPlay": "Play",
+  "gamesUnlockTitle": "Unlock today",
+  "gamesUnlockBody": "Watch 3 short ads to play every game today, or go Premium.",
+  "gamesAdsProgress": "{done}/{total} ads watched",
+  "@gamesAdsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesWatchAd": "Watch an ad",
+  "gamesUpgrade": "Upgrade to Premium",
+  "gamesUpgradeSoon": "Premium arrives in a later update.",
+  "gamesAdDevNote": "Dev build: a mock ad counts straight away.",
+  "gamesPassPhone": "Pass the phone to your partner. No peeking!",
+  "gamesReady": "I'm ready",
+  "gamesAnswerPrompt": "Answer for yourself",
+  "gamesGuessPrompt": "Guess what they picked",
+  "gamesQuestionCount": "Question {current} of {total}",
+  "@gamesQuestionCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesNext": "Next",
+  "gamesFinish": "See result",
+  "gamesScore": "{score} of {total} right",
+  "@gamesScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesPlayAgain": "Play again",
+  "gamesBackToHub": "Back to games",
+  "gamesWyrSame": "{count}/10 same brain",
+  "@gamesWyrSame": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesOptionA": "Option A",
+  "gamesOptionB": "Option B",
+  "gamesMatch": "Match",
+  "gamesMismatch": "Different",
+  "gamesWhyLabel": "Why? (optional)",
+  "gamesWhyHint": "One line about your choice",
+  "gamesSwipeHint": "Swipe right for A, left for B, or tap a button.",
+  "gamesSliderValue": "Your answer: {value} of 5",
+  "@gamesSliderValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLanguage": "Language",
+  "twoTruthsTitle": "Two Truths & a Lie",
+  "twoTruthsBlurb": "Three statements, one lie. Can your partner spot it?",
+  "twoTruthsWriteTitle": "Write three statements",
+  "twoTruthsStatementLabel": "Statement {number}",
+  "@twoTruthsStatementLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "twoTruthsLieLabel": "This one is the lie",
+  "twoTruthsSubmit": "Hide it and pass the phone",
+  "twoTruthsError": "Fill in all three and mark the lie.",
+  "twoTruthsGuessTitle": "Which one is the lie?",
+  "twoTruthsGuessButton": "Guess this one",
+  "twoTruthsRightGuess": "You caught it!",
+  "twoTruthsWrongGuess": "Not this time.",
+  "twoTruthsRevealLie": "The lie was statement {number}.",
+  "@twoTruthsRevealLie": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "storyBuilderTitle": "Story Builder",
+  "storyBuilderBlurb": "Take turns writing a story, eight turns long.",
+  "storyBuilderTurnOf": "Turn {number} of {total}",
+  "@storyBuilderTurnOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "storyBuilderSeedLabel": "Start with this",
+  "storyBuilderSentenceHint": "Write the next sentence",
+  "storyBuilderOrPick": "Or pick a branch",
+  "storyBuilderAdd": "Add to the story",
+  "storyBuilderEmpty": "Write a sentence first.",
+  "storyBuilderPassTo": "Pass the phone to your partner.",
+  "storyBuilderEnd": "The End",
+  "storyBuilderShare": "Share story card",
+  "storyBuilderCardCaption": "Our story, made in Duo",
+  "storyBuilderShareFailed": "Could not share the card. Try again.",
+  "sameBrainTitle": "Same Brain",
+  "sameBrainBlurb": "Ten quick questions, ten seconds each. How alike do you think?",
+  "sameBrainInvite": "Invite your partner",
+  "sameBrainWaiting": "Waiting for your partner to join…",
+  "sameBrainJoin": "Join now",
+  "sameBrainJoinInvite": "Your partner invited you to play.",
+  "sameBrainExpired": "This invite has expired. Send a new one.",
+  "sameBrainQuestionOf": "Question {number} of {total}",
+  "@sameBrainQuestionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sameBrainSecondsLeft": "{seconds}s",
+  "@sameBrainSecondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sameBrainWaitingAnswer": "Waiting for your partner's answer…",
+  "sameBrainMatch": "You matched!",
+  "sameBrainMismatch": "Different this time.",
+  "sameBrainNext": "Next question",
+  "sameBrainScoreTitle": "Your Same Brain score",
+  "sameBrainScorePercent": "{percent}% Same Brain",
+  "@sameBrainScorePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "sameBrainShare": "Share score card",
+  "sameBrainRematch": "Rematch",
+  "sameBrainCardCaption": "Same Brain, made in Duo",
+  "sameBrainErrorExpired": "The lobby closed after five minutes. Send a new invite.",
+  "sameBrainErrorBusy": "A round is already in progress.",
+  "sameBrainErrorGeneric": "Something went wrong. Please try again."
 }

@@ -1,0 +1,28 @@
+{
+  "game": "two_truths",
+  "language": "es",
+  "templates": [
+    {"id": "tt_001", "category": "about_me", "prompt": "Algo que nunca le has contado a tu pareja de tu infancia"},
+    {"id": "tt_002", "category": "about_me", "prompt": "Una habilidad que aprendiste por tu cuenta este año"},
+    {"id": "tt_003", "category": "about_me", "prompt": "Una comida que finges que te gusta"},
+    {"id": "tt_004", "category": "about_me", "prompt": "Un lugar en el que has estado y del que nunca hablas"},
+    {"id": "tt_005", "category": "about_me", "prompt": "Un pequeño miedo que todavía tienes de adulto"},
+    {"id": "tt_006", "category": "about_me", "prompt": "Algo en lo que estabas convencido de niño y resultó ser falso"},
+    {"id": "tt_007", "category": "relationship", "prompt": "Lo primero que notaste de tu pareja"},
+    {"id": "tt_008", "category": "relationship", "prompt": "Un momento en el que supiste que iba en serio"},
+    {"id": "tt_009", "category": "relationship", "prompt": "Un regalo de tu pareja que todavía conservas"},
+    {"id": "tt_010", "category": "relationship", "prompt": "Algo que hace tu pareja y siempre te hace reír"},
+    {"id": "tt_011", "category": "relationship", "prompt": "Una discusión que tuvisteis y que acabó siendo graciosa"},
+    {"id": "tt_012", "category": "relationship", "prompt": "Algo que en secreto te gusta de la familia de tu pareja"},
+    {"id": "tt_013", "category": "shared_memory", "prompt": "El primer viaje que hicisteis juntos"},
+    {"id": "tt_014", "category": "shared_memory", "prompt": "Una comida que cocinasteis juntos y salió mal"},
+    {"id": "tt_015", "category": "shared_memory", "prompt": "Una canción que te recuerda una noche juntos"},
+    {"id": "tt_016", "category": "shared_memory", "prompt": "Una salida de un día que acabó siendo una aventura"},
+    {"id": "tt_017", "category": "shared_memory", "prompt": "La mejor sorpresa que has preparado para tu pareja"},
+    {"id": "tt_018", "category": "shared_memory", "prompt": "Un pequeño momento de este año en el que piensas a menudo"},
+    {"id": "tt_019", "category": "playful", "prompt": "Una persona famosa a la que has saludado sin querer"},
+    {"id": "tt_020", "category": "playful", "prompt": "El trabajo más raro que has tenido"},
+    {"id": "tt_021", "category": "playful", "prompt": "Un lugar donde te perdiste y encontraste una comida estupenda"},
+    {"id": "tt_022", "category": "playful", "prompt": "Un talento que te gustaría tener"}
+  ]
+}

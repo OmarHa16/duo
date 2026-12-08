@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:duo/core/config/shared_preferences_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The five languages Duo supports (spec §2.8).
+/// The languages Duo supports: the five from spec §2.8 plus Arabic.
 abstract final class AppLocales {
   /// English.
   static const Locale en = Locale('en');
@@ -23,8 +23,11 @@ abstract final class AppLocales {
   /// French.
   static const Locale fr = Locale('fr');
 
+  /// Arabic. Right-to-left; Flutter mirrors the layout automatically.
+  static const Locale ar = Locale('ar');
+
   /// All supported locales, in picker order.
-  static const List<Locale> supported = [en, es, zhHans, hi, fr];
+  static const List<Locale> supported = [en, es, zhHans, hi, fr, ar];
 
   /// Returns the supported locale for [device], falling back to English.
   static Locale resolve(Locale? device) {
