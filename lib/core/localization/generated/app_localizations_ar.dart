@@ -772,4 +772,114 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get locationSaveFailed =>
       'تعذّر الحفظ. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get aiTitle => 'حلّ المشكلات';
+
+  @override
+  String get aiIntro => 'أخبرني بما حدث. سأساعدكما على الاستماع لبعضكما.';
+
+  @override
+  String get aiInputHint => 'صف ما حدث';
+
+  @override
+  String get aiSend => 'إرسال';
+
+  @override
+  String get aiTyping => 'أفكّر…';
+
+  @override
+  String get aiUpgradeTitle => 'لقد استخدمتَ جلستك المجانية';
+
+  @override
+  String get aiUpgradeBody => 'اشترك في النسخة المميزة لجلسات غير محدودة.';
+
+  @override
+  String get aiUpgradeAction => 'فهمت';
+
+  @override
+  String get aiCrisisBody =>
+      'يبدو أنك تمر بوقت صعب. يرجى التواصل الآن مع شخص تثق به أو مع خدمات الأزمات المحلية.';
+
+  @override
+  String get aiSafetyBody =>
+      'لا أستطيع المساعدة في الوساطة في هذا الأمر. إذا شعر أحدكما بعدم الأمان، فاتصل بخدمات الطوارئ المحلية أو بخط الدعم.';
+
+  @override
+  String get aiFailed => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get aiWriteLetters => 'كتابة رسائل الاعتذار';
+
+  @override
+  String get aiLetterIntro =>
+      'اكتب اعتذارًا قصيرًا وصادقًا بكلماتك. سيراه شريكك بعد اكتمال الرسالتين.';
+
+  @override
+  String get aiLetterHint => 'رسالتك';
+
+  @override
+  String get aiLetterMinimum => '80 حرفًا على الأقل';
+
+  @override
+  String get aiLetterSubmit => 'إرسال رسالتي';
+
+  @override
+  String get aiLetterWaiting => 'تم إرسال رسالتك. بانتظار رسالة شريكك.';
+
+  @override
+  String get aiLetterTooShort => 'يجب أن تحتوي رسالتك على 80 حرفًا على الأقل.';
+
+  @override
+  String get aiPartnerLetterTitle => 'رسالة شريكك';
+
+  @override
+  String get aiAcceptApology => 'قبول الاعتذار';
+
+  @override
+  String get aiAcceptWarningTitle => 'هل تقبل هذا الاعتذار؟';
+
+  @override
+  String get aiAcceptWarning =>
+      'قبول الاعتذار يغلق هذه الجلسة ويحفظها في سجلك. يمكنك دائمًا فتح جلسة جديدة.';
+
+  @override
+  String get aiAcceptConfirm => 'قبول';
+
+  @override
+  String get aiCancel => 'إلغاء';
+
+  @override
+  String get aiAcceptedWaiting => 'قبلت. بانتظار قبول شريكك.';
+
+  @override
+  String get aiResolvedTitle => 'تم حل الجلسة';
+
+  @override
+  String get aiResolvedBody => 'قبلتما الاعتذار معًا. تم حفظ الجلسة في سجلك.';
+
+  @override
+  String get aiHistoryTitle => 'سجل الجلسات';
+
+  @override
+  String get aiHistoryTooltip => 'السجل';
+
+  @override
+  String get aiHistoryEmpty => 'لا توجد جلسات بعد.';
+
+  @override
+  String get aiPhaseActive => 'قيد التقدم';
+
+  @override
+  String get aiPhaseApology => 'رسائل الاعتذار';
+
+  @override
+  String get aiPhaseResolved => 'تم الحل';
+
+  @override
+  String get aiNeedsReply =>
+      'احصل على رد من الذكاء الاصطناعي أولًا، ثم اكتب رسائل الاعتذار.';
+
+  @override
+  String get aiNewSession => 'جلسة جديدة';
 }

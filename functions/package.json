@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "tsc && node --test lib/games_logic.test.js lib/push_logic.test.js",
+    "test": "tsc && node --test lib/games_logic.test.js lib/push_logic.test.js lib/ai_logic.test.js lib/ai_gemini.test.js",
     "deploy": "firebase deploy --only functions"
   },
   "dependencies": {

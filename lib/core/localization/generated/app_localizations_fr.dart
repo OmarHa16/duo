@@ -795,4 +795,119 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get locationSaveFailed =>
       'Enregistrement impossible. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get aiTitle => 'Résoudre un problème';
+
+  @override
+  String get aiIntro =>
+      'Dites-moi ce qui s\'est passé. Je vous aiderai à vous écouter.';
+
+  @override
+  String get aiInputHint => 'Décrivez ce qui s\'est passé';
+
+  @override
+  String get aiSend => 'Envoyer';
+
+  @override
+  String get aiTyping => 'Je réfléchis…';
+
+  @override
+  String get aiUpgradeTitle => 'Vous avez utilisé votre session gratuite';
+
+  @override
+  String get aiUpgradeBody => 'Passez en premium pour des sessions illimitées.';
+
+  @override
+  String get aiUpgradeAction => 'D\'accord';
+
+  @override
+  String get aiCrisisBody =>
+      'Vous semblez traverser quelque chose de lourd. Contactez dès maintenant une personne de confiance ou les services d\'urgence de votre région.';
+
+  @override
+  String get aiSafetyBody =>
+      'Je ne peux pas aider à médier sur ce sujet. Si quelqu\'un se sent en danger, contactez les urgences ou une ligne d\'écoute.';
+
+  @override
+  String get aiFailed => 'Un problème est survenu. Veuillez réessayer.';
+
+  @override
+  String get aiWriteLetters => 'Écrire des lettres d\'excuses';
+
+  @override
+  String get aiLetterIntro =>
+      'Écrivez des excuses courtes et sincères, avec vos mots. Votre partenaire la verra quand les deux lettres seront prêtes.';
+
+  @override
+  String get aiLetterHint => 'Votre lettre';
+
+  @override
+  String get aiLetterMinimum => 'Au moins 80 caractères';
+
+  @override
+  String get aiLetterSubmit => 'Envoyer ma lettre';
+
+  @override
+  String get aiLetterWaiting =>
+      'Votre lettre est envoyée. En attente de celle de votre partenaire.';
+
+  @override
+  String get aiLetterTooShort =>
+      'Votre lettre doit contenir au moins 80 caractères.';
+
+  @override
+  String get aiPartnerLetterTitle => 'La lettre de votre partenaire';
+
+  @override
+  String get aiAcceptApology => 'Accepter les excuses';
+
+  @override
+  String get aiAcceptWarningTitle => 'Accepter ces excuses ?';
+
+  @override
+  String get aiAcceptWarning =>
+      'Accepter ferme cette session et l\'enregistre dans votre historique. Vous pouvez toujours en ouvrir une nouvelle.';
+
+  @override
+  String get aiAcceptConfirm => 'Accepter';
+
+  @override
+  String get aiCancel => 'Annuler';
+
+  @override
+  String get aiAcceptedWaiting =>
+      'Vous avez accepté. En attente de l\'acceptation de votre partenaire.';
+
+  @override
+  String get aiResolvedTitle => 'Session résolue';
+
+  @override
+  String get aiResolvedBody =>
+      'Vous avez tous les deux accepté. Elle est enregistrée dans votre historique.';
+
+  @override
+  String get aiHistoryTitle => 'Historique des sessions';
+
+  @override
+  String get aiHistoryTooltip => 'Historique';
+
+  @override
+  String get aiHistoryEmpty => 'Aucune session pour le moment.';
+
+  @override
+  String get aiPhaseActive => 'En cours';
+
+  @override
+  String get aiPhaseApology => 'Lettres d\'excuses';
+
+  @override
+  String get aiPhaseResolved => 'Résolue';
+
+  @override
+  String get aiNeedsReply =>
+      'Obtenez d\'abord une réponse de l\'IA, puis écrivez les lettres d\'excuses.';
+
+  @override
+  String get aiNewSession => 'Nouvelle session';
 }

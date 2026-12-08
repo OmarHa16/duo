@@ -14,6 +14,8 @@ initializeApp();
 const db = getFirestore();
 const REGION = "us-central1";
 
+export { aiMediate } from "./ai";
+
 export {
   inviteSameBrain,
   joinSameBrain,
@@ -155,3 +157,10 @@ export const unpair = onCall({ region: REGION }, async (request) => {
   });
   return {};
 });
+export {
+  aiAcceptApology,
+  aiSessionHistory,
+  aiSessionView,
+  aiStartApology,
+  aiSubmitLetter,
+} from "./ai_apology";

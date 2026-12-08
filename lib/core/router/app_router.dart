@@ -1,3 +1,5 @@
+import 'package:duo/features/ai/presentation/ai_chat_screen.dart';
+import 'package:duo/features/ai/presentation/ai_history_screen.dart';
 import 'package:duo/features/auth/application/session_controller.dart';
 import 'package:duo/features/auth/presentation/sign_in_screen.dart';
 import 'package:duo/features/games/presentation/games_hub_screen.dart';
@@ -56,6 +58,12 @@ abstract final class AppRoutes {
 
   /// Location tracker: saved places and partner pin (spec §5, always free).
   static const String location = '/location';
+
+  /// AI problem fixer chat (spec §2.10, Section 6).
+  static const String aiFixer = '/ai';
+
+  /// AI problem fixer session history (spec §2.4).
+  static const String aiHistory = '/ai/history';
 }
 
 /// Where a session should land once the splash is done.
@@ -91,6 +99,8 @@ String? redirectFor({
           AppRoutes.storyBuilder,
           AppRoutes.sameBrain,
           AppRoutes.location,
+          AppRoutes.aiFixer,
+          AppRoutes.aiHistory,
         }
       : {target};
   return allowed.contains(location) ? null : target;
@@ -178,6 +188,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.location,
         name: 'location',
         builder: (context, state) => const LocationScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiFixer,
+        name: 'aiFixer',
+        builder: (context, state) => const AiChatScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiHistory,
+        name: 'aiHistory',
+        builder: (context, state) => const AiHistoryScreen(),
       ),
     ],
   );

@@ -787,4 +787,116 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get locationSaveFailed =>
       'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get aiTitle => 'Resolver problemas';
+
+  @override
+  String get aiIntro => 'Cuéntame qué pasó. Os ayudaré a escucharos.';
+
+  @override
+  String get aiInputHint => 'Describe lo que pasó';
+
+  @override
+  String get aiSend => 'Enviar';
+
+  @override
+  String get aiTyping => 'Pensando…';
+
+  @override
+  String get aiUpgradeTitle => 'Has usado tu sesión gratuita';
+
+  @override
+  String get aiUpgradeBody => 'Hazte premium para sesiones ilimitadas.';
+
+  @override
+  String get aiUpgradeAction => 'Entendido';
+
+  @override
+  String get aiCrisisBody =>
+      'Parece que estás pasando por algo muy duro. Por favor, contacta ahora con alguien de confianza o con los servicios de crisis de tu zona.';
+
+  @override
+  String get aiSafetyBody =>
+      'No puedo ayudar a mediar en esto. Si alguien se siente en peligro, contacta con los servicios de emergencia o una línea de apoyo.';
+
+  @override
+  String get aiFailed => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get aiWriteLetters => 'Escribir cartas de disculpa';
+
+  @override
+  String get aiLetterIntro =>
+      'Escribe una disculpa breve y sincera con tus propias palabras. Tu pareja la verá cuando ambas cartas estén listas.';
+
+  @override
+  String get aiLetterHint => 'Tu carta';
+
+  @override
+  String get aiLetterMinimum => 'Al menos 80 caracteres';
+
+  @override
+  String get aiLetterSubmit => 'Enviar mi carta';
+
+  @override
+  String get aiLetterWaiting =>
+      'Tu carta está lista. Esperando la carta de tu pareja.';
+
+  @override
+  String get aiLetterTooShort => 'Tu carta necesita al menos 80 caracteres.';
+
+  @override
+  String get aiPartnerLetterTitle => 'La carta de tu pareja';
+
+  @override
+  String get aiAcceptApology => 'Aceptar disculpa';
+
+  @override
+  String get aiAcceptWarningTitle => '¿Aceptar esta disculpa?';
+
+  @override
+  String get aiAcceptWarning =>
+      'Al aceptar, se cierra esta sesión y se guarda en tu historial. Siempre puedes abrir una nueva sesión.';
+
+  @override
+  String get aiAcceptConfirm => 'Aceptar';
+
+  @override
+  String get aiCancel => 'Cancelar';
+
+  @override
+  String get aiAcceptedWaiting =>
+      'Aceptaste. Esperando a que tu pareja acepte.';
+
+  @override
+  String get aiResolvedTitle => 'Sesión resuelta';
+
+  @override
+  String get aiResolvedBody => 'Ambos aceptaron. Se guardó en tu historial.';
+
+  @override
+  String get aiHistoryTitle => 'Historial de sesiones';
+
+  @override
+  String get aiHistoryTooltip => 'Historial';
+
+  @override
+  String get aiHistoryEmpty => 'No hay sesiones todavía.';
+
+  @override
+  String get aiPhaseActive => 'En curso';
+
+  @override
+  String get aiPhaseApology => 'Cartas de disculpa';
+
+  @override
+  String get aiPhaseResolved => 'Resuelta';
+
+  @override
+  String get aiNeedsReply =>
+      'Primero recibe una respuesta de la IA y luego escribe las cartas de disculpa.';
+
+  @override
+  String get aiNewSession => 'Nueva sesión';
 }

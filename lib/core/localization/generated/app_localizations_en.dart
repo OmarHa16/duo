@@ -778,4 +778,118 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get locationSaveFailed =>
       'Could not save. Check your connection and try again.';
+
+  @override
+  String get aiTitle => 'Problem fixer';
+
+  @override
+  String get aiIntro =>
+      'Tell me what happened. I will help you both hear each other.';
+
+  @override
+  String get aiInputHint => 'Describe what happened';
+
+  @override
+  String get aiSend => 'Send';
+
+  @override
+  String get aiTyping => 'Thinking…';
+
+  @override
+  String get aiUpgradeTitle => 'You\'ve used your free session';
+
+  @override
+  String get aiUpgradeBody => 'Go premium for unlimited sessions.';
+
+  @override
+  String get aiUpgradeAction => 'Got it';
+
+  @override
+  String get aiCrisisBody =>
+      'It sounds like you may be going through something heavy. Please reach out to someone you trust or to local crisis services now.';
+
+  @override
+  String get aiSafetyBody =>
+      'I can\'t help mediate this one. If anyone feels unsafe, contact local emergency services or a support line.';
+
+  @override
+  String get aiFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get aiWriteLetters => 'Write apology letters';
+
+  @override
+  String get aiLetterIntro =>
+      'Write a short, honest apology in your own words. Your partner sees it once both letters are in.';
+
+  @override
+  String get aiLetterHint => 'Your letter';
+
+  @override
+  String get aiLetterMinimum => 'At least 80 characters';
+
+  @override
+  String get aiLetterSubmit => 'Send my letter';
+
+  @override
+  String get aiLetterWaiting =>
+      'Your letter is in. Waiting for your partner\'s letter.';
+
+  @override
+  String get aiLetterTooShort => 'Your letter needs at least 80 characters.';
+
+  @override
+  String get aiPartnerLetterTitle => 'Your partner\'s letter';
+
+  @override
+  String get aiAcceptApology => 'Accept apology';
+
+  @override
+  String get aiAcceptWarningTitle => 'Accept this apology?';
+
+  @override
+  String get aiAcceptWarning =>
+      'Accepting closes this session and saves it to your history. You can always open a new session.';
+
+  @override
+  String get aiAcceptConfirm => 'Accept';
+
+  @override
+  String get aiCancel => 'Cancel';
+
+  @override
+  String get aiAcceptedWaiting =>
+      'You accepted. Waiting for your partner to accept.';
+
+  @override
+  String get aiResolvedTitle => 'Session resolved';
+
+  @override
+  String get aiResolvedBody =>
+      'You both accepted. It is saved to your history.';
+
+  @override
+  String get aiHistoryTitle => 'Session history';
+
+  @override
+  String get aiHistoryTooltip => 'History';
+
+  @override
+  String get aiHistoryEmpty => 'No sessions yet.';
+
+  @override
+  String get aiPhaseActive => 'In progress';
+
+  @override
+  String get aiPhaseApology => 'Apology letters';
+
+  @override
+  String get aiPhaseResolved => 'Resolved';
+
+  @override
+  String get aiNeedsReply =>
+      'Get an AI reply first, then write apology letters.';
+
+  @override
+  String get aiNewSession => 'New session';
 }

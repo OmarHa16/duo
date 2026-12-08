@@ -4,6 +4,8 @@ import 'package:duo/core/config/app_config.dart';
 import 'package:duo/core/config/env.dart';
 import 'package:duo/core/config/shared_preferences_provider.dart';
 import 'package:duo/core/notifications/push_providers.dart';
+import 'package:duo/features/ai/application/ai_chat_controller.dart';
+import 'package:duo/features/ai/data/firebase_ai_backend.dart';
 import 'package:duo/features/auth/application/session_controller.dart';
 import 'package:duo/features/auth/data/firebase_duo_backend.dart';
 import 'package:duo/features/games/application/games_providers.dart';
@@ -46,6 +48,9 @@ Future<void> bootstrap(AppConfig config) async {
       ),
       locationBackendProvider.overrideWithValue(
         FirebaseLocationBackend(firestore: FirebaseFirestore.instance),
+      ),
+      aiBackendProvider.overrideWithValue(
+        FirebaseAiBackend(region: backendRegion),
       ),
     ],
   );

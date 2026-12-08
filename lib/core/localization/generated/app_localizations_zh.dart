@@ -754,4 +754,109 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get locationSaveFailed => '保存失败，请检查网络后重试。';
+
+  @override
+  String get aiTitle => '问题解决';
+
+  @override
+  String get aiIntro => '告诉我发生了什么，我会帮你们互相倾听。';
+
+  @override
+  String get aiInputHint => '描述发生的事情';
+
+  @override
+  String get aiSend => '发送';
+
+  @override
+  String get aiTyping => '思考中…';
+
+  @override
+  String get aiUpgradeTitle => '你的免费会话已用完';
+
+  @override
+  String get aiUpgradeBody => '升级为高级版即可无限次使用。';
+
+  @override
+  String get aiUpgradeAction => '知道了';
+
+  @override
+  String get aiCrisisBody => '看起来你正在经历一些艰难的事情。请立即联系你信任的人或当地的危机援助服务。';
+
+  @override
+  String get aiSafetyBody => '这件事我无法协助调解。如果任何人感到不安全，请联系当地紧急服务或支持热线。';
+
+  @override
+  String get aiFailed => '出了点问题，请重试。';
+
+  @override
+  String get aiWriteLetters => '撰写道歉信';
+
+  @override
+  String get aiLetterIntro => '用你自己的话写一封简短而真诚的道歉信。两封信都提交后，你的伴侣才会看到。';
+
+  @override
+  String get aiLetterHint => '你的信';
+
+  @override
+  String get aiLetterMinimum => '至少 80 个字符';
+
+  @override
+  String get aiLetterSubmit => '发送我的信';
+
+  @override
+  String get aiLetterWaiting => '你的信已提交，等待伴侣的信。';
+
+  @override
+  String get aiLetterTooShort => '你的信至少需要 80 个字符。';
+
+  @override
+  String get aiPartnerLetterTitle => '伴侣的信';
+
+  @override
+  String get aiAcceptApology => '接受道歉';
+
+  @override
+  String get aiAcceptWarningTitle => '接受这份道歉吗？';
+
+  @override
+  String get aiAcceptWarning => '接受后，本次会话将关闭并保存到历史记录中。你随时可以开启新的会话。';
+
+  @override
+  String get aiAcceptConfirm => '接受';
+
+  @override
+  String get aiCancel => '取消';
+
+  @override
+  String get aiAcceptedWaiting => '你已接受，等待伴侣接受。';
+
+  @override
+  String get aiResolvedTitle => '会话已解决';
+
+  @override
+  String get aiResolvedBody => '你们双方都已接受，已保存到历史记录中。';
+
+  @override
+  String get aiHistoryTitle => '会话历史';
+
+  @override
+  String get aiHistoryTooltip => '历史';
+
+  @override
+  String get aiHistoryEmpty => '还没有会话。';
+
+  @override
+  String get aiPhaseActive => '进行中';
+
+  @override
+  String get aiPhaseApology => '道歉信';
+
+  @override
+  String get aiPhaseResolved => '已解决';
+
+  @override
+  String get aiNeedsReply => '请先获得 AI 回复，然后再撰写道歉信。';
+
+  @override
+  String get aiNewSession => '新会话';
 }

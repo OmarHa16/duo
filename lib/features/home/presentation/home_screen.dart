@@ -23,6 +23,11 @@ class HomeScreen extends ConsumerWidget {
         title: Text(l10n.homeTitle),
         actions: [
           IconButton(
+            tooltip: l10n.aiTitle,
+            icon: const Icon(Icons.auto_fix_high_outlined),
+            onPressed: () => context.push(AppRoutes.aiFixer),
+          ),
+          IconButton(
             tooltip: l10n.locationTitle,
             icon: const Icon(Icons.map_outlined),
             onPressed: () => context.push(AppRoutes.location),

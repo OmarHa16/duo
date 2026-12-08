@@ -1464,6 +1464,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save. Check your connection and try again.'**
   String get locationSaveFailed;
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem fixer'**
+  String get aiTitle;
+
+  /// No description provided for @aiIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me what happened. I will help you both hear each other.'**
+  String get aiIntro;
+
+  /// No description provided for @aiInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what happened'**
+  String get aiInputHint;
+
+  /// No description provided for @aiSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get aiSend;
+
+  /// No description provided for @aiTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get aiTyping;
+
+  /// No description provided for @aiUpgradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used your free session'**
+  String get aiUpgradeTitle;
+
+  /// No description provided for @aiUpgradeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Go premium for unlimited sessions.'**
+  String get aiUpgradeBody;
+
+  /// No description provided for @aiUpgradeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get aiUpgradeAction;
+
+  /// No description provided for @aiCrisisBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It sounds like you may be going through something heavy. Please reach out to someone you trust or to local crisis services now.'**
+  String get aiCrisisBody;
+
+  /// No description provided for @aiSafetyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t help mediate this one. If anyone feels unsafe, contact local emergency services or a support line.'**
+  String get aiSafetyBody;
+
+  /// No description provided for @aiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get aiFailed;
+
+  /// No description provided for @aiWriteLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'Write apology letters'**
+  String get aiWriteLetters;
+
+  /// No description provided for @aiLetterIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a short, honest apology in your own words. Your partner sees it once both letters are in.'**
+  String get aiLetterIntro;
+
+  /// No description provided for @aiLetterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your letter'**
+  String get aiLetterHint;
+
+  /// No description provided for @aiLetterMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 80 characters'**
+  String get aiLetterMinimum;
+
+  /// No description provided for @aiLetterSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send my letter'**
+  String get aiLetterSubmit;
+
+  /// No description provided for @aiLetterWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your letter is in. Waiting for your partner\'s letter.'**
+  String get aiLetterWaiting;
+
+  /// No description provided for @aiLetterTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Your letter needs at least 80 characters.'**
+  String get aiLetterTooShort;
+
+  /// No description provided for @aiPartnerLetterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner\'s letter'**
+  String get aiPartnerLetterTitle;
+
+  /// No description provided for @aiAcceptApology.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept apology'**
+  String get aiAcceptApology;
+
+  /// No description provided for @aiAcceptWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept this apology?'**
+  String get aiAcceptWarningTitle;
+
+  /// No description provided for @aiAcceptWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepting closes this session and saves it to your history. You can always open a new session.'**
+  String get aiAcceptWarning;
+
+  /// No description provided for @aiAcceptConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get aiAcceptConfirm;
+
+  /// No description provided for @aiCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get aiCancel;
+
+  /// No description provided for @aiAcceptedWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'You accepted. Waiting for your partner to accept.'**
+  String get aiAcceptedWaiting;
+
+  /// No description provided for @aiResolvedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session resolved'**
+  String get aiResolvedTitle;
+
+  /// No description provided for @aiResolvedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You both accepted. It is saved to your history.'**
+  String get aiResolvedBody;
+
+  /// No description provided for @aiHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session history'**
+  String get aiHistoryTitle;
+
+  /// No description provided for @aiHistoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get aiHistoryTooltip;
+
+  /// No description provided for @aiHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet.'**
+  String get aiHistoryEmpty;
+
+  /// No description provided for @aiPhaseActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get aiPhaseActive;
+
+  /// No description provided for @aiPhaseApology.
+  ///
+  /// In en, this message translates to:
+  /// **'Apology letters'**
+  String get aiPhaseApology;
+
+  /// No description provided for @aiPhaseResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get aiPhaseResolved;
+
+  /// No description provided for @aiNeedsReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Get an AI reply first, then write apology letters.'**
+  String get aiNeedsReply;
+
+  /// No description provided for @aiNewSession.
+  ///
+  /// In en, this message translates to:
+  /// **'New session'**
+  String get aiNewSession;
 }
 
 class _AppLocalizationsDelegate

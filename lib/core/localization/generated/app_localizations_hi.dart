@@ -777,4 +777,117 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get locationSaveFailed =>
       'सहेजा नहीं जा सका। अपना कनेक्शन जांचें और फिर कोशिश करें।';
+
+  @override
+  String get aiTitle => 'समस्या सुलझाएँ';
+
+  @override
+  String get aiIntro =>
+      'मुझे बताइए क्या हुआ। मैं आप दोनों को एक-दूसरे की बात सुनने में मदद करूँगा।';
+
+  @override
+  String get aiInputHint => 'जो हुआ उसका वर्णन करें';
+
+  @override
+  String get aiSend => 'भेजें';
+
+  @override
+  String get aiTyping => 'सोच रहा हूँ…';
+
+  @override
+  String get aiUpgradeTitle => 'आपका मुफ़्त सत्र खत्म हो गया है';
+
+  @override
+  String get aiUpgradeBody => 'असीमित सत्रों के लिए प्रीमियम लें।';
+
+  @override
+  String get aiUpgradeAction => 'समझ गया';
+
+  @override
+  String get aiCrisisBody =>
+      'लगता है आप किसी भारी स्थिति से गुज़र रहे हैं। कृपया अभी किसी भरोसेमंद व्यक्ति या अपने क्षेत्र की संकट सहायता सेवा से संपर्क करें।';
+
+  @override
+  String get aiSafetyBody =>
+      'इसमें मैं मध्यस्थता नहीं कर सकता। अगर कोई खुद को असुरक्षित महसूस करता है, तो स्थानीय आपातकालीन सेवा या हेल्पलाइन से संपर्क करें।';
+
+  @override
+  String get aiFailed => 'कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get aiWriteLetters => 'माफ़ी पत्र लिखें';
+
+  @override
+  String get aiLetterIntro =>
+      'अपने शब्दों में एक छोटी, सच्ची माफ़ी लिखें। दोनों पत्र आने के बाद आपका साथी इसे देखेगा।';
+
+  @override
+  String get aiLetterHint => 'आपका पत्र';
+
+  @override
+  String get aiLetterMinimum => 'कम से कम 80 अक्षर';
+
+  @override
+  String get aiLetterSubmit => 'मेरा पत्र भेजें';
+
+  @override
+  String get aiLetterWaiting =>
+      'आपका पत्र पहुँच गया है। साथी के पत्र का इंतज़ार है।';
+
+  @override
+  String get aiLetterTooShort => 'आपके पत्र में कम से कम 80 अक्षर होने चाहिए।';
+
+  @override
+  String get aiPartnerLetterTitle => 'आपके साथी का पत्र';
+
+  @override
+  String get aiAcceptApology => 'माफ़ी स्वीकार करें';
+
+  @override
+  String get aiAcceptWarningTitle => 'यह माफ़ी स्वीकार करें?';
+
+  @override
+  String get aiAcceptWarning =>
+      'स्वीकार करने पर यह सत्र बंद होकर आपके इतिहास में सहेजा जाएगा। आप हमेशा नया सत्र खोल सकते हैं।';
+
+  @override
+  String get aiAcceptConfirm => 'स्वीकार करें';
+
+  @override
+  String get aiCancel => 'रद्द करें';
+
+  @override
+  String get aiAcceptedWaiting =>
+      'आपने स्वीकार कर लिया है। साथी के स्वीकार करने का इंतज़ार है।';
+
+  @override
+  String get aiResolvedTitle => 'सत्र हल हो गया';
+
+  @override
+  String get aiResolvedBody =>
+      'आप दोनों ने स्वीकार किया। यह आपके इतिहास में सहेजा गया है।';
+
+  @override
+  String get aiHistoryTitle => 'सत्र इतिहास';
+
+  @override
+  String get aiHistoryTooltip => 'इतिहास';
+
+  @override
+  String get aiHistoryEmpty => 'अभी कोई सत्र नहीं है।';
+
+  @override
+  String get aiPhaseActive => 'चल रहा है';
+
+  @override
+  String get aiPhaseApology => 'माफ़ी पत्र';
+
+  @override
+  String get aiPhaseResolved => 'हल हो गया';
+
+  @override
+  String get aiNeedsReply => 'पहले AI का जवाब लें, फिर माफ़ी पत्र लिखें।';
+
+  @override
+  String get aiNewSession => 'नया सत्र';
 }
