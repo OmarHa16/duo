@@ -1,6 +1,7 @@
 import 'package:duo/core/config/clock.dart';
 import 'package:duo/core/localization/generated/app_localizations.dart';
 import 'package:duo/core/widgets/duo_button.dart';
+import 'package:duo/features/ads/application/rewarded_ad_provider.dart';
 import 'package:duo/features/games/application/games_providers.dart';
 import 'package:duo/features/games/domain/game_state.dart';
 import 'package:duo/features/games/domain/round_access.dart';
@@ -81,6 +82,13 @@ class _GamesGateSheet extends ConsumerWidget {
     final coupleId = ref.read(coupleIdProvider);
     if (coupleId == null) return;
     final day = dayKey(ref.read(clockProvider)());
+    final earned = await ref.read(rewardedAdServiceProvider).showRewarded();
+    if (!context.mounted) return;
+    if (!earned) {
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(l10n.adRewardMissed)));
+      return;
+    }
     final count = await _recordAd(context, l10n, ref, coupleId, day);
     if (count != null && isDayUnlocked(count) && context.mounted) {
       Navigator.of(context).pop(true);

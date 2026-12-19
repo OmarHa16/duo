@@ -48,6 +48,9 @@
   "settingsLogout": "Se déconnecter",
   "settingsUnpair": "Dissocier",
   "settingsLogoutBody": "Vous devrez vous reconnecter pour utiliser Duo.",
+  "settingsDeleteAccount": "Supprimer le compte",
+  "settingsDeleteAccountBody": "Cela supprime définitivement votre compte, votre couple et toutes les données partagées, pour vous deux. Action irréversible.",
+  "confirmDeleteAccount": "Supprimer",
   "settingsUnpairBody": "Vous et votre partenaire serez tous deux dissociés.",
   "confirmCancel": "Annuler",
   "confirmLogout": "Se déconnecter",
@@ -261,5 +264,6 @@
   "aiPhaseApology": "Lettres d'excuses",
   "aiPhaseResolved": "Résolue",
   "aiNeedsReply": "Obtenez d'abord une réponse de l'IA, puis écrivez les lettres d'excuses.",
-  "aiNewSession": "Nouvelle session"
+  "aiNewSession": "Nouvelle session",
+  "adRewardMissed": "Aucune publicité disponible pour le moment. Regardez une publicité en entier pour débloquer."
 }

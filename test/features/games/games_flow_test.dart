@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:duo/core/localization/app_locale_controller.dart';
 import 'package:duo/core/localization/generated/app_localizations.dart';
+import 'package:duo/features/ads/application/rewarded_ad_provider.dart';
+import 'package:duo/features/ads/domain/rewarded_ad_service.dart';
 import 'package:duo/features/games/application/games_providers.dart';
 import 'package:duo/features/games/data/content_repository.dart';
 import 'package:duo/features/games/data/in_memory_games_backend.dart';
@@ -17,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/test_app.dart';
+import '../ads/fake_rewarded_ad_service.dart';
 
 const _couple = 'c1';
 const _uid = 'ana';
@@ -34,12 +37,17 @@ GamesContent _content() => GamesContent(
 
 /// Wraps [home] in a localized app that uses the same delegates as the real
 /// app, with a paired user and [backend] behind the games providers.
-Widget _host(Widget home, InMemoryGamesBackend backend) => ProviderScope(
+Widget _host(
+  Widget home,
+  InMemoryGamesBackend backend, {
+  RewardedAdService ads = const FakeRewardedAdService(),
+}) => ProviderScope(
   overrides: [
     coupleIdProvider.overrideWithValue(_couple),
     selfUidProvider.overrideWithValue(_uid),
     gamesBackendProvider.overrideWithValue(backend),
     gamesContentProvider.overrideWith((ref) async => _content()),
+    rewardedAdServiceProvider.overrideWithValue(ads),
   ],
   child: MaterialApp(
     locale: AppLocales.en,
@@ -132,6 +140,48 @@ void main() {
       }
 
       expect(result, isTrue);
+    });
+
+    testWidgets('an ad closed before the reward does not count', (
+      tester,
+    ) async {
+      final backend = InMemoryGamesBackend(now: () => _fixedNow);
+      await tester.runAsync(
+        () => backend.startRound(
+          coupleId: _couple,
+          uid: _uid,
+          game: GameId.guessMyDay,
+          day: '2026-12-08',
+        ),
+      );
+      await tester.pumpWidget(
+        _host(
+          Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => showGamesGate(context),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+          backend,
+          ads: const FakeRewardedAdService(earn: false),
+        ),
+      );
+      await settleFrames(tester);
+      await tester.tap(find.text('open'));
+      await settleFrames(tester);
+
+      await tester.tap(find.text('Watch an ad'));
+      await settleFrames(tester);
+
+      expect(find.text('0/3 ads watched'), findsOneWidget);
+      expect(
+        find.text(
+          'No ad to show right now. Watch a full ad to earn the unlock.',
+        ),
+        findsOneWidget,
+      );
     });
   });
 

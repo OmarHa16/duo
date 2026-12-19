@@ -48,6 +48,9 @@
   "settingsLogout": "تسجيل الخروج",
   "settingsUnpair": "إلغاء الاقتران",
   "settingsLogoutBody": "ستحتاج إلى تسجيل الدخول مرة أخرى لاستخدام Duo.",
+  "settingsDeleteAccount": "حذف الحساب",
+  "settingsDeleteAccountBody": "سيؤدي هذا إلى حذف حسابك والارتباط وكل البيانات المشتركة لكليكما نهائيًا. لا يمكن التراجع عن هذا.",
+  "confirmDeleteAccount": "حذف",
   "settingsUnpairBody": "سيتم إلغاء الاقتران بينك وبين شريكك.",
   "confirmCancel": "إلغاء",
   "confirmLogout": "تسجيل الخروج",
@@ -261,5 +264,6 @@
   "aiPhaseApology": "رسائل الاعتذار",
   "aiPhaseResolved": "تم الحل",
   "aiNeedsReply": "احصل على رد من الذكاء الاصطناعي أولًا، ثم اكتب رسائل الاعتذار.",
-  "aiNewSession": "جلسة جديدة"
+  "aiNewSession": "جلسة جديدة",
+  "adRewardMissed": "لا يوجد إعلان متاح الآن. شاهد إعلانًا كاملًا لفتح المحتوى."
 }

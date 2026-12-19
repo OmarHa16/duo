@@ -48,6 +48,9 @@
   "settingsLogout": "退出登录",
   "settingsUnpair": "解除配对",
   "settingsLogoutBody": "需要重新登录才能继续使用 Duo。",
+  "settingsDeleteAccount": "删除账户",
+  "settingsDeleteAccountBody": "这将永久删除你的账户、配对关系以及双方共享的所有数据。此操作无法撤销。",
+  "confirmDeleteAccount": "删除",
   "settingsUnpairBody": "你和伴侣都将解除配对。",
   "confirmCancel": "取消",
   "confirmLogout": "退出登录",
@@ -261,5 +264,6 @@
   "aiPhaseApology": "道歉信",
   "aiPhaseResolved": "已解决",
   "aiNeedsReply": "请先获得 AI 回复，然后再撰写道歉信。",
-  "aiNewSession": "新会话"
+  "aiNewSession": "新会话",
+  "adRewardMissed": "现在没有可播放的广告。请完整观看一则广告以解锁。"
 }

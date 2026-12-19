@@ -164,6 +164,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'ستحتاج إلى تسجيل الدخول مرة أخرى لاستخدام Duo.';
 
   @override
+  String get settingsDeleteAccount => 'حذف الحساب';
+
+  @override
+  String get settingsDeleteAccountBody =>
+      'سيؤدي هذا إلى حذف حسابك والارتباط وكل البيانات المشتركة لكليكما نهائيًا. لا يمكن التراجع عن هذا.';
+
+  @override
+  String get confirmDeleteAccount => 'حذف';
+
+  @override
   String get settingsUnpairBody => 'سيتم إلغاء الاقتران بينك وبين شريكك.';
 
   @override
@@ -882,4 +892,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiNewSession => 'جلسة جديدة';
+
+  @override
+  String get adRewardMissed =>
+      'لا يوجد إعلان متاح الآن. شاهد إعلانًا كاملًا لفتح المحتوى.';
 }

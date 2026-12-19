@@ -102,6 +102,14 @@ class SessionController extends Notifier<SessionState> {
     await _loadProfile(uid);
   }
 
+  /// Deletes the account on the server, then forgets the local session.
+  Future<void> deleteAccount() async {
+    final uid = state.uid;
+    if (uid == null) return;
+    await ref.read(duoBackendProvider).deleteAccount(uid);
+    await signOut();
+  }
+
   /// Signs out and forgets the session.
   Future<void> signOut() async {
     await _profileSub?.cancel();

@@ -8,6 +8,10 @@
         android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- AdMob app ID, from admobAppId in build.gradle.kts. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
         <!-- Google Maps key, read from android/local.properties (never committed). -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"

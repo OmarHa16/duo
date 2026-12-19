@@ -102,6 +102,20 @@ class SettingsScreen extends ConsumerWidget {
               if (ok) await ref.read(sessionProvider.notifier).signOut();
             },
           ),
+          const SizedBox(height: 16),
+          DuoButton(
+            label: l10n.settingsDeleteAccount,
+            onPressed: () async {
+              final ok = await _confirm(
+                context,
+                body: l10n.settingsDeleteAccountBody,
+                action: l10n.confirmDeleteAccount,
+              );
+              if (ok) {
+                await ref.read(sessionProvider.notifier).deleteAccount();
+              }
+            },
+          ),
         ],
       ),
     );

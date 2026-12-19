@@ -57,3 +57,6 @@ lib/core/config/secrets.dart
 *.keystore
 *.jks
 key.properties
+
+# Firebase CLI local deploy cache
+.firebase/

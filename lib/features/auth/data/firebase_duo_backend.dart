@@ -145,6 +145,15 @@ class FirebaseDuoBackend implements DuoBackend {
   }
 
   @override
+  Future<void> deleteAccount(String uid) async {
+    await _call('deleteAccount');
+    // The server removed the sign-in; clear the local Google and Firebase
+    // sessions too so the next sign-in starts fresh.
+    await GoogleSignIn.instance.signOut();
+    await _auth.signOut();
+  }
+
+  @override
   Stream<CoupleDoc> watchCouple(String coupleId) {
     return _couples.doc(coupleId).snapshots().map((snap) {
       final data = snap.data() ?? const <String, dynamic>{};

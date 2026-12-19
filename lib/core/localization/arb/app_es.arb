@@ -48,6 +48,9 @@
   "settingsLogout": "Cerrar sesión",
   "settingsUnpair": "Desvincular",
   "settingsLogoutBody": "Tendrás que volver a iniciar sesión para usar Duo.",
+  "settingsDeleteAccount": "Eliminar cuenta",
+  "settingsDeleteAccountBody": "Esto elimina de forma permanente tu cuenta, tu pareja y todos los datos compartidos, para ambos. No se puede deshacer.",
+  "confirmDeleteAccount": "Eliminar",
   "settingsUnpairBody": "Ustedes dos quedarán desvinculados.",
   "confirmCancel": "Cancelar",
   "confirmLogout": "Cerrar sesión",
@@ -261,5 +264,6 @@
   "aiPhaseApology": "Cartas de disculpa",
   "aiPhaseResolved": "Resuelta",
   "aiNeedsReply": "Primero recibe una respuesta de la IA y luego escribe las cartas de disculpa.",
-  "aiNewSession": "Nueva sesión"
+  "aiNewSession": "Nueva sesión",
+  "adRewardMissed": "No hay anuncio disponible ahora. Mira un anuncio completo para desbloquear."
 }

@@ -48,6 +48,9 @@
   "settingsLogout": "लॉग आउट",
   "settingsUnpair": "जुड़ाव हटाएँ",
   "settingsLogoutBody": "Duo इस्तेमाल करने के लिए आपको दोबारा साइन इन करना होगा।",
+  "settingsDeleteAccount": "खाता हटाएं",
+  "settingsDeleteAccountBody": "इससे आपका खाता, आपका जोड़ा और सभी साझा डेटा, आप दोनों के लिए, स्थायी रूप से हट जाएगा। इसे वापस नहीं किया जा सकता।",
+  "confirmDeleteAccount": "हटाएं",
   "settingsUnpairBody": "आप और आपका साथी दोनों अलग हो जाएँगे।",
   "confirmCancel": "रद्द करें",
   "confirmLogout": "लॉग आउट",
@@ -261,5 +264,6 @@
   "aiPhaseApology": "माफ़ी पत्र",
   "aiPhaseResolved": "हल हो गया",
   "aiNeedsReply": "पहले AI का जवाब लें, फिर माफ़ी पत्र लिखें।",
-  "aiNewSession": "नया सत्र"
+  "aiNewSession": "नया सत्र",
+  "adRewardMissed": "अभी कोई विज्ञापन उपलब्ध नहीं है। अनलॉक पाने के लिए पूरा विज्ञापन देखें।"
 }

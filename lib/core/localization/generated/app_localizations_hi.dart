@@ -166,6 +166,16 @@ class AppLocalizationsHi extends AppLocalizations {
       'Duo इस्तेमाल करने के लिए आपको दोबारा साइन इन करना होगा।';
 
   @override
+  String get settingsDeleteAccount => 'खाता हटाएं';
+
+  @override
+  String get settingsDeleteAccountBody =>
+      'इससे आपका खाता, आपका जोड़ा और सभी साझा डेटा, आप दोनों के लिए, स्थायी रूप से हट जाएगा। इसे वापस नहीं किया जा सकता।';
+
+  @override
+  String get confirmDeleteAccount => 'हटाएं';
+
+  @override
   String get settingsUnpairBody => 'आप और आपका साथी दोनों अलग हो जाएँगे।';
 
   @override
@@ -890,4 +900,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aiNewSession => 'नया सत्र';
+
+  @override
+  String get adRewardMissed =>
+      'अभी कोई विज्ञापन उपलब्ध नहीं है। अनलॉक पाने के लिए पूरा विज्ञापन देखें।';
 }

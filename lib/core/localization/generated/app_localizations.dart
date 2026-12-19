@@ -391,6 +391,24 @@ abstract class AppLocalizations {
   /// **'You\'ll need to sign in again to use Duo.'**
   String get settingsLogoutBody;
 
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsDeleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account, your couple and all shared data, for both of you. This can\'t be undone.'**
+  String get settingsDeleteAccountBody;
+
+  /// No description provided for @confirmDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get confirmDeleteAccount;
+
   /// No description provided for @settingsUnpairBody.
   ///
   /// In en, this message translates to:
@@ -1674,6 +1692,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New session'**
   String get aiNewSession;
+
+  /// No description provided for @adRewardMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'No ad to show right now. Watch a full ad to earn the unlock.'**
+  String get adRewardMissed;
 }
 
 class _AppLocalizationsDelegate

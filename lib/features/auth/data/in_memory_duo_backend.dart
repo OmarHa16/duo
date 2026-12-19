@@ -141,6 +141,26 @@ class InMemoryDuoBackend implements DuoBackend {
   }
 
   @override
+  Future<void> deleteAccount(String uid) async {
+    final coupleId = _profiles[uid]?.coupleId;
+    if (coupleId != null) {
+      final members = _couples.remove(coupleId) ?? <String>{uid};
+      for (final member in members) {
+        if (member != uid) {
+          final partner = _profiles[member];
+          if (partner != null) {
+            _profiles[member] = partner.copyWith(clearCoupleId: true);
+          }
+        }
+      }
+      _meetups.remove(coupleId);
+      _moods.remove(coupleId);
+    }
+    _profiles.remove(uid);
+    _notify();
+  }
+
+  @override
   Stream<CoupleDoc> watchCouple(String coupleId) {
     return _watch(
       () => CoupleDoc(

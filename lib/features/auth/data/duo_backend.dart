@@ -83,6 +83,9 @@ abstract interface class DuoBackend {
   /// Removes the couple link for both members.
   Future<void> unpair(String uid);
 
+  /// Deletes [uid]'s account, its couple and its data, and its sign-in.
+  Future<void> deleteAccount(String uid);
+
   /// Streams the couple's members and meetup.
   Stream<CoupleDoc> watchCouple(String coupleId);
 

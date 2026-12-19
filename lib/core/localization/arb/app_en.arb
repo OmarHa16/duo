@@ -71,6 +71,9 @@
   "settingsLogout": "Log out",
   "settingsUnpair": "Unpair",
   "settingsLogoutBody": "You'll need to sign in again to use Duo.",
+  "settingsDeleteAccount": "Delete account",
+  "settingsDeleteAccountBody": "This permanently deletes your account, your couple and all shared data, for both of you. This can't be undone.",
+  "confirmDeleteAccount": "Delete",
   "settingsUnpairBody": "You and your partner will both be unpaired.",
   "confirmCancel": "Cancel",
   "confirmLogout": "Log out",
@@ -463,5 +466,6 @@
   "aiPhaseApology": "Apology letters",
   "aiPhaseResolved": "Resolved",
   "aiNeedsReply": "Get an AI reply first, then write apology letters.",
-  "aiNewSession": "New session"
+  "aiNewSession": "New session",
+  "adRewardMissed": "No ad to show right now. Watch a full ad to earn the unlock."
 }

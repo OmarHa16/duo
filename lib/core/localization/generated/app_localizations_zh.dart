@@ -158,6 +158,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLogoutBody => '需要重新登录才能继续使用 Duo。';
 
   @override
+  String get settingsDeleteAccount => '删除账户';
+
+  @override
+  String get settingsDeleteAccountBody => '这将永久删除你的账户、配对关系以及双方共享的所有数据。此操作无法撤销。';
+
+  @override
+  String get confirmDeleteAccount => '删除';
+
+  @override
   String get settingsUnpairBody => '你和伴侣都将解除配对。';
 
   @override
@@ -859,4 +868,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiNewSession => '新会话';
+
+  @override
+  String get adRewardMissed => '现在没有可播放的广告。请完整观看一则广告以解锁。';
 }

@@ -16,6 +16,8 @@ const REGION = "us-central1";
 
 export { aiMediate } from "./ai";
 
+export { deleteAccount } from "./account";
+
 export {
   inviteSameBrain,
   joinSameBrain,
