@@ -865,6 +865,36 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Try again.'**
   String get wyrLdErrorGeneric;
 
+  /// No description provided for @tnlLdWaitingGuess.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to guess the lie...'**
+  String get tnlLdWaitingGuess;
+
+  /// No description provided for @tnlLdErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'There is still a round waiting for its guess.'**
+  String get tnlLdErrorBusy;
+
+  /// No description provided for @tnlLdErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get tnlLdErrorGeneric;
+
+  /// No description provided for @tnlLdWriterCaught.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner caught the lie!'**
+  String get tnlLdWriterCaught;
+
+  /// No description provided for @tnlLdWriterMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner didn\'t catch the lie.'**
+  String get tnlLdWriterMissed;
+
   /// No description provided for @gamesWyrBlurb.
   ///
   /// In en, this message translates to:

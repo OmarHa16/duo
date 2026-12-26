@@ -29,13 +29,14 @@ void main() {
       }
     });
 
-    test('long distance is ready for the three built games', () {
+    test('long distance is ready for the four built games', () {
       for (final game in GameId.values) {
         expect(
           isGameModeReady(game, GameMode.longDistance),
           game == GameId.sameBrain ||
               game == GameId.guessMyDay ||
-              game == GameId.wouldYouRather,
+              game == GameId.wouldYouRather ||
+              game == GameId.twoTruths,
           reason: game.name,
         );
       }

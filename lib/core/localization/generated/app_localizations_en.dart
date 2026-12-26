@@ -443,6 +443,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wyrLdErrorGeneric => 'Something went wrong. Try again.';
 
   @override
+  String get tnlLdWaitingGuess =>
+      'Waiting for your partner to guess the lie...';
+
+  @override
+  String get tnlLdErrorBusy => 'There is still a round waiting for its guess.';
+
+  @override
+  String get tnlLdErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get tnlLdWriterCaught => 'Your partner caught the lie!';
+
+  @override
+  String get tnlLdWriterMissed => 'Your partner didn\'t catch the lie.';
+
+  @override
   String get gamesWyrBlurb => 'Pick a side, then see where you match.';
 
   @override

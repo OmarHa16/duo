@@ -11,6 +11,7 @@ import 'package:duo/features/games/presentation/guess_my_day_screen.dart';
 import 'package:duo/features/games/presentation/how_to_play_screen.dart';
 import 'package:duo/features/games/presentation/same_brain_screen.dart';
 import 'package:duo/features/games/presentation/story_builder_screen.dart';
+import 'package:duo/features/games/presentation/tnl_long_distance_screen.dart';
 import 'package:duo/features/games/presentation/two_truths_screen.dart';
 import 'package:duo/features/games/presentation/would_you_rather_screen.dart';
 import 'package:duo/features/games/presentation/wyr_long_distance_screen.dart';
@@ -230,7 +231,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.twoTruths,
         name: 'twoTruths',
-        builder: (context, state) => const TwoTruthsScreen(),
+        // `?mode=long` opens the two-phone version.
+        builder: (context, state) => state.uri.queryParameters['mode'] == 'long'
+            ? const TnlLongDistanceScreen()
+            : const TwoTruthsScreen(),
       ),
       GoRoute(
         path: AppRoutes.storyBuilder,

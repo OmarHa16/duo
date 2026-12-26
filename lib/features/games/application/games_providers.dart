@@ -6,13 +6,16 @@ import 'package:duo/features/games/data/guess_round_backend.dart';
 import 'package:duo/features/games/data/in_memory_games_backend.dart';
 import 'package:duo/features/games/data/in_memory_guess_round_backend.dart';
 import 'package:duo/features/games/data/in_memory_same_brain_backend.dart';
+import 'package:duo/features/games/data/in_memory_tnl_backend.dart';
 import 'package:duo/features/games/data/in_memory_wyr_backend.dart';
 import 'package:duo/features/games/data/same_brain_backend.dart';
+import 'package:duo/features/games/data/tnl_backend.dart';
 import 'package:duo/features/games/data/wyr_backend.dart';
 import 'package:duo/features/games/domain/game_state.dart';
 import 'package:duo/features/games/domain/guess_round.dart';
 import 'package:duo/features/games/domain/same_brain_question.dart';
 import 'package:duo/features/games/domain/same_brain_round.dart';
+import 'package:duo/features/games/domain/tnl_round.dart';
 import 'package:duo/features/games/domain/wyr_round.dart';
 import 'package:duo/features/home/application/home_providers.dart';
 import 'package:flutter/services.dart';
@@ -60,6 +63,16 @@ final sameBrainQuestionsProvider = FutureProvider<List<SameBrainQuestion>>((
 final wyrBackendProvider = Provider<WyrBackend>(
   (ref) => InMemoryWyrBackend(now: ref.watch(clockProvider)),
 );
+
+/// Long-distance Two Truths & a Lie backend. Bootstrap swaps in Firebase.
+final tnlBackendProvider = Provider<TnlBackend>((ref) => InMemoryTnlBackend());
+
+/// The couple's current Two Truths & a Lie round, or null when none exists.
+final tnlRoundProvider = StreamProvider<TnlRound?>((ref) {
+  final coupleId = ref.watch(coupleIdProvider);
+  if (coupleId == null) return Stream.value(null);
+  return ref.watch(tnlBackendProvider).watchRound(coupleId);
+});
 
 /// The couple's current Would You Rather round, live. Null when none started.
 final wyrRoundProvider = StreamProvider<WyrRound?>((ref) {

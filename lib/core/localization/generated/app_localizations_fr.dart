@@ -452,6 +452,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wyrLdErrorGeneric => 'Une erreur est survenue. Réessayez.';
 
   @override
+  String get tnlLdWaitingGuess =>
+      'En attente de la réponse de ton ou ta partenaire...';
+
+  @override
+  String get tnlLdErrorBusy => 'Une manche attend encore sa réponse.';
+
+  @override
+  String get tnlLdErrorGeneric => 'Une erreur s\'est produite. Réessaie.';
+
+  @override
+  String get tnlLdWriterCaught => 'Ton ou ta partenaire a trouvé le mensonge !';
+
+  @override
+  String get tnlLdWriterMissed =>
+      'Ton ou ta partenaire n\'a pas trouvé le mensonge.';
+
+  @override
   String get gamesWyrBlurb => 'Choisissez, puis voyez où vous êtes d\'accord.';
 
   @override

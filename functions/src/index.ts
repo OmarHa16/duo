@@ -36,6 +36,8 @@ export {
   startGameRound,
   submitSameBrainPick,
   submitWyrPick,
+  submitTnlRound,
+  guessTnl,
 } from "./games";
 
 /** Creates the user's profile document the first time they sign in. */

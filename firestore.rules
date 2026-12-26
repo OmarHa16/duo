@@ -182,6 +182,17 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Long-distance Two Truths & a Lie. Both partners read the round; the lie's
+    // index lives in tnlSecrets, which no client can read.
+    match /couples/{coupleId}/tnlRounds/{roundId} {
+      allow read: if isMember(coupleId);
+      allow write: if false;
+    }
+
+    match /couples/{coupleId}/tnlSecrets/{secretId} {
+      allow read, write: if false;
+    }
+
     // Long-distance Guess My Day (callables write it). The answers stay private
     // to the answerer until the round is done, so the guesser cannot read them.
     match /couples/{coupleId}/guessRounds/{roundId} {

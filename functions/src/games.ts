@@ -23,6 +23,11 @@ import {
   isValidWyrIndex,
   isWyrComplete,
 } from "./wyr_logic";
+import {
+  isTnlCorrect,
+  isValidTnlIndex,
+  isValidTnlStatements,
+} from "./tnl_logic";
 
 const REGION = "us-central1";
 
@@ -404,5 +409,91 @@ export const submitWyrPick = onCall({ region: REGION }, async (request) => {
     }
   });
 
+  return {};
+});
+
+// ---- Two Truths & a Lie, long distance ---------------------------------------
+// One round document per couple: couples/{id}/tnlRounds/current, readable by
+// both partners. The lie's index is kept in couples/{id}/tnlSecrets/current,
+// which no client can read. The guess callable copies it onto the round once
+// the guess is in, so the reveal can show it.
+
+function tnlRoundRef(coupleId: string) {
+  return db().collection("couples").doc(coupleId).collection("tnlRounds").doc("current");
+}
+
+function tnlSecretRef(coupleId: string) {
+  return db().collection("couples").doc(coupleId).collection("tnlSecrets").doc("current");
+}
+
+/** Writes a new round: three statements and the index of the lie. Refused while a round is waiting for its guess. */
+export const submitTnlRound = onCall({ region: REGION }, async (request) => {
+  const uid = requireUid(request);
+  const statements = request.data?.statements;
+  const lieIndex = request.data?.lieIndex;
+  if (!isValidTnlStatements(statements)) {
+    throw new HttpsError("invalid-argument", "invalidStatements");
+  }
+  if (!isValidTnlIndex(lieIndex)) {
+    throw new HttpsError("invalid-argument", "invalidLie");
+  }
+  const coupleId = await coupleFor(uid);
+  const roundRef = tnlRoundRef(coupleId);
+  const secretRef = tnlSecretRef(coupleId);
+  const roundId = randomUUID();
+
+  await db().runTransaction(async (tx) => {
+    const snap = await tx.get(roundRef);
+    if (snap.exists && snap.get("status") === "guessing") {
+      throw new HttpsError("failed-precondition", "roundInProgress");
+    }
+    tx.set(roundRef, {
+      roundId,
+      status: "guessing",
+      writerUid: uid,
+      statements: statements.map((s) => s.trim()),
+      createdAt: FieldValue.serverTimestamp(),
+    });
+    tx.set(secretRef, { roundId, lieIndex });
+  });
+  return {};
+});
+
+/** Records the guesser's pick. Only the partner who did not write the round may guess. */
+export const guessTnl = onCall({ region: REGION }, async (request) => {
+  const uid = requireUid(request);
+  const guess = request.data?.index;
+  if (!isValidTnlIndex(guess)) {
+    throw new HttpsError("invalid-argument", "invalidIndex");
+  }
+  const coupleId = await coupleFor(uid);
+  const roundRef = tnlRoundRef(coupleId);
+  const secretRef = tnlSecretRef(coupleId);
+
+  await db().runTransaction(async (tx) => {
+    const [roundSnap, secretSnap] = await Promise.all([
+      tx.get(roundRef),
+      tx.get(secretRef),
+    ]);
+    if (!roundSnap.exists || roundSnap.get("status") !== "guessing") {
+      throw new HttpsError("failed-precondition", "notGuessing");
+    }
+    if (roundSnap.get("writerUid") === uid) {
+      throw new HttpsError("failed-precondition", "ownRound");
+    }
+    const lieIndex = secretSnap.get("lieIndex") as number | undefined;
+    if (
+      lieIndex === undefined ||
+      secretSnap.get("roundId") !== roundSnap.get("roundId")
+    ) {
+      throw new HttpsError("failed-precondition", "notGuessing");
+    }
+    tx.update(roundRef, {
+      status: "done",
+      guessedIndex: guess,
+      lieIndex,
+      correct: isTnlCorrect(lieIndex, guess),
+    });
+  });
   return {};
 });

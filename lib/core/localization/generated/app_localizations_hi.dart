@@ -441,6 +441,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wyrLdErrorGeneric => 'कुछ गलत हुआ। फिर से कोशिश करें।';
 
   @override
+  String get tnlLdWaitingGuess => 'आपके साथी के झूठ पहचानने का इंतज़ार है...';
+
+  @override
+  String get tnlLdErrorBusy => 'एक राउंड अभी भी अनुमान का इंतज़ार कर रहा है।';
+
+  @override
+  String get tnlLdErrorGeneric => 'कुछ गलत हो गया। फिर से कोशिश करें।';
+
+  @override
+  String get tnlLdWriterCaught => 'आपके साथी ने झूठ पहचान लिया!';
+
+  @override
+  String get tnlLdWriterMissed => 'आपके साथी ने झूठ नहीं पहचाना।';
+
+  @override
   String get gamesWyrBlurb => 'एक पक्ष चुनें, फिर देखें कहाँ मेल है।';
 
   @override

@@ -441,6 +441,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wyrLdErrorGeneric => 'حدث خطأ. حاول مرة أخرى.';
 
   @override
+  String get tnlLdWaitingGuess => 'في انتظار أن يخمّن شريكك الكذبة...';
+
+  @override
+  String get tnlLdErrorBusy => 'ما زالت هناك جولة تنتظر التخمين.';
+
+  @override
+  String get tnlLdErrorGeneric => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
+  String get tnlLdWriterCaught => 'اكتشف شريكك الكذبة!';
+
+  @override
+  String get tnlLdWriterMissed => 'لم يكتشف شريكك الكذبة.';
+
+  @override
   String get gamesWyrBlurb => 'اختر جانبًا، ثم اكتشف أين تتفقان.';
 
   @override

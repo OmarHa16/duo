@@ -428,6 +428,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wyrLdErrorGeneric => '出了点问题，请重试。';
 
   @override
+  String get tnlLdWaitingGuess => '等待伴侣猜出谎言……';
+
+  @override
+  String get tnlLdErrorBusy => '还有一局在等待猜测。';
+
+  @override
+  String get tnlLdErrorGeneric => '出错了，请重试。';
+
+  @override
+  String get tnlLdWriterCaught => '伴侣猜中了谎言！';
+
+  @override
+  String get tnlLdWriterMissed => '伴侣没有猜中谎言。';
+
+  @override
   String get gamesWyrBlurb => '选一边，看看你们在哪些地方一致。';
 
   @override

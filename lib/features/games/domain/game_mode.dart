@@ -25,5 +25,6 @@ bool isGameModeReady(GameId game, GameMode mode) {
   if (mode == GameMode.together) return true;
   return game == GameId.sameBrain ||
       game == GameId.guessMyDay ||
-      game == GameId.wouldYouRather;
+      game == GameId.wouldYouRather ||
+      game == GameId.twoTruths;
 }

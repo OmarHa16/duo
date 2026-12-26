@@ -448,6 +448,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wyrLdErrorGeneric => 'Algo salió mal. Inténtalo de nuevo.';
 
   @override
+  String get tnlLdWaitingGuess =>
+      'Esperando a que tu pareja adivine la mentira...';
+
+  @override
+  String get tnlLdErrorBusy => 'Todavía hay una ronda esperando su respuesta.';
+
+  @override
+  String get tnlLdErrorGeneric => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get tnlLdWriterCaught => '¡Tu pareja descubrió la mentira!';
+
+  @override
+  String get tnlLdWriterMissed => 'Tu pareja no descubrió la mentira.';
+
+  @override
   String get gamesWyrBlurb => 'Elige una opción y mira en qué coincidís.';
 
   @override
