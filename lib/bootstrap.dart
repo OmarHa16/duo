@@ -9,7 +9,9 @@ import 'package:duo/features/auth/application/session_controller.dart';
 import 'package:duo/features/auth/data/firebase_duo_backend.dart';
 import 'package:duo/features/games/application/games_providers.dart';
 import 'package:duo/features/games/data/firebase_games_backend.dart';
+import 'package:duo/features/games/data/firebase_guess_round_backend.dart';
 import 'package:duo/features/games/data/firebase_same_brain_backend.dart';
+import 'package:duo/features/games/data/firebase_wyr_backend.dart';
 import 'package:duo/features/location/application/location_providers.dart';
 import 'package:duo/features/location/data/firebase_location_backend.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -43,6 +45,12 @@ Future<void> bootstrap() async {
       ),
       sameBrainBackendProvider.overrideWithValue(
         FirebaseSameBrainBackend(region: backendRegion),
+      ),
+      wyrBackendProvider.overrideWithValue(
+        FirebaseWyrBackend(region: backendRegion),
+      ),
+      guessRoundBackendProvider.overrideWithValue(
+        FirebaseGuessRoundBackend(region: backendRegion),
       ),
       locationBackendProvider.overrideWithValue(
         FirebaseLocationBackend(firestore: FirebaseFirestore.instance),

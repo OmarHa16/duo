@@ -406,6 +406,41 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gamesWyrTitle => 'आप क्या चुनेंगे?';
 
   @override
+  String get wyrLdBlurb =>
+      'अपने साथी को आमंत्रित करें। आप दोनों अपने-अपने फ़ोन पर चुनेंगे, फिर देखेंगे कहाँ मेल है।';
+
+  @override
+  String get wyrLdInvite => 'साथी को आमंत्रित करें';
+
+  @override
+  String get wyrLdJoin => 'अभी जुड़ें';
+
+  @override
+  String get wyrLdJoinInvite => 'आपके साथी ने आपको खेलने के लिए बुलाया है।';
+
+  @override
+  String get wyrLdWaiting => 'आपके साथी के जुड़ने का इंतज़ार है…';
+
+  @override
+  String get wyrLdWaitingAnswer =>
+      'आपके चुनाव दर्ज हो गए हैं। साथी के पूरा करने का इंतज़ार है…';
+
+  @override
+  String get wyrLdExpired => 'यह आमंत्रण समाप्त हो गया है। नया भेजें।';
+
+  @override
+  String get wyrLdRematch => 'फिर से खेलें';
+
+  @override
+  String get wyrLdErrorBusy => 'एक खेल पहले से खुला है।';
+
+  @override
+  String get wyrLdErrorExpired => 'यह आमंत्रण समाप्त हो गया है।';
+
+  @override
+  String get wyrLdErrorGeneric => 'कुछ गलत हुआ। फिर से कोशिश करें।';
+
+  @override
   String get gamesWyrBlurb => 'एक पक्ष चुनें, फिर देखें कहाँ मेल है।';
 
   @override
@@ -944,6 +979,62 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gamesHowTo => 'कैसे खेलें';
+
+  @override
+  String get gamesModeTitle => 'आप कैसे खेलेंगे?';
+
+  @override
+  String get gamesModeTogether => 'इस फ़ोन पर साथ में';
+
+  @override
+  String get gamesModeTogetherBody =>
+      'आप साथ बैठे हैं और एक फ़ोन साझा करते हैं।';
+
+  @override
+  String get gamesModeLongDistance => 'दूर से';
+
+  @override
+  String get gamesModeLongBody =>
+      'आपका साथी अपने फ़ोन से जुड़ता है। जब तक वे नहीं जुड़ते, खेल इंतज़ार करेगा।';
+
+  @override
+  String get gamesModeComingSoon => 'जल्द आ रहा है';
+
+  @override
+  String get gamesLdInvite => 'अपने साथी को बुलाएँ';
+
+  @override
+  String get gamesLdJoin => 'दौर में जुड़ें';
+
+  @override
+  String get gamesLdJoinBody =>
+      'आपके साथी ने आपको खेलने के लिए बुलाया है। जब चाहें जुड़ें।';
+
+  @override
+  String get gamesLdWaitJoin => 'आपके साथी के जुड़ने का इंतज़ार है।';
+
+  @override
+  String get gamesLdAnswerIntro =>
+      'अपने दिन के बारे में पाँच सवालों के जवाब दें। आपका साथी उन्हें बूझेगा।';
+
+  @override
+  String get gamesLdWaitAnswers => 'आपके साथी के जवाब का इंतज़ार है।';
+
+  @override
+  String get gamesLdGuessIntro => 'अपने साथी के जवाब बूझें।';
+
+  @override
+  String get gamesLdWaitGuess =>
+      'आपके जवाब भेज दिए गए हैं। साथी के बूझने का इंतज़ार है।';
+
+  @override
+  String get gamesLdPlayAgain => 'फिर से खेलें';
+
+  @override
+  String get gamesLdBusy => 'एक दौर पहले से चल रहा है।';
+
+  @override
+  String get gamesLdError => 'कुछ गड़बड़ हुई। फिर से कोशिश करें।';
 
   @override
   String get howToPlayTitle => 'कैसे खेलें';

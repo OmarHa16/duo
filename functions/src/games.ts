@@ -2,7 +2,8 @@
 // clients never write game state or ad progress directly.
 
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
-import { notifySameBrainInvite } from "./push";
+import { randomUUID } from "node:crypto";
+import { notifySameBrainInvite, notifyWyrInvite } from "./push";
 import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/https";
 import {
   ADS_TO_UNLOCK_DAY,
@@ -16,14 +17,20 @@ import {
   nextAdCount,
   roundAccess,
 } from "./games_logic";
+import {
+  isValidWyrCardIds,
+  isValidWyrChoice,
+  isValidWyrIndex,
+  isWyrComplete,
+} from "./wyr_logic";
 
 const REGION = "us-central1";
 
-function db() {
+export function db() {
   return getFirestore();
 }
 
-function requireUid(request: CallableRequest<unknown>): string {
+export function requireUid(request: CallableRequest<unknown>): string {
   const uid = request.auth?.uid;
   if (!uid) throw new HttpsError("unauthenticated", "signInRequired");
   return uid;
@@ -37,7 +44,7 @@ function requireDay(value: unknown): string {
 }
 
 /** Returns the couple id for [uid], or throws if the user is not paired. */
-async function coupleFor(uid: string): Promise<string> {
+export async function coupleFor(uid: string): Promise<string> {
   const me = await db().collection("users").doc(uid).get();
   const coupleId = me.get("coupleId") as string | null | undefined;
   if (!coupleId) throw new HttpsError("failed-precondition", "notPaired");
@@ -253,6 +260,148 @@ export const submitSameBrainPick = onCall({ region: REGION }, async (request) =>
     };
     if (isSameBrainComplete(joined, next)) update.status = "done";
     tx.update(roundRef, update);
+  });
+
+  return {};
+});
+
+// ---- Would You Rather, long distance -----------------------------------------
+// One round document per couple: couples/{id}/wyrRounds/current. Each partner's
+// picks live in couples/{id}/wyrAnswers/{roundId}_{uid}, readable only by that
+// partner, so nobody sees the other's picks until the round is done. At done,
+// both partners' picks are copied onto the round for the reveal.
+
+function wyrRoundRef(coupleId: string) {
+  return db().collection("couples").doc(coupleId).collection("wyrRounds").doc("current");
+}
+
+function wyrAnswerRef(coupleId: string, roundId: string, uid: string) {
+  return db()
+    .collection("couples")
+    .doc(coupleId)
+    .collection("wyrAnswers")
+    .doc(`${roundId}_${uid}`);
+}
+
+/** Sends a Would You Rather invite. Refused while another round is still open. */
+export const inviteWyr = onCall({ region: REGION }, async (request) => {
+  const uid = requireUid(request);
+  const cardIds = request.data?.cardIds;
+  if (!isValidWyrCardIds(cardIds)) {
+    throw new HttpsError("invalid-argument", "invalidCards");
+  }
+  const coupleId = await coupleFor(uid);
+  const roundRef = wyrRoundRef(coupleId);
+  const roundId = randomUUID();
+
+  await db().runTransaction(async (tx) => {
+    const snap = await tx.get(roundRef);
+    const status = snap.get("status") as string | undefined;
+    if (snap.exists && status !== "done") {
+      const openedAt = invitedAtMs(snap.get("invitedAt"));
+      const lobbyStillOpen = openedAt !== null && isLobbyOpen(openedAt, Date.now());
+      if (status === "playing" || lobbyStillOpen) {
+        throw new HttpsError("failed-precondition", "roundInProgress");
+      }
+    }
+    tx.set(roundRef, {
+      status: "lobby",
+      roundId,
+      invitedBy: uid,
+      invitedAt: FieldValue.serverTimestamp(),
+      joined: [uid],
+      cardIds,
+      picks: {},
+    });
+  });
+
+  await notifyWyrInvite(coupleId, uid);
+  return {};
+});
+
+/** Joins the partner's open Would You Rather invite within the lobby window. */
+export const joinWyr = onCall({ region: REGION }, async (request) => {
+  const uid = requireUid(request);
+  const coupleId = await coupleFor(uid);
+  const roundRef = wyrRoundRef(coupleId);
+
+  await db().runTransaction(async (tx) => {
+    const snap = await tx.get(roundRef);
+    if (!snap.exists) throw new HttpsError("failed-precondition", "noInvite");
+    if (snap.get("status") !== "lobby") {
+      throw new HttpsError("failed-precondition", "notInLobby");
+    }
+    if (snap.get("invitedBy") === uid) {
+      throw new HttpsError("failed-precondition", "ownInvite");
+    }
+    const joined = (snap.get("joined") as string[] | undefined) ?? [];
+    if (joined.includes(uid)) {
+      throw new HttpsError("failed-precondition", "alreadyJoined");
+    }
+    const openedAt = invitedAtMs(snap.get("invitedAt"));
+    if (openedAt === null || !isLobbyOpen(openedAt, Date.now())) {
+      throw new HttpsError("failed-precondition", "lobbyExpired");
+    }
+    tx.update(roundRef, {
+      status: "playing",
+      joined: FieldValue.arrayUnion(uid),
+    });
+  });
+
+  return {};
+});
+
+/**
+ * Records one pick (0 = A, 1 = B) for card [index]. Each card can be answered
+ * once per member. When every member has picked every card, the round is done
+ * and all picks are copied onto the round.
+ */
+export const submitWyrPick = onCall({ region: REGION }, async (request) => {
+  const uid = requireUid(request);
+  const index = request.data?.index;
+  const choice = request.data?.choice;
+  if (!isValidWyrIndex(index)) {
+    throw new HttpsError("invalid-argument", "invalidIndex");
+  }
+  if (!isValidWyrChoice(choice)) {
+    throw new HttpsError("invalid-argument", "invalidChoice");
+  }
+  const coupleId = await coupleFor(uid);
+  const roundRef = wyrRoundRef(coupleId);
+
+  await db().runTransaction(async (tx) => {
+    const snap = await tx.get(roundRef);
+    if (!snap.exists || snap.get("status") !== "playing") {
+      throw new HttpsError("failed-precondition", "notPlaying");
+    }
+    const joined = (snap.get("joined") as string[] | undefined) ?? [];
+    if (!joined.includes(uid)) {
+      throw new HttpsError("permission-denied", "notMember");
+    }
+    const roundId = snap.get("roundId") as string;
+
+    // Read every member's answers before writing anything.
+    const answerRefs = joined.map((member) => wyrAnswerRef(coupleId, roundId, member));
+    const answerSnaps = await Promise.all(answerRefs.map((ref) => tx.get(ref)));
+    const picksByUid: Record<string, Record<string, unknown>> = {};
+    joined.forEach((member, i) => {
+      picksByUid[member] = (answerSnaps[i].data() as Record<string, unknown>) ?? {};
+    });
+    if (String(index) in picksByUid[uid]) {
+      throw new HttpsError("failed-precondition", "alreadyAnswered");
+    }
+
+    const myRef = wyrAnswerRef(coupleId, roundId, uid);
+    tx.set(
+      myRef,
+      { uid, roundId, [String(index)]: choice },
+      { merge: true },
+    );
+
+    picksByUid[uid] = { ...picksByUid[uid], [String(index)]: choice };
+    if (isWyrComplete(joined, picksByUid)) {
+      tx.update(roundRef, { status: "done", picks: picksByUid });
+    }
   });
 
   return {};

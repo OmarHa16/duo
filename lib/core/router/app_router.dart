@@ -6,12 +6,14 @@ import 'package:duo/features/auth/presentation/sign_in_screen.dart';
 import 'package:duo/features/games/domain/daily_seed.dart';
 import 'package:duo/features/games/domain/game_state.dart';
 import 'package:duo/features/games/presentation/games_hub_screen.dart';
+import 'package:duo/features/games/presentation/guess_long_distance_view.dart';
 import 'package:duo/features/games/presentation/guess_my_day_screen.dart';
 import 'package:duo/features/games/presentation/how_to_play_screen.dart';
 import 'package:duo/features/games/presentation/same_brain_screen.dart';
 import 'package:duo/features/games/presentation/story_builder_screen.dart';
 import 'package:duo/features/games/presentation/two_truths_screen.dart';
 import 'package:duo/features/games/presentation/would_you_rather_screen.dart';
+import 'package:duo/features/games/presentation/wyr_long_distance_screen.dart';
 import 'package:duo/features/home/application/home_providers.dart';
 import 'package:duo/features/home/presentation/home_screen.dart';
 import 'package:duo/features/location/presentation/location_screen.dart';
@@ -212,12 +214,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.guessMyDay,
         name: 'guessMyDay',
-        builder: (context, state) => const GuessMyDayScreen(),
+        // `?mode=long` opens the two-phone version.
+        builder: (context, state) => state.uri.queryParameters['mode'] == 'long'
+            ? const GuessLongDistanceScreen()
+            : const GuessMyDayScreen(),
       ),
       GoRoute(
         path: AppRoutes.wouldYouRather,
         name: 'wouldYouRather',
-        builder: (context, state) => const WouldYouRatherScreen(),
+        // `?mode=long` opens the two-phone version.
+        builder: (context, state) => state.uri.queryParameters['mode'] == 'long'
+            ? const WyrLongDistanceScreen()
+            : const WouldYouRatherScreen(),
       ),
       GoRoute(
         path: AppRoutes.twoTruths,

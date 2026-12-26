@@ -4,19 +4,28 @@
 import { getFirestore } from "firebase-admin/firestore";
 import { getMessaging } from "firebase-admin/messaging";
 import * as logger from "firebase-functions/logger";
-import { inviteCopy, SAME_BRAIN_PUSH_TYPE } from "./push_logic";
+import {
+  guessInviteCopy,
+  GUESS_PUSH_TYPE,
+  inviteCopy,
+  PushCopy,
+  SAME_BRAIN_PUSH_TYPE,
+  WYR_PUSH_TYPE,
+  wyrInviteCopy,
+} from "./push_logic";
 
 /** FCM error for a token the device no longer uses. */
 const TOKEN_GONE = "messaging/registration-token-not-registered";
 
 /**
- * Tells the partner about a Same Brain invite from [inviterUid]. Failures are
- * logged, not thrown: the invite is already saved and the partner can still
- * open the game.
+ * Tells the partner of [inviterUid] about an invite. Failures are logged, not
+ * thrown: the invite is already saved and the partner can still open the game.
  */
-export async function notifySameBrainInvite(
+async function notifyPartnerOfInvite(
   coupleId: string,
   inviterUid: string,
+  pushType: string,
+  copyFor: (language: unknown, inviterName: unknown) => PushCopy,
 ): Promise<void> {
   const db = getFirestore();
   const couple = await db.collection("couples").doc(coupleId).get();
@@ -35,12 +44,12 @@ export async function notifySameBrainInvite(
   const token = tokenSnap.get("fcmToken") as string | undefined;
   if (!token) return; // The partner has not allowed notifications yet.
 
-  const copy = inviteCopy(partner.get("language"), inviter.get("displayName"));
+  const copy = copyFor(partner.get("language"), inviter.get("displayName"));
   try {
     await getMessaging().send({
       token,
       notification: { title: copy.title, body: copy.body },
-      data: { type: SAME_BRAIN_PUSH_TYPE, coupleId },
+      data: { type: pushType, coupleId },
       android: { priority: "high" },
     });
   } catch (error: unknown) {
@@ -48,6 +57,30 @@ export async function notifySameBrainInvite(
     if (code === TOKEN_GONE) {
       await tokenRef.delete();
     }
-    logger.warn("Same Brain invite push failed", { coupleId, code: code ?? "unknown" });
+    logger.warn("Invite push failed", { pushType, coupleId, code: code ?? "unknown" });
   }
+}
+
+/** Tells the partner about a Same Brain invite from [inviterUid]. */
+export function notifySameBrainInvite(
+  coupleId: string,
+  inviterUid: string,
+): Promise<void> {
+  return notifyPartnerOfInvite(coupleId, inviterUid, SAME_BRAIN_PUSH_TYPE, inviteCopy);
+}
+
+/** Tells the partner about a long-distance Guess My Day invite from [inviterUid]. */
+export function notifyGuessInvite(
+  coupleId: string,
+  inviterUid: string,
+): Promise<void> {
+  return notifyPartnerOfInvite(coupleId, inviterUid, GUESS_PUSH_TYPE, guessInviteCopy);
+}
+
+/** Tells the partner about a long-distance Would You Rather invite from [inviterUid]. */
+export function notifyWyrInvite(
+  coupleId: string,
+  inviterUid: string,
+): Promise<void> {
+  return notifyPartnerOfInvite(coupleId, inviterUid, WYR_PUSH_TYPE, wyrInviteCopy);
 }

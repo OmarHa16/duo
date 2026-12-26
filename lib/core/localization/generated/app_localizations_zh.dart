@@ -395,6 +395,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gamesWyrTitle => '你更愿意……？';
 
   @override
+  String get wyrLdBlurb => '邀请你的伴侣。你们各自用自己的手机选择，然后看看哪些地方一致。';
+
+  @override
+  String get wyrLdInvite => '邀请伴侣';
+
+  @override
+  String get wyrLdJoin => '立即加入';
+
+  @override
+  String get wyrLdJoinInvite => '你的伴侣邀请你一起玩。';
+
+  @override
+  String get wyrLdWaiting => '等待伴侣加入…';
+
+  @override
+  String get wyrLdWaitingAnswer => '你的选择已提交，等待伴侣完成…';
+
+  @override
+  String get wyrLdExpired => '邀请已过期，请重新发送。';
+
+  @override
+  String get wyrLdRematch => '再玩一次';
+
+  @override
+  String get wyrLdErrorBusy => '已有一局正在进行。';
+
+  @override
+  String get wyrLdErrorExpired => '该邀请已过期。';
+
+  @override
+  String get wyrLdErrorGeneric => '出了点问题，请重试。';
+
+  @override
   String get gamesWyrBlurb => '选一边，看看你们在哪些地方一致。';
 
   @override
@@ -910,6 +943,57 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gamesHowTo => '玩法';
+
+  @override
+  String get gamesModeTitle => '你们怎么玩？';
+
+  @override
+  String get gamesModeTogether => '在同一部手机上一起玩';
+
+  @override
+  String get gamesModeTogetherBody => '你们在一起，共用一部手机。';
+
+  @override
+  String get gamesModeLongDistance => '异地';
+
+  @override
+  String get gamesModeLongBody => '伴侣用自己的手机加入。在对方加入前，游戏会等待。';
+
+  @override
+  String get gamesModeComingSoon => '即将推出';
+
+  @override
+  String get gamesLdInvite => '邀请你的伴侣';
+
+  @override
+  String get gamesLdJoin => '加入这一轮';
+
+  @override
+  String get gamesLdJoinBody => '你的伴侣邀请你一起玩，准备好就加入吧。';
+
+  @override
+  String get gamesLdWaitJoin => '等待伴侣加入。';
+
+  @override
+  String get gamesLdAnswerIntro => '回答五个关于你这一天的问题，伴侣会来猜。';
+
+  @override
+  String get gamesLdWaitAnswers => '等待伴侣回答。';
+
+  @override
+  String get gamesLdGuessIntro => '猜猜伴侣的答案。';
+
+  @override
+  String get gamesLdWaitGuess => '你的答案已发送，等待伴侣来猜。';
+
+  @override
+  String get gamesLdPlayAgain => '再玩一次';
+
+  @override
+  String get gamesLdBusy => '已有一轮正在进行。';
+
+  @override
+  String get gamesLdError => '出了点问题，请再试一次。';
 
   @override
   String get howToPlayTitle => '玩法';

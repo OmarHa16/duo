@@ -21,11 +21,21 @@ export { deleteAccount } from "./account";
 export { admobRewardCallback } from "./ad_rewards";
 
 export {
+  inviteGuessRound,
+  joinGuessRound,
+  submitGuessAnswers,
+  submitGuesses,
+} from "./guess";
+
+export {
   inviteSameBrain,
+  inviteWyr,
   joinSameBrain,
+  joinWyr,
   recordRewardedAd,
   startGameRound,
   submitSameBrainPick,
+  submitWyrPick,
 } from "./games";
 
 /** Creates the user's profile document the first time they sign in. */

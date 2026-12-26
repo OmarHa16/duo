@@ -5,8 +5,10 @@ import 'package:duo/core/router/app_router.dart';
 import 'package:duo/core/widgets/duo_card.dart';
 import 'package:duo/core/widgets/time_gradient_background.dart';
 import 'package:duo/features/games/application/games_providers.dart';
+import 'package:duo/features/games/domain/game_mode.dart';
 import 'package:duo/features/games/domain/game_state.dart';
 import 'package:duo/features/games/domain/round_access.dart';
+import 'package:duo/features/games/presentation/game_mode_sheet.dart';
 import 'package:duo/features/games/presentation/play_request.dart';
 import 'package:duo/features/settings/presentation/profile_avatar.dart';
 import 'package:flutter/material.dart';
@@ -101,8 +103,12 @@ class _PlayableGameCard extends ConsumerWidget {
   final String route;
 
   Future<void> _play(BuildContext context, WidgetRef ref) async {
+    final mode = await showGameModeSheet(context, game);
+    if (mode == null || !context.mounted) return;
     final ready = await requestGameRound(context, ref, game);
-    if (ready && context.mounted) await context.push(route);
+    if (!ready || !context.mounted) return;
+    final path = mode == GameMode.longDistance ? '$route?mode=long' : route;
+    await context.push(path);
   }
 
   @override

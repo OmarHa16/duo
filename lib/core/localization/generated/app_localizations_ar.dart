@@ -406,6 +406,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gamesWyrTitle => 'هل تفضّل؟';
 
   @override
+  String get wyrLdBlurb =>
+      'ادعُ شريكك. يختار كل منكما على هاتفه، ثم ترَيان أين تتفقان.';
+
+  @override
+  String get wyrLdInvite => 'ادعُ شريكك';
+
+  @override
+  String get wyrLdJoin => 'انضم الآن';
+
+  @override
+  String get wyrLdJoinInvite => 'دعاك شريكك للعب.';
+
+  @override
+  String get wyrLdWaiting => 'في انتظار انضمام شريكك…';
+
+  @override
+  String get wyrLdWaitingAnswer =>
+      'تم تسجيل اختياراتك. في انتظار أن ينتهي شريكك…';
+
+  @override
+  String get wyrLdExpired => 'انتهت صلاحية الدعوة. أرسل دعوة جديدة.';
+
+  @override
+  String get wyrLdRematch => 'العب مرة أخرى';
+
+  @override
+  String get wyrLdErrorBusy => 'هناك جولة مفتوحة بالفعل.';
+
+  @override
+  String get wyrLdErrorExpired => 'انتهت صلاحية هذه الدعوة.';
+
+  @override
+  String get wyrLdErrorGeneric => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
   String get gamesWyrBlurb => 'اختر جانبًا، ثم اكتشف أين تتفقان.';
 
   @override
@@ -936,6 +971,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gamesHowTo => 'طريقة اللعب';
+
+  @override
+  String get gamesModeTitle => 'كيف ستلعبان؟';
+
+  @override
+  String get gamesModeTogether => 'معًا على هذا الهاتف';
+
+  @override
+  String get gamesModeTogetherBody =>
+      'أنتما بجانب بعضكما وتشاركان هاتفًا واحدًا.';
+
+  @override
+  String get gamesModeLongDistance => 'عن بُعد';
+
+  @override
+  String get gamesModeLongBody =>
+      'يشارك شريكك من هاتفه الخاص. تنتظر اللعبة حتى ينضم.';
+
+  @override
+  String get gamesModeComingSoon => 'قريبًا';
+
+  @override
+  String get gamesLdInvite => 'ادعُ شريكك';
+
+  @override
+  String get gamesLdJoin => 'انضم إلى الجولة';
+
+  @override
+  String get gamesLdJoinBody => 'دعاك شريكك للعب. انضم حين تكون جاهزًا.';
+
+  @override
+  String get gamesLdWaitJoin => 'في انتظار انضمام شريكك.';
+
+  @override
+  String get gamesLdAnswerIntro =>
+      'أجب عن خمسة أسئلة عن يومك. سيخمّن شريكك إجاباتك.';
+
+  @override
+  String get gamesLdWaitAnswers => 'في انتظار إجابات شريكك.';
+
+  @override
+  String get gamesLdGuessIntro => 'خمّن إجابات شريكك.';
+
+  @override
+  String get gamesLdWaitGuess => 'أُرسلت إجاباتك. في انتظار تخمين شريكك.';
+
+  @override
+  String get gamesLdPlayAgain => 'العب مرة أخرى';
+
+  @override
+  String get gamesLdBusy => 'هناك جولة قيد التشغيل بالفعل.';
+
+  @override
+  String get gamesLdError => 'حدث خطأ ما. حاول مرة أخرى.';
 
   @override
   String get howToPlayTitle => 'طريقة اللعب';

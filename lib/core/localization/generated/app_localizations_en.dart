@@ -408,6 +408,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gamesWyrTitle => 'Would You Rather';
 
   @override
+  String get wyrLdBlurb =>
+      'Invite your partner. Each of you picks on your own phone, then you see where you match.';
+
+  @override
+  String get wyrLdInvite => 'Invite your partner';
+
+  @override
+  String get wyrLdJoin => 'Join now';
+
+  @override
+  String get wyrLdJoinInvite => 'Your partner invited you to play.';
+
+  @override
+  String get wyrLdWaiting => 'Waiting for your partner to join…';
+
+  @override
+  String get wyrLdWaitingAnswer =>
+      'Your picks are in. Waiting for your partner to finish…';
+
+  @override
+  String get wyrLdExpired => 'That invite has expired. Send a new one.';
+
+  @override
+  String get wyrLdRematch => 'Play again';
+
+  @override
+  String get wyrLdErrorBusy => 'A round is already open.';
+
+  @override
+  String get wyrLdErrorExpired => 'That invite has expired.';
+
+  @override
+  String get wyrLdErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
   String get gamesWyrBlurb => 'Pick a side, then see where you match.';
 
   @override
@@ -946,6 +981,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesHowTo => 'How to play';
+
+  @override
+  String get gamesModeTitle => 'How will you play?';
+
+  @override
+  String get gamesModeTogether => 'Together on this phone';
+
+  @override
+  String get gamesModeTogetherBody =>
+      'You\'re side by side and share one phone.';
+
+  @override
+  String get gamesModeLongDistance => 'Long distance';
+
+  @override
+  String get gamesModeLongBody =>
+      'Your partner joins from their own phone. The game waits until they do.';
+
+  @override
+  String get gamesModeComingSoon => 'Coming soon';
+
+  @override
+  String get gamesLdInvite => 'Invite your partner';
+
+  @override
+  String get gamesLdJoin => 'Join the round';
+
+  @override
+  String get gamesLdJoinBody =>
+      'Your partner invited you to play. Join when you\'re ready.';
+
+  @override
+  String get gamesLdWaitJoin => 'Waiting for your partner to join.';
+
+  @override
+  String get gamesLdAnswerIntro =>
+      'Answer five questions about your day. Your partner will guess them.';
+
+  @override
+  String get gamesLdWaitAnswers => 'Waiting for your partner to answer.';
+
+  @override
+  String get gamesLdGuessIntro => 'Guess your partner\'s answers.';
+
+  @override
+  String get gamesLdWaitGuess =>
+      'Your answers are sent. Waiting for your partner to guess.';
+
+  @override
+  String get gamesLdPlayAgain => 'Play again';
+
+  @override
+  String get gamesLdBusy => 'A round is already in progress.';
+
+  @override
+  String get gamesLdError => 'Something went wrong. Try again.';
 
   @override
   String get howToPlayTitle => 'How to play';

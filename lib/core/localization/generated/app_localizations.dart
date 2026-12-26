@@ -799,6 +799,72 @@ abstract class AppLocalizations {
   /// **'Would You Rather'**
   String get gamesWyrTitle;
 
+  /// No description provided for @wyrLdBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your partner. Each of you picks on your own phone, then you see where you match.'**
+  String get wyrLdBlurb;
+
+  /// No description provided for @wyrLdInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your partner'**
+  String get wyrLdInvite;
+
+  /// No description provided for @wyrLdJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join now'**
+  String get wyrLdJoin;
+
+  /// No description provided for @wyrLdJoinInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner invited you to play.'**
+  String get wyrLdJoinInvite;
+
+  /// No description provided for @wyrLdWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to join…'**
+  String get wyrLdWaiting;
+
+  /// No description provided for @wyrLdWaitingAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your picks are in. Waiting for your partner to finish…'**
+  String get wyrLdWaitingAnswer;
+
+  /// No description provided for @wyrLdExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That invite has expired. Send a new one.'**
+  String get wyrLdExpired;
+
+  /// No description provided for @wyrLdRematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get wyrLdRematch;
+
+  /// No description provided for @wyrLdErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'A round is already open.'**
+  String get wyrLdErrorBusy;
+
+  /// No description provided for @wyrLdErrorExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That invite has expired.'**
+  String get wyrLdErrorExpired;
+
+  /// No description provided for @wyrLdErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get wyrLdErrorGeneric;
+
   /// No description provided for @gamesWyrBlurb.
   ///
   /// In en, this message translates to:
@@ -1776,6 +1842,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How to play'**
   String get gamesHowTo;
+
+  /// No description provided for @gamesModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you play?'**
+  String get gamesModeTitle;
+
+  /// No description provided for @gamesModeTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Together on this phone'**
+  String get gamesModeTogether;
+
+  /// No description provided for @gamesModeTogetherBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re side by side and share one phone.'**
+  String get gamesModeTogetherBody;
+
+  /// No description provided for @gamesModeLongDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Long distance'**
+  String get gamesModeLongDistance;
+
+  /// No description provided for @gamesModeLongBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner joins from their own phone. The game waits until they do.'**
+  String get gamesModeLongBody;
+
+  /// No description provided for @gamesModeComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get gamesModeComingSoon;
+
+  /// No description provided for @gamesLdInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your partner'**
+  String get gamesLdInvite;
+
+  /// No description provided for @gamesLdJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the round'**
+  String get gamesLdJoin;
+
+  /// No description provided for @gamesLdJoinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner invited you to play. Join when you\'re ready.'**
+  String get gamesLdJoinBody;
+
+  /// No description provided for @gamesLdWaitJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to join.'**
+  String get gamesLdWaitJoin;
+
+  /// No description provided for @gamesLdAnswerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer five questions about your day. Your partner will guess them.'**
+  String get gamesLdAnswerIntro;
+
+  /// No description provided for @gamesLdWaitAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to answer.'**
+  String get gamesLdWaitAnswers;
+
+  /// No description provided for @gamesLdGuessIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Guess your partner\'s answers.'**
+  String get gamesLdGuessIntro;
+
+  /// No description provided for @gamesLdWaitGuess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are sent. Waiting for your partner to guess.'**
+  String get gamesLdWaitGuess;
+
+  /// No description provided for @gamesLdPlayAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get gamesLdPlayAgain;
+
+  /// No description provided for @gamesLdBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'A round is already in progress.'**
+  String get gamesLdBusy;
+
+  /// No description provided for @gamesLdError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get gamesLdError;
 
   /// No description provided for @howToPlayTitle.
   ///

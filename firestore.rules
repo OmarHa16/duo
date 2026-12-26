@@ -162,6 +162,40 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Long-distance Would You Rather round (one per couple). Callables write it.
+    // Picks are copied onto the round only when it is done.
+    match /couples/{coupleId}/wyrRounds/{roundId} {
+      allow read: if isMember(coupleId);
+      allow write: if false;
+    }
+
+    // One document per partner per round. Readable only by its owner, so the
+    // other partner cannot see picks before the round is done.
+    match /couples/{coupleId}/wyrAnswers/{answerId} {
+      // A partner's own document may not exist yet, so the listener must also
+      // be allowed for a missing document whose id ends with the caller's uid.
+      allow read: if isMember(coupleId) && (
+        resource == null
+          ? answerId.matches('.*_' + request.auth.uid + '$')
+          : resource.data.uid == request.auth.uid
+      );
+      allow write: if false;
+    }
+
+    // Long-distance Guess My Day (callables write it). The answers stay private
+    // to the answerer until the round is done, so the guesser cannot read them.
+    match /couples/{coupleId}/guessRounds/{roundId} {
+      allow read: if isMember(coupleId);
+      allow write: if false;
+
+      match /answers/{uid} {
+        allow read: if isMember(coupleId)
+          && (request.auth.uid == uid
+            || get(/databases/$(database)/documents/couples/$(coupleId)/guessRounds/$(roundId)).data.status == 'done');
+        allow write: if false;
+      }
+    }
+
     // Saved places (spec §5): both members read and edit. The creator is
     // fixed at creation. Field types and ranges are checked here.
     match /couples/{coupleId}/places/{placeId} {

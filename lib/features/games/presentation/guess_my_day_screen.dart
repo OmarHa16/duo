@@ -132,7 +132,7 @@ class _GuessRoundState extends State<_GuessRound> {
             ),
             const SizedBox(height: 24),
             Expanded(
-              child: _AnswerControl(
+              child: GuessAnswerControl(
                 key: ValueKey('${question.id}-$guessing'),
                 question: question,
                 onAnswer: _submit,
@@ -146,21 +146,25 @@ class _GuessRoundState extends State<_GuessRound> {
 }
 
 /// Input for one question: option buttons, or a 1 to 5 slider.
-class _AnswerControl extends StatefulWidget {
-  const _AnswerControl({
+class GuessAnswerControl extends StatefulWidget {
+  /// Creates the control for [question]. [onAnswer] receives the chosen value.
+  const GuessAnswerControl({
     required this.question,
     required this.onAnswer,
     super.key,
   });
 
+  /// The question being answered.
   final GuessQuestion question;
+
+  /// Called with the chosen option index, or the slider value.
   final ValueChanged<int> onAnswer;
 
   @override
-  State<_AnswerControl> createState() => _AnswerControlState();
+  State<GuessAnswerControl> createState() => _GuessAnswerControlState();
 }
 
-class _AnswerControlState extends State<_AnswerControl> {
+class _GuessAnswerControlState extends State<GuessAnswerControl> {
   double _slider = 3;
 
   @override
