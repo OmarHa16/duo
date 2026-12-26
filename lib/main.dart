@@ -1,5 +1,5 @@
-import 'package:duo/main_dev.dart' as dev;
+import 'package:duo/bootstrap.dart';
 
-/// Default entry point. Delegates to the development flavor so a plain
-/// `flutter run` works. Store builds must use `lib/main_prod.dart`.
-Future<void> main() => dev.main();
+/// Entry point for Duo. Run with:
+/// `flutter run --dart-define-from-file=.env.json`
+Future<void> main() => bootstrap();

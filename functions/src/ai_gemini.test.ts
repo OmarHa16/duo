@@ -5,6 +5,7 @@ import {
   GEMINI_MODEL,
   buildGeminiRequest,
   readGeminiText,
+  readMediation,
 } from "./ai_gemini";
 
 test("sends the key in a header, never in the URL", () => {
@@ -58,4 +59,69 @@ test("returns null for an empty or malformed response", () => {
   assert.equal(readGeminiText({ candidates: [] }), null);
   assert.equal(readGeminiText(null), null);
   assert.equal(readGeminiText("not json"), null);
+});
+
+test("the prompt asks for positives first and love in every reply", () => {
+  const body = buildGeminiRequest("k").body as {
+    systemInstruction: { parts: { text: string }[] };
+  };
+  const prompt = body.systemInstruction.parts[0].text;
+
+  assert.ok(prompt.includes("Always start by finding the positive"));
+  assert.ok(prompt.includes("Remind both partners"));
+  assert.ok(prompt.includes("partnerAdvice"));
+});
+
+test("asks the model for JSON with a reply and an optional partner note", () => {
+  const body = buildGeminiRequest("k").body as {
+    generationConfig: {
+      responseMimeType: string;
+      responseSchema: { required: string[] };
+    };
+  };
+
+  assert.equal(body.generationConfig.responseMimeType, "application/json");
+  assert.deepEqual(body.generationConfig.responseSchema.required, ["reply"]);
+});
+
+test("reads the reply and the partner note from JSON", () => {
+  const result = readMediation({
+    candidates: [
+      {
+        content: {
+          parts: [
+            { text: '{"reply":"You both care.","partnerAdvice":"Call them tonight."}' },
+          ],
+        },
+      },
+    ],
+  });
+
+  assert.deepEqual(result, {
+    reply: "You both care.",
+    partnerAdvice: "Call them tonight.",
+  });
+});
+
+test("a null partner note is read as no note", () => {
+  const result = readMediation({
+    candidates: [{ content: { parts: [{ text: '{"reply":"Hi","partnerAdvice":null}' }] } }],
+  });
+
+  assert.deepEqual(result, { reply: "Hi", partnerAdvice: null });
+});
+
+test("plain text that is not JSON becomes the reply", () => {
+  const result = readMediation({
+    candidates: [{ content: { parts: [{ text: "Just talk gently." }] } }],
+  });
+
+  assert.deepEqual(result, { reply: "Just talk gently.", partnerAdvice: null });
+});
+
+test("a blocked prompt gives no reply and no note", () => {
+  assert.deepEqual(
+    readMediation({ promptFeedback: { blockReason: "SAFETY" } }),
+    { reply: null, partnerAdvice: null },
+  );
 });

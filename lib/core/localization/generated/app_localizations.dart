@@ -115,12 +115,6 @@ abstract class AppLocalizations {
   /// **'Closer, even apart.'**
   String get splashTagline;
 
-  /// Small badge shown only in the development flavor.
-  ///
-  /// In en, this message translates to:
-  /// **'DEV'**
-  String get devBadge;
-
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:
@@ -844,7 +838,7 @@ abstract class AppLocalizations {
   /// No description provided for @gamesUnlockBody.
   ///
   /// In en, this message translates to:
-  /// **'Watch 3 short ads to play every game today, or go Premium.'**
+  /// **'Watch 3 short ads to play every game today.'**
   String get gamesUnlockBody;
 
   /// No description provided for @gamesAdsProgress.
@@ -858,24 +852,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watch an ad'**
   String get gamesWatchAd;
-
-  /// No description provided for @gamesUpgrade.
-  ///
-  /// In en, this message translates to:
-  /// **'Upgrade to Premium'**
-  String get gamesUpgrade;
-
-  /// No description provided for @gamesUpgradeSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Premium arrives in a later update.'**
-  String get gamesUpgradeSoon;
-
-  /// No description provided for @gamesAdDevNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Dev build: a mock ad counts straight away.'**
-  String get gamesAdDevNote;
 
   /// No description provided for @gamesPassPhone.
   ///
@@ -1698,6 +1674,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No ad to show right now. Watch a full ad to earn the unlock.'**
   String get adRewardMissed;
+
+  /// No description provided for @adRewardPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reward is still being confirmed. Try again in a moment.'**
+  String get adRewardPending;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get navGames;
+
+  /// No description provided for @navMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get navMap;
+
+  /// No description provided for @navAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get navAi;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @pairHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair with your partner'**
+  String get pairHomeTitle;
+
+  /// No description provided for @pairGateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair first to use this'**
+  String get pairGateTitle;
+
+  /// No description provided for @pairCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Link your accounts to share moods, meetups, games and the map.'**
+  String get pairCardBody;
+
+  /// No description provided for @pairCardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair now'**
+  String get pairCardAction;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSave;
+
+  /// No description provided for @settingsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get settingsName;
+
+  /// No description provided for @settingsBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get settingsBirthday;
+
+  /// No description provided for @settingsChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get settingsChangePhoto;
+
+  /// No description provided for @settingsRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get settingsRemovePhoto;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo is too large. Try a smaller one.'**
+  String get photoTooLarge;
+
+  /// No description provided for @gamesHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get gamesHowTo;
+
+  /// No description provided for @howToPlayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get howToPlayTitle;
+
+  /// No description provided for @howToGuessGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'One of you answers five questions, the other guesses the answers.'**
+  String get howToGuessGoal;
+
+  /// No description provided for @howToGuessStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer for yourself. Pick a choice, an emoji or a number on the slider.'**
+  String get howToGuessStep1;
+
+  /// No description provided for @howToGuessStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass the phone. Your partner guesses what you picked.'**
+  String get howToGuessStep2;
+
+  /// No description provided for @howToGuessStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'At the end you see how many guesses were right.'**
+  String get howToGuessStep3;
+
+  /// No description provided for @howToWyrGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'You both pick between two options, then compare.'**
+  String get howToWyrGoal;
+
+  /// No description provided for @howToWyrStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Read both options and pick the one you would choose.'**
+  String get howToWyrStep1;
+
+  /// No description provided for @howToWyrStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right for option A, left for option B, or tap a button.'**
+  String get howToWyrStep2;
+
+  /// No description provided for @howToWyrStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a short reason if you like, then see where you matched.'**
+  String get howToWyrStep3;
+
+  /// No description provided for @howToTwoTruthsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'One of you hides the lie, the other finds it.'**
+  String get howToTwoTruthsGoal;
+
+  /// No description provided for @howToTwoTruthsStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Write three statements about yourself. Mark the one that is a lie.'**
+  String get howToTwoTruthsStep1;
+
+  /// No description provided for @howToTwoTruthsStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide it and pass the phone. Your partner guesses which one is the lie.'**
+  String get howToTwoTruthsStep2;
+
+  /// No description provided for @howToTwoTruthsStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'The lie is revealed after each guess.'**
+  String get howToTwoTruthsStep3;
+
+  /// No description provided for @howToStoryGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Write one story together, taking turns, eight turns long.'**
+  String get howToStoryGoal;
+
+  /// No description provided for @howToStoryStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the opening line and write the next sentence, or pick a branch.'**
+  String get howToStoryStep1;
+
+  /// No description provided for @howToStoryStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass the phone after your turn so your partner can continue.'**
+  String get howToStoryStep2;
+
+  /// No description provided for @howToStoryStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'After eight turns the story ends. You can share it as a card.'**
+  String get howToStoryStep3;
+
+  /// No description provided for @howToSameGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer ten questions and see how alike you think.'**
+  String get howToSameGoal;
+
+  /// No description provided for @howToSameStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your partner. Each of you joins the round on your own phone.'**
+  String get howToSameStep1;
+
+  /// No description provided for @howToSameStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer each question within ten seconds. Your answer stays hidden until you both answer.'**
+  String get howToSameStep2;
+
+  /// No description provided for @howToSameStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'See how many matched, and share your score card.'**
+  String get howToSameStep3;
+
+  /// No description provided for @aiAdviceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle note from the mediator for you'**
+  String get aiAdviceLabel;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
 }
 
 class _AppLocalizationsDelegate

@@ -38,6 +38,16 @@ class PushService {
     );
   }
 
+  /// Removes the stored token for [uid], so this device stops receiving
+  /// pushes meant for the account that is signing out.
+  Future<void> clearToken(String uid) async {
+    try {
+      await _tokenDoc(uid).delete();
+    } on FirebaseException catch (error) {
+      debugPrint('Clearing the push token failed: ${error.code}');
+    }
+  }
+
   Future<void> _store(String uid, String token) async {
     try {
       await _tokenDoc(uid).set({

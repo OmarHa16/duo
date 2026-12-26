@@ -16,9 +16,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get splashTagline => 'दूर रहकर भी करीब।';
 
   @override
-  String get devBadge => 'DEV';
-
-  @override
   String get signInTitle => 'Duo में आपका स्वागत है';
 
   @override
@@ -427,8 +424,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gamesUnlockTitle => 'आज अनलॉक करें';
 
   @override
-  String get gamesUnlockBody =>
-      'आज हर गेम खेलने के लिए 3 छोटे विज्ञापन देखें, या प्रीमियम लें।';
+  String get gamesUnlockBody => 'आज हर गेम खेलने के लिए 3 छोटे विज्ञापन देखें।';
 
   @override
   String gamesAdsProgress(int done, int total) {
@@ -437,15 +433,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gamesWatchAd => 'विज्ञापन देखें';
-
-  @override
-  String get gamesUpgrade => 'प्रीमियम लें';
-
-  @override
-  String get gamesUpgradeSoon => 'प्रीमियम बाद के अपडेट में आएगा।';
-
-  @override
-  String get gamesAdDevNote => 'डेव बिल्ड: नकली विज्ञापन तुरंत गिना जाता है।';
 
   @override
   String get gamesPassPhone => 'फ़ोन अपने साथी को दें। झाँकना मना है!';
@@ -904,4 +891,152 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get adRewardMissed =>
       'अभी कोई विज्ञापन उपलब्ध नहीं है। अनलॉक पाने के लिए पूरा विज्ञापन देखें।';
+
+  @override
+  String get adRewardPending =>
+      'आपका इनाम अभी पुष्टि हो रहा है। कुछ देर में फिर कोशिश करें।';
+
+  @override
+  String get navHome => 'होम';
+
+  @override
+  String get navGames => 'गेम्स';
+
+  @override
+  String get navMap => 'नक्शा';
+
+  @override
+  String get navAi => 'AI';
+
+  @override
+  String get navProfile => 'प्रोफ़ाइल';
+
+  @override
+  String get pairHomeTitle => 'अपने साथी के साथ जुड़ें';
+
+  @override
+  String get pairGateTitle => 'इसे इस्तेमाल करने के लिए पहले जुड़ें';
+
+  @override
+  String get pairCardBody =>
+      'मूड, मुलाकातें, गेम और नक्शा साझा करने के लिए अपने खाते जोड़ें।';
+
+  @override
+  String get pairCardAction => 'अभी जुड़ें';
+
+  @override
+  String get profileSave => 'सहेजें';
+
+  @override
+  String get settingsName => 'नाम';
+
+  @override
+  String get settingsBirthday => 'जन्मदिन';
+
+  @override
+  String get settingsChangePhoto => 'फ़ोटो बदलें';
+
+  @override
+  String get settingsRemovePhoto => 'फ़ोटो हटाएँ';
+
+  @override
+  String get photoTooLarge => 'यह फ़ोटो बहुत बड़ी है। कोई छोटी फ़ोटो चुनें।';
+
+  @override
+  String get gamesHowTo => 'कैसे खेलें';
+
+  @override
+  String get howToPlayTitle => 'कैसे खेलें';
+
+  @override
+  String get howToGuessGoal =>
+      'एक व्यक्ति पाँच सवालों के जवाब देता है, दूसरा जवाब का अनुमान लगाता है।';
+
+  @override
+  String get howToGuessStep1 =>
+      'अपने लिए जवाब दें। कोई विकल्प, इमोजी या स्लाइडर पर संख्या चुनें।';
+
+  @override
+  String get howToGuessStep2 =>
+      'फ़ोन पास करें। आपका साथी अनुमान लगाता है कि आपने क्या चुना।';
+
+  @override
+  String get howToGuessStep3 => 'अंत में देखें कि कितने अनुमान सही निकले।';
+
+  @override
+  String get howToWyrGoal =>
+      'आप दोनों दो विकल्पों में से चुनते हैं, फिर तुलना करते हैं।';
+
+  @override
+  String get howToWyrStep1 => 'दोनों विकल्प पढ़ें और जो पसंद हो उसे चुनें।';
+
+  @override
+  String get howToWyrStep2 =>
+      'विकल्प A के लिए दाईं ओर, B के लिए बाईं ओर स्वाइप करें, या बटन दबाएँ।';
+
+  @override
+  String get howToWyrStep3 =>
+      'चाहें तो एक छोटा कारण लिखें, फिर देखें कि आप कहाँ मेल खाते हैं।';
+
+  @override
+  String get howToTwoTruthsGoal =>
+      'एक व्यक्ति झूठ छिपाता है, दूसरा उसे खोजता है।';
+
+  @override
+  String get howToTwoTruthsStep1 =>
+      'अपने बारे में तीन बातें लिखें। जो झूठ है उसे चिह्नित करें।';
+
+  @override
+  String get howToTwoTruthsStep2 =>
+      'उसे छिपाकर फ़ोन पास करें। आपका साथी बताए कि झूठ कौन-सा है।';
+
+  @override
+  String get howToTwoTruthsStep3 => 'हर अनुमान के बाद झूठ सामने आ जाता है।';
+
+  @override
+  String get howToStoryGoal =>
+      'मिलकर एक कहानी लिखें, बारी-बारी से, आठ बारी तक।';
+
+  @override
+  String get howToStoryStep1 =>
+      'शुरुआती पंक्ति पढ़ें और अगली पंक्ति लिखें, या कोई शाखा चुनें।';
+
+  @override
+  String get howToStoryStep2 =>
+      'अपनी बारी के बाद फ़ोन पास करें ताकि साथी कहानी आगे बढ़ा सके।';
+
+  @override
+  String get howToStoryStep3 =>
+      'आठ बारी के बाद कहानी खत्म होती है। आप इसे कार्ड के रूप में साझा कर सकते हैं।';
+
+  @override
+  String get howToSameGoal =>
+      'दस सवालों के जवाब दें और देखें कि आप कितना एक जैसा सोचते हैं।';
+
+  @override
+  String get howToSameStep1 =>
+      'अपने साथी को आमंत्रित करें। दोनों अपने-अपने फ़ोन से राउंड में शामिल होते हैं।';
+
+  @override
+  String get howToSameStep2 =>
+      'हर सवाल का जवाब दस सेकंड में दें। दोनों के जवाब देने तक आपका जवाब छिपा रहता है।';
+
+  @override
+  String get howToSameStep3 =>
+      'देखें कि कितने जवाब मिले, और अपना स्कोर कार्ड साझा करें।';
+
+  @override
+  String get aiAdviceLabel => 'मध्यस्थ की ओर से आपके लिए एक प्यारा संदेश';
+
+  @override
+  String get settingsTheme => 'थीम';
+
+  @override
+  String get themeSystem => 'सिस्टम';
+
+  @override
+  String get themeLight => 'लाइट';
+
+  @override
+  String get themeDark => 'डार्क';
 }

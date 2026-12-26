@@ -92,7 +92,7 @@ class FirebaseDuoBackend implements DuoBackend {
       'birthDate': profile.birthDate == null
           ? null
           : Timestamp.fromDate(profile.birthDate!),
-      'photoPath': profile.photoPath,
+      'photoBase64': profile.photoBase64,
       'languageKey': profile.languageKey,
       'termsAccepted': profile.termsAccepted,
       'privacyAccepted': profile.privacyAccepted,
@@ -343,7 +343,7 @@ class FirebaseDuoBackend implements DuoBackend {
       uid: uid,
       displayName: data['displayName'] as String? ?? '',
       birthDate: (data['birthDate'] as Timestamp?)?.toDate(),
-      photoPath: data['photoPath'] as String?,
+      photoBase64: data['photoBase64'] as String?,
       languageKey: data['languageKey'] as String?,
       termsAccepted: data['termsAccepted'] as bool? ?? false,
       privacyAccepted: data['privacyAccepted'] as bool? ?? false,

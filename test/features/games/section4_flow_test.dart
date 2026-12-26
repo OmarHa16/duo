@@ -6,9 +6,12 @@ import 'package:duo/core/localization/generated/app_localizations.dart';
 import 'package:duo/features/games/data/story_bank.dart';
 import 'package:duo/features/games/presentation/story_builder_screen.dart';
 import 'package:duo/features/games/presentation/two_truths_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/session_override.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 
@@ -19,6 +22,7 @@ StoryBank _bank() => parseStoryBank(
 
 /// Wraps [home] in a localized app, the same way the real app does.
 Widget _host(Widget home) => ProviderScope(
+  overrides: [signedOutSession()],
   child: MaterialApp(
     locale: AppLocales.en,
     supportedLocales: AppLocales.supported,
@@ -87,6 +91,21 @@ void main() {
 
       expect(find.text(_en.twoTruthsError), findsOneWidget);
       expect(find.text(_en.twoTruthsGuessTitle), findsNothing);
+    });
+
+    testWidgets('the error clears as soon as a statement is typed', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_host(const TwoTruthsScreen()));
+
+      await tester.tap(find.text(_en.twoTruthsSubmit));
+      await tester.pump();
+      expect(find.text(_en.twoTruthsError), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField).first, 'I have a dog');
+      await tester.pump();
+
+      expect(find.text(_en.twoTruthsError), findsNothing);
     });
   });
 

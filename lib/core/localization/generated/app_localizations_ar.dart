@@ -16,9 +16,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get splashTagline => 'أقرب، حتى عن بُعد.';
 
   @override
-  String get devBadge => 'DEV';
-
-  @override
   String get signInTitle => 'مرحبًا بك في Duo';
 
   @override
@@ -427,8 +424,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gamesUnlockTitle => 'افتح اليوم';
 
   @override
-  String get gamesUnlockBody =>
-      'شاهد 3 إعلانات قصيرة للعب كل الألعاب اليوم، أو انتقل إلى Premium.';
+  String get gamesUnlockBody => 'شاهد 3 إعلانات قصيرة للعب كل الألعاب اليوم.';
 
   @override
   String gamesAdsProgress(int done, int total) {
@@ -437,15 +433,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gamesWatchAd => 'شاهد إعلانًا';
-
-  @override
-  String get gamesUpgrade => 'الترقية إلى Premium';
-
-  @override
-  String get gamesUpgradeSoon => 'ستتوفر Premium في تحديث لاحق.';
-
-  @override
-  String get gamesAdDevNote => 'نسخة التطوير: الإعلان التجريبي يُحسب فورًا.';
 
   @override
   String get gamesPassPhone => 'أعطِ الهاتف لشريكك. لا تنظر!';
@@ -896,4 +883,143 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get adRewardMissed =>
       'لا يوجد إعلان متاح الآن. شاهد إعلانًا كاملًا لفتح المحتوى.';
+
+  @override
+  String get adRewardPending =>
+      'ما زالت مكافأتك قيد التأكيد. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navGames => 'الألعاب';
+
+  @override
+  String get navMap => 'الخريطة';
+
+  @override
+  String get navAi => 'الذكاء';
+
+  @override
+  String get navProfile => 'الملف';
+
+  @override
+  String get pairHomeTitle => 'ازدوج مع شريكك';
+
+  @override
+  String get pairGateTitle => 'ازدوج أولاً لاستخدام هذه الميزة';
+
+  @override
+  String get pairCardBody =>
+      'اربط حسابيكما لمشاركة المزاج والمواعيد والألعاب والخريطة.';
+
+  @override
+  String get pairCardAction => 'ازدوج الآن';
+
+  @override
+  String get profileSave => 'حفظ';
+
+  @override
+  String get settingsName => 'الاسم';
+
+  @override
+  String get settingsBirthday => 'تاريخ الميلاد';
+
+  @override
+  String get settingsChangePhoto => 'تغيير الصورة';
+
+  @override
+  String get settingsRemovePhoto => 'إزالة الصورة';
+
+  @override
+  String get photoTooLarge => 'هذه الصورة كبيرة جداً. جرّب صورة أصغر.';
+
+  @override
+  String get gamesHowTo => 'طريقة اللعب';
+
+  @override
+  String get howToPlayTitle => 'طريقة اللعب';
+
+  @override
+  String get howToGuessGoal =>
+      'يجيب أحدكما عن خمسة أسئلة، ويخمّن الآخر إجاباته.';
+
+  @override
+  String get howToGuessStep1 =>
+      'أجب عن نفسك. اختر خياراً أو رمزاً تعبيرياً، أو رقماً على شريط التمرير.';
+
+  @override
+  String get howToGuessStep2 => 'مرّر الهاتف. يخمّن شريكك ما اخترته.';
+
+  @override
+  String get howToGuessStep3 => 'في النهاية ترى كم تخمينًا كان صحيحًا.';
+
+  @override
+  String get howToWyrGoal => 'تختار كلاكما بين خيارين، ثم تقارنان.';
+
+  @override
+  String get howToWyrStep1 => 'اقرأ الخيارين واختر ما تفضّله.';
+
+  @override
+  String get howToWyrStep2 =>
+      'اسحب يميناً للخيار A ويساراً للخيار B، أو اضغط زراً.';
+
+  @override
+  String get howToWyrStep3 => 'أضف سبباً قصيراً إن أردت، ثم انظر أين اتفقتما.';
+
+  @override
+  String get howToTwoTruthsGoal => 'يخفي أحدكما الكذبة، ويكتشفها الآخر.';
+
+  @override
+  String get howToTwoTruthsStep1 =>
+      'اكتب ثلاث عبارات عن نفسك، وحدّد العبارة الكاذبة.';
+
+  @override
+  String get howToTwoTruthsStep2 =>
+      'أخفِها ومرّر الهاتف. يخمّن شريكك أيها الكاذبة.';
+
+  @override
+  String get howToTwoTruthsStep3 => 'تُكشف الكذبة بعد كل تخمين.';
+
+  @override
+  String get howToStoryGoal => 'اكتبا قصة معاً، بالتناوب، على ثماني جولات.';
+
+  @override
+  String get howToStoryStep1 =>
+      'اقرأ الجملة الافتتاحية واكتب الجملة التالية، أو اختر فرعاً.';
+
+  @override
+  String get howToStoryStep2 => 'مرّر الهاتف بعد دورك ليكمل شريكك القصة.';
+
+  @override
+  String get howToStoryStep3 =>
+      'بعد ثماني جولات تنتهي القصة. يمكنك مشاركتها كبطاقة.';
+
+  @override
+  String get howToSameGoal => 'أجب عن عشرة أسئلة وانظر إلى مدى تشابه تفكيركما.';
+
+  @override
+  String get howToSameStep1 => 'ادعُ شريكك. ينضم كلاكما إلى الجولة من هاتفه.';
+
+  @override
+  String get howToSameStep2 =>
+      'أجب عن كل سؤال خلال عشر ثوانٍ. تبقى إجابتك مخفية حتى تجيبا كلاكما.';
+
+  @override
+  String get howToSameStep3 => 'انظر كم إجابة تطابقت، وشارك بطاقة نتيجتك.';
+
+  @override
+  String get aiAdviceLabel => 'ملاحظة لطيفة من الوسيط لك';
+
+  @override
+  String get settingsTheme => 'المظهر';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
 }

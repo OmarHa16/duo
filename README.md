@@ -4,12 +4,12 @@ Duo is a long-distance couples app for Android and iOS (plus a Flutter Web
 admin dashboard, added in a later section). This repository is the mobile app.
 
 Display name: **loveCo-op**. Dart package name: `duo`. Bundle and package ID:
-`com.lovecoop.duo` (dev flavor: `com.lovecoop.duo.dev`).
+`com.lovecoop.duo`.
 
 ## Status
 
 **Section 0 (foundation).** Themed splash, theme (light and dark), localization
-scaffold (5 languages), router, shared widgets, flavors, CI stub.
+scaffold (5 languages), router, shared widgets, CI stub.
 
 ## Requirements
 
@@ -36,14 +36,10 @@ flutter test
 ## Running
 
 ```powershell
-# Development flavor (adds the DEV badge, separate app ID)
-flutter run --flavor dev -t lib/main_dev.dart --dart-define-from-file=.env.json
-
-# Production flavor
-flutter run --flavor prod -t lib/main_prod.dart --dart-define-from-file=.env.json
+# Run the app
+flutter run --dart-define-from-file=.env.json
 ```
 
-Plain `flutter run` (no flags) starts the dev flavor through `lib/main.dart`.
 
 ## Configuration and secrets
 
@@ -61,9 +57,8 @@ Firebase is deferred until the Firebase project is created. When you do it:
 
 1. Create one project (`duo` or `loveCo-op`) in the Firebase console, region
    `us-central1`, on the Blaze plan.
-2. Add an Android app with package `com.lovecoop.duo.dev` (dev) and
-   `com.lovecoop.duo` (prod). Download `google-services.json` into
-   `android/app/` (dev and prod can share one file with both app IDs).
+2. Add an Android app with package `com.lovecoop.duo`. Download
+   `google-services.json` into `android/app/`.
 3. Add an iOS app with bundle `com.lovecoop.duo`. Download
    `GoogleService-Info.plist` into `ios/Runner/` (requires a Mac or cloud Mac).
 
@@ -96,11 +91,11 @@ These are tracked so they are not forgotten:
 
 ```
 lib/
-  main.dart, main_dev.dart, main_prod.dart   entry points (flavors)
+  main.dart                                   entry point
   bootstrap.dart                             provider overrides and runApp
   app.dart                                   root MaterialApp.router
   core/
-    config/        flavor, env (dart-define), Remote Config defaults
+    config/        env (dart-define), Remote Config defaults
     theme/         colors, typography, light/dark ThemeData, motion
     localization/  ARB files (arb/), generated/ output, locale controller
     router/        go_router setup

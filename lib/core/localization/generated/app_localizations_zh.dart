@@ -16,9 +16,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splashTagline => '即使相隔千里，也更亲近。';
 
   @override
-  String get devBadge => 'DEV';
-
-  @override
   String get signInTitle => '欢迎使用 Duo';
 
   @override
@@ -416,7 +413,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gamesUnlockTitle => '解锁今天';
 
   @override
-  String get gamesUnlockBody => '观看 3 段短广告即可今天畅玩所有游戏，或升级高级版。';
+  String get gamesUnlockBody => '观看 3 段短广告即可今天畅玩所有游戏。';
 
   @override
   String gamesAdsProgress(int done, int total) {
@@ -425,15 +422,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gamesWatchAd => '观看广告';
-
-  @override
-  String get gamesUpgrade => '升级高级版';
-
-  @override
-  String get gamesUpgradeSoon => '高级版将在后续更新中推出。';
-
-  @override
-  String get gamesAdDevNote => '开发版：模拟广告会立即计数。';
 
   @override
   String get gamesPassPhone => '把手机交给你的伴侣，别偷看！';
@@ -871,4 +859,133 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get adRewardMissed => '现在没有可播放的广告。请完整观看一则广告以解锁。';
+
+  @override
+  String get adRewardPending => '奖励仍在确认中，请稍后再试。';
+
+  @override
+  String get navHome => '首页';
+
+  @override
+  String get navGames => '游戏';
+
+  @override
+  String get navMap => '地图';
+
+  @override
+  String get navAi => 'AI';
+
+  @override
+  String get navProfile => '我的';
+
+  @override
+  String get pairHomeTitle => '与伴侣配对';
+
+  @override
+  String get pairGateTitle => '先配对才能使用';
+
+  @override
+  String get pairCardBody => '关联账号，即可共享心情、见面计划、游戏和地图。';
+
+  @override
+  String get pairCardAction => '立即配对';
+
+  @override
+  String get profileSave => '保存';
+
+  @override
+  String get settingsName => '名字';
+
+  @override
+  String get settingsBirthday => '生日';
+
+  @override
+  String get settingsChangePhoto => '更换照片';
+
+  @override
+  String get settingsRemovePhoto => '移除照片';
+
+  @override
+  String get photoTooLarge => '照片太大了，请换一张小一点的。';
+
+  @override
+  String get gamesHowTo => '玩法';
+
+  @override
+  String get howToPlayTitle => '玩法';
+
+  @override
+  String get howToGuessGoal => '一人回答五个问题，另一人猜对方的答案。';
+
+  @override
+  String get howToGuessStep1 => '为自己作答：选择一个选项、表情，或在滑块上选一个数字。';
+
+  @override
+  String get howToGuessStep2 => '把手机传给伴侣，对方猜你选了什么。';
+
+  @override
+  String get howToGuessStep3 => '最后可以看到猜对了几个。';
+
+  @override
+  String get howToWyrGoal => '两人都在两个选项中选一个，然后对比。';
+
+  @override
+  String get howToWyrStep1 => '看清两个选项，选出你更想选的那个。';
+
+  @override
+  String get howToWyrStep2 => '向右滑选 A，向左滑选 B，也可以点按钮。';
+
+  @override
+  String get howToWyrStep3 => '愿意的话写一句理由，然后看看你们在哪些地方一致。';
+
+  @override
+  String get howToTwoTruthsGoal => '一人隐藏谎言，另一人去找出来。';
+
+  @override
+  String get howToTwoTruthsStep1 => '写下三条关于自己的陈述，标出其中的谎言。';
+
+  @override
+  String get howToTwoTruthsStep2 => '藏好后把手机传给伴侣，对方猜哪一条是谎言。';
+
+  @override
+  String get howToTwoTruthsStep3 => '每次猜测后都会揭晓谎言。';
+
+  @override
+  String get howToStoryGoal => '两人轮流合写一个故事，共八轮。';
+
+  @override
+  String get howToStoryStep1 => '阅读开头，写下下一句，或选择一个分支。';
+
+  @override
+  String get howToStoryStep2 => '轮到你之后把手机传给伴侣，让对方接着写。';
+
+  @override
+  String get howToStoryStep3 => '八轮结束后故事完结，你可以把它分享为卡片。';
+
+  @override
+  String get howToSameGoal => '回答十个问题，看看你们的想法有多相似。';
+
+  @override
+  String get howToSameStep1 => '邀请伴侣。你们各自用自己的手机加入这一局。';
+
+  @override
+  String get howToSameStep2 => '每题限时十秒作答。两人都答完之前，你的答案都会保密。';
+
+  @override
+  String get howToSameStep3 => '看看有几题一致，并分享你的得分卡。';
+
+  @override
+  String get aiAdviceLabel => '调解员为你留下的温馨提示';
+
+  @override
+  String get settingsTheme => '主题';
+
+  @override
+  String get themeSystem => '跟随系统';
+
+  @override
+  String get themeLight => '浅色';
+
+  @override
+  String get themeDark => '深色';
 }

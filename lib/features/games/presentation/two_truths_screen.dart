@@ -91,7 +91,13 @@ class _TwoTruthsScreenState extends State<TwoTruthsScreen> {
             controllers: _controllers,
             lieIndex: _lieIndex,
             invalid: _invalid,
-            onLieChanged: (index) => setState(() => _lieIndex = index),
+            onLieChanged: (index) => setState(() {
+              _lieIndex = index;
+              _invalid = false;
+            }),
+            onEdited: () {
+              if (_invalid) setState(() => _invalid = false);
+            },
             onSubmit: _submit,
           ),
           _Phase.handoff => PassPhoneView(
@@ -122,6 +128,7 @@ class _WriteView extends StatelessWidget {
     required this.lieIndex,
     required this.invalid,
     required this.onLieChanged,
+    required this.onEdited,
     required this.onSubmit,
   });
 
@@ -130,6 +137,9 @@ class _WriteView extends StatelessWidget {
   final int? lieIndex;
   final bool invalid;
   final ValueChanged<int> onLieChanged;
+
+  /// Called when a statement changes, so a stale error can clear.
+  final VoidCallback onEdited;
   final VoidCallback onSubmit;
 
   @override
@@ -145,6 +155,7 @@ class _WriteView extends StatelessWidget {
         for (var i = 0; i < controllers.length; i++) ...[
           TextField(
             controller: controllers[i],
+            onChanged: (_) => onEdited(),
             decoration: InputDecoration(
               labelText: l10n.twoTruthsStatementLabel(i + 1),
             ),

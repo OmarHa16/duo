@@ -8,6 +8,7 @@ import 'package:duo/core/widgets/duo_card.dart';
 import 'package:duo/core/widgets/time_gradient_background.dart';
 import 'package:duo/features/games/application/games_providers.dart';
 import 'package:duo/features/games/data/same_brain_backend.dart';
+import 'package:duo/features/games/domain/daily_seed.dart';
 import 'package:duo/features/games/domain/same_brain.dart';
 import 'package:duo/features/games/domain/same_brain_phase.dart';
 import 'package:duo/features/games/domain/same_brain_question.dart';
@@ -35,7 +36,12 @@ class SameBrainScreen extends ConsumerStatefulWidget {
 }
 
 class _SameBrainScreenState extends ConsumerState<SameBrainScreen> {
-  late final Random _random = widget.random ?? Random();
+  late final Random _random =
+      widget.random ??
+      dailyRandom(
+        coupleId: ref.read(coupleIdProvider) ?? 'solo',
+        now: ref.read(clockProvider)(),
+      );
   final GlobalKey _cardKey = GlobalKey();
 
   /// Questions already acknowledged on screen, keyed by round and index.

@@ -8,6 +8,7 @@ import 'package:duo/features/games/application/games_providers.dart';
 import 'package:duo/features/games/domain/game_state.dart';
 import 'package:duo/features/games/domain/round_access.dart';
 import 'package:duo/features/games/presentation/play_request.dart';
+import 'package:duo/features/settings/presentation/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +24,10 @@ class GamesHubScreen extends ConsumerWidget {
     final state = ref.watch(gamesStateProvider).value ?? const GamesState();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.gamesTitle)),
+      appBar: AppBar(
+        title: Text(l10n.gamesTitle),
+        actions: const [ProfileAvatarAction()],
+      ),
       body: TimeGradientBackground(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
@@ -133,6 +137,13 @@ class _PlayableGameCard extends ConsumerWidget {
                 ),
               ],
             ),
+          ),
+          // Separate from the card's tap target, so reading the rules never
+          // starts a round.
+          IconButton(
+            tooltip: l10n.gamesHowTo,
+            icon: const Icon(Icons.help_outline),
+            onPressed: () => context.push(AppRoutes.howToPlayFor(game)),
           ),
         ],
       ),

@@ -78,7 +78,16 @@ class _MeetupContent extends ConsumerWidget {
       showMeetupSheet(context, coupleId: coupleId, selfUid: selfUid),
     );
 
+    final now = ref.watch(clockProvider)();
+    final isStale = when != null && isMeetupStale(at: when, now: now);
+
     final body = switch (meetup.status) {
+      // A meetup long past is no longer "now": invite a new one instead.
+      MeetupStatus.agreed when isStale => [
+        Text(l10n.homeMeetupEmpty, style: theme.textTheme.bodyLarge),
+        const SizedBox(height: 16),
+        DuoButton(label: l10n.homeMeetupSuggest, onPressed: openSheet),
+      ],
       MeetupStatus.none => [
         Text(l10n.homeMeetupEmpty, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 16),

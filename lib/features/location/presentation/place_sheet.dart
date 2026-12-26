@@ -168,6 +168,11 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
           TextField(
             controller: _name,
             maxLength: placeNameMaxLength,
+            // Typing clears the error, so it never sits on a field that is
+            // already fixed. The next save re-checks the name.
+            onChanged: (_) {
+              if (_error != null) setState(() => _error = null);
+            },
             decoration: InputDecoration(
               labelText: l10n.locationPlaceName,
               errorText: _error,

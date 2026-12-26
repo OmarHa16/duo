@@ -34,6 +34,40 @@ void main() {
     });
   });
 
+  group('isMeetupStale', () {
+    final meetupAt = DateTime(2026, 6, 1, 19);
+
+    test('is false while the meetup is still upcoming', () {
+      expect(
+        isMeetupStale(
+          at: meetupAt,
+          now: meetupAt.subtract(const Duration(hours: 1)),
+        ),
+        isFalse,
+      );
+    });
+
+    test('is false within the grace window after the meetup starts', () {
+      expect(
+        isMeetupStale(
+          at: meetupAt,
+          now: meetupAt.add(const Duration(hours: 2)),
+        ),
+        isFalse,
+      );
+    });
+
+    test('is true once the grace window has passed', () {
+      expect(
+        isMeetupStale(
+          at: meetupAt,
+          now: meetupAt.add(const Duration(hours: 4)),
+        ),
+        isTrue,
+      );
+    });
+  });
+
   group('relativeAge', () {
     final now = DateTime(2026, 6, 1, 12);
 

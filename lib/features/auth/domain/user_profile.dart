@@ -5,7 +5,7 @@ class UserProfile {
     required this.uid,
     this.displayName = '',
     this.birthDate,
-    this.photoPath,
+    this.photoBase64,
     this.languageKey,
     this.termsAccepted = false,
     this.privacyAccepted = false,
@@ -23,8 +23,9 @@ class UserProfile {
   /// Date of birth. Onboarding requires the user to be at least 18.
   final DateTime? birthDate;
 
-  /// Local path or URL of the profile photo. Null when skipped.
-  final String? photoPath;
+  /// The profile photo as base64 JPEG, small enough to store in the profile
+  /// document and sync to the partner. Null when there is no photo.
+  final String? photoBase64;
 
   /// Language key from `AppLocales.keyOf`, for example `en` or `zh_Hans`.
   final String? languageKey;
@@ -50,11 +51,13 @@ class UserProfile {
 
   /// Returns a copy with the given fields replaced.
   ///
-  /// Pass [clearCoupleId] to remove the couple link (used on unpair).
+  /// Pass [clearCoupleId] to remove the couple link (used on unpair), and
+  /// [clearPhoto] to remove the photo.
   UserProfile copyWith({
     String? displayName,
     DateTime? birthDate,
-    String? photoPath,
+    String? photoBase64,
+    bool clearPhoto = false,
     String? languageKey,
     bool? termsAccepted,
     bool? privacyAccepted,
@@ -67,7 +70,7 @@ class UserProfile {
       uid: uid,
       displayName: displayName ?? this.displayName,
       birthDate: birthDate ?? this.birthDate,
-      photoPath: photoPath ?? this.photoPath,
+      photoBase64: clearPhoto ? null : (photoBase64 ?? this.photoBase64),
       languageKey: languageKey ?? this.languageKey,
       termsAccepted: termsAccepted ?? this.termsAccepted,
       privacyAccepted: privacyAccepted ?? this.privacyAccepted,

@@ -6,9 +6,9 @@ import 'package:duo/core/widgets/duo_button.dart';
 import 'package:duo/core/widgets/time_gradient_background.dart';
 import 'package:duo/features/auth/application/session_controller.dart';
 import 'package:duo/features/auth/domain/user_profile.dart';
+import 'package:duo/features/settings/application/profile_photo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 
 /// Native names for the language picker. Autonyms are not translated.
 const Map<String, String> _languageNames = {
@@ -35,7 +35,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _nameController = TextEditingController();
   int _step = 0;
   DateTime? _birthDate;
-  String? _photoPath;
+  String? _photoBase64;
   bool _terms = false;
   bool _privacy = false;
   bool _saving = false;
@@ -77,9 +77,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final file = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (file == null) return;
-    setState(() => _photoPath = file.path);
+    final l10n = AppLocalizations.of(context);
+    try {
+      final photo = await pickProfilePhoto();
+      if (photo == null || !mounted) return;
+      setState(() => _photoBase64 = photo);
+    } on PhotoTooLargeException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.photoTooLarge)));
+    }
   }
 
   Future<void> _next() async {
@@ -98,7 +105,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           current.copyWith(
             displayName: _nameController.text.trim(),
             birthDate: _birthDate,
-            photoPath: _photoPath,
+            photoBase64: _photoBase64,
             languageKey: AppLocales.keyOf(ref.read(appLocaleProvider)),
             termsAccepted: _terms,
             privacyAccepted: _privacy,
@@ -165,7 +172,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           const SizedBox(height: 16),
           DuoButton(label: l10n.onboardingPhotoAdd, onPressed: _pickPhoto),
           TextButton(
-            onPressed: () => setState(() => _photoPath = null),
+            onPressed: () => setState(() => _photoBase64 = null),
             child: Text(l10n.onboardingPhotoSkip),
           ),
         ],

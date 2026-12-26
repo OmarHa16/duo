@@ -7,6 +7,7 @@ import 'package:duo/features/ai/application/ai_apology_controller.dart';
 import 'package:duo/features/ai/application/ai_chat_controller.dart';
 import 'package:duo/features/ai/domain/ai_models.dart';
 import 'package:duo/features/ai/presentation/ai_apology_view.dart';
+import 'package:duo/features/settings/presentation/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,6 +29,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
   void initState() {
     super.initState();
     unawaited(ref.read(aiApologyProvider.notifier).refresh());
+    unawaited(ref.read(aiChatProvider.notifier).load());
   }
 
   @override
@@ -91,6 +93,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
             icon: const Icon(Icons.history),
             onPressed: () => context.push(AppRoutes.aiHistory),
           ),
+          const ProfileAvatarAction(),
         ],
       ),
       body: inApology ? const ApologyPhaseView() : _chatBody(context, state),
@@ -130,19 +133,39 @@ class _Bubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final isUser = turn.role == AiRole.user;
+    final scheme = Theme.of(context).colorScheme;
+    final (background, foreground) = turn.isAdvice
+        ? (scheme.tertiaryContainer, scheme.onTertiaryContainer)
+        : isUser
+        ? (scheme.primaryContainer, scheme.onPrimaryContainer)
+        : (scheme.surfaceContainerHighest, scheme.onSurface);
+    final labelStyle = Theme.of(context).textTheme.labelSmall
+        ?.copyWith(color: foreground);
     return Align(
       alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 4),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: isUser
-              ? Theme.of(context).colorScheme.primaryContainer
-              : Theme.of(context).colorScheme.surfaceContainerHighest,
+          color: background,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Text(turn.text),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (turn.isAdvice) Text(l10n.aiAdviceLabel, style: labelStyle),
+            if (isUser && !turn.isMine && turn.authorName.isNotEmpty)
+              Text(turn.authorName, style: labelStyle),
+            Text(
+              turn.text,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: foreground),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -220,6 +243,10 @@ class _Composer extends StatelessWidget {
                 controller: controller,
                 minLines: 1,
                 maxLines: 4,
+                // The keyboard's action key sends, as the send button does.
+                // Without this, Enter adds a newline in this multi-line field.
+                textInputAction: TextInputAction.send,
+                onSubmitted: sending ? null : (_) => onSend(),
                 decoration: InputDecoration(hintText: l10n.aiInputHint),
               ),
             ),

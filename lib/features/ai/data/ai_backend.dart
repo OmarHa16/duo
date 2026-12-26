@@ -7,6 +7,10 @@ abstract interface class AiBackend {
   /// one. Throws [AiUpgradeRequired] when a free user has used their session.
   Future<AiReply> mediate({required String message, String? sessionId});
 
+  /// Loads the couple's shared active session and this partner's new notes.
+  /// Reading the notes marks them as seen.
+  Future<AiCurrentSession> currentSession();
+
   /// Moves [sessionId] into the apology phase.
   Future<void> startApology(String sessionId);
 

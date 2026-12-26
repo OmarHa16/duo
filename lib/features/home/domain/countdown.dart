@@ -1,3 +1,10 @@
+/// How long after a meetup's time the card still says it is time to meet up.
+const Duration meetupStaleAfter = Duration(hours: 3);
+
+/// True once [now] is more than [meetupStaleAfter] past the meetup time [at].
+bool isMeetupStale({required DateTime at, required DateTime now}) =>
+    now.isAfter(at.add(meetupStaleAfter));
+
 /// Days, hours, minutes and seconds left until a meetup (spec §2.3).
 class CountdownParts {
   /// Creates the parts. Each value is already within its unit's range.

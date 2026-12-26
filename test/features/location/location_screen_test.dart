@@ -7,9 +7,12 @@ import 'package:duo/features/location/domain/geo.dart';
 import 'package:duo/features/location/domain/place_category.dart';
 import 'package:duo/features/location/presentation/location_map.dart';
 import 'package:duo/features/location/presentation/location_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/session_override.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 
@@ -23,6 +26,7 @@ class _Harness {
   Widget build() {
     return ProviderScope(
       overrides: [
+        signedOutSession(),
         coupleIdProvider.overrideWithValue('couple-1'),
         selfUidProvider.overrideWithValue('me'),
         partnerUidProvider.overrideWithValue('partner'),

@@ -62,6 +62,28 @@ class AiChatController extends Notifier<AiChatState> {
   /// Forgets the conversation so the next message starts a new session.
   void reset() => state = const AiChatState();
 
+  /// Loads the couple's shared session, so both partners continue one
+  /// conversation, and adds any notes the mediator left for this partner.
+  /// Does nothing when this chat already has messages.
+  Future<void> load() async {
+    if (state.turns.isNotEmpty || state.typing) return;
+    final backend = ref.read(aiBackendProvider);
+    try {
+      final current = await backend.currentSession();
+      if (state.turns.isNotEmpty || state.typing) return;
+      state = state.copyWith(
+        sessionId: current.sessionId,
+        turns: [
+          ...current.turns,
+          for (final note in current.advice)
+            AiTurn(role: AiRole.ai, text: note, isAdvice: true),
+        ],
+      );
+    } on Exception {
+      state = state.copyWith(failed: true);
+    }
+  }
+
   /// Sends [text]. Blank text is ignored, and nothing is sent while the AI is
   /// still answering.
   Future<void> send(String text) async {

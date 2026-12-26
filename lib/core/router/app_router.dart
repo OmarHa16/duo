@@ -1,13 +1,18 @@
+import 'package:duo/core/router/main_shell.dart';
 import 'package:duo/features/ai/presentation/ai_chat_screen.dart';
 import 'package:duo/features/ai/presentation/ai_history_screen.dart';
 import 'package:duo/features/auth/application/session_controller.dart';
 import 'package:duo/features/auth/presentation/sign_in_screen.dart';
+import 'package:duo/features/games/domain/daily_seed.dart';
+import 'package:duo/features/games/domain/game_state.dart';
 import 'package:duo/features/games/presentation/games_hub_screen.dart';
 import 'package:duo/features/games/presentation/guess_my_day_screen.dart';
+import 'package:duo/features/games/presentation/how_to_play_screen.dart';
 import 'package:duo/features/games/presentation/same_brain_screen.dart';
 import 'package:duo/features/games/presentation/story_builder_screen.dart';
 import 'package:duo/features/games/presentation/two_truths_screen.dart';
 import 'package:duo/features/games/presentation/would_you_rather_screen.dart';
+import 'package:duo/features/home/application/home_providers.dart';
 import 'package:duo/features/home/presentation/home_screen.dart';
 import 'package:duo/features/location/presentation/location_screen.dart';
 import 'package:duo/features/onboarding/onboarding_screen.dart';
@@ -29,17 +34,26 @@ abstract final class AppRoutes {
   /// Name, birthday, photo, language, consents.
   static const String onboarding = '/onboarding';
 
-  /// Pairing code and partner code entry.
+  /// Pairing code and partner code entry. Reached from Home when unpaired.
   static const String pairing = '/pairing';
 
-  /// Home for paired users: meetup, mood and affection cards.
+  /// Bottom-bar tab: Home, with meetup, mood and affection.
   static const String home = '/home';
 
-  /// Settings, including unpair and log out.
+  /// Bottom-bar tab: Games hub (spec §2.5).
+  static const String games = '/games';
+
+  /// Bottom-bar tab: Location tracker (spec §5, always free).
+  static const String location = '/location';
+
+  /// Bottom-bar tab: AI problem fixer chat (spec §2.10, Section 6).
+  static const String aiFixer = '/ai';
+
+  /// Bottom-bar tab: profile, settings, unpair and log out.
   static const String settings = '/settings';
 
-  /// Games hub (spec §2.5).
-  static const String games = '/games';
+  /// AI problem fixer session history (spec §2.4).
+  static const String aiHistory = '/ai/history';
 
   /// Guess My Day round.
   static const String guessMyDay = '/games/guess-my-day';
@@ -56,14 +70,12 @@ abstract final class AppRoutes {
   /// Same Brain lobby and round.
   static const String sameBrain = '/games/same-brain';
 
-  /// Location tracker: saved places and partner pin (spec §5, always free).
-  static const String location = '/location';
+  /// How to play one game, without starting it. The path takes the game's
+  /// name, for example `/games/how-to/guess_my_day`.
+  static const String howToPlay = '/games/how-to/:game';
 
-  /// AI problem fixer chat (spec §2.10, Section 6).
-  static const String aiFixer = '/ai';
-
-  /// AI problem fixer session history (spec §2.4).
-  static const String aiHistory = '/ai/history';
+  /// The how-to path for [game].
+  static String howToPlayFor(GameId game) => '/games/how-to/${game.name}';
 }
 
 /// Where a session should land once the splash is done.
@@ -71,11 +83,14 @@ String _targetFor(SessionState session) {
   if (session.uid == null) return AppRoutes.signIn;
   final profile = session.profile;
   if (profile == null || !profile.onboarded) return AppRoutes.onboarding;
-  if (!profile.isPaired) return AppRoutes.pairing;
   return AppRoutes.home;
 }
 
 /// Pure redirect rule, kept separate so it can be unit tested.
+///
+/// Signed-out and not-yet-onboarded users are held on their one page. Every
+/// onboarded user, paired or not, may use the app: unpaired users see a
+/// Pair action on Home and the pair-first placeholder on the partner tabs.
 @visibleForTesting
 String? redirectFor({
   required SessionState session,
@@ -88,22 +103,14 @@ String? redirectFor({
   }
   if (session.loading) return null;
   final target = _targetFor(session);
-  final allowed = target == AppRoutes.home
-      ? const {
-          AppRoutes.home,
-          AppRoutes.settings,
-          AppRoutes.games,
-          AppRoutes.guessMyDay,
-          AppRoutes.wouldYouRather,
-          AppRoutes.twoTruths,
-          AppRoutes.storyBuilder,
-          AppRoutes.sameBrain,
-          AppRoutes.location,
-          AppRoutes.aiFixer,
-          AppRoutes.aiHistory,
-        }
-      : {target};
-  return allowed.contains(location) ? null : target;
+  if (target != AppRoutes.home) {
+    return location == target ? null : target;
+  }
+  // Onboarded: sign-in and onboarding are done, so send them to Home.
+  if (location == AppRoutes.signIn || location == AppRoutes.onboarding) {
+    return AppRoutes.home;
+  }
+  return null;
 }
 
 /// The app's router (go_router). Re-runs the redirect whenever the session
@@ -144,20 +151,63 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'pairing',
         builder: (context, state) => const PairingScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.home,
-        name: 'home',
-        builder: (context, state) => const HomeScreen(),
+      // The five tabs. Each keeps its own page state while you switch.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            MainShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                name: 'home',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.games,
+                name: 'games',
+                builder: (context, state) => const GamesHubScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.location,
+                name: 'location',
+                builder: (context, state) => const LocationScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.aiFixer,
+                name: 'aiFixer',
+                builder: (context, state) => const AiChatScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.settings,
+                name: 'settings',
+                builder: (context, state) => const SettingsScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
+      // Pages opened on top of the tabs, covering the bottom bar.
       GoRoute(
-        path: AppRoutes.settings,
-        name: 'settings',
-        builder: (context, state) => const SettingsScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.games,
-        name: 'games',
-        builder: (context, state) => const GamesHubScreen(),
+        path: AppRoutes.aiHistory,
+        name: 'aiHistory',
+        builder: (context, state) => const AiHistoryScreen(),
       ),
       GoRoute(
         path: AppRoutes.guessMyDay,
@@ -177,7 +227,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.storyBuilder,
         name: 'storyBuilder',
-        builder: (context, state) => const StoryBuilderScreen(),
+        // Today's seed and branch picks, the same for both phones on a day.
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) => StoryBuilderScreen(
+            random: dailyRandom(
+              coupleId: ref.read(coupleIdProvider) ?? 'solo',
+              now: ref.read(clockProvider)(),
+            ),
+          ),
+        ),
       ),
       GoRoute(
         path: AppRoutes.sameBrain,
@@ -185,19 +243,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const SameBrainScreen(),
       ),
       GoRoute(
-        path: AppRoutes.location,
-        name: 'location',
-        builder: (context, state) => const LocationScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.aiFixer,
-        name: 'aiFixer',
-        builder: (context, state) => const AiChatScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.aiHistory,
-        name: 'aiHistory',
-        builder: (context, state) => const AiHistoryScreen(),
+        path: AppRoutes.howToPlay,
+        name: 'howToPlay',
+        builder: (context, state) => HowToPlayScreen(
+          game: GameId.values.byName(state.pathParameters['game']!),
+        ),
       ),
     ],
   );

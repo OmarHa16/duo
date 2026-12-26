@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   const signedOut = SessionState(loading: false);
   const needsOnboarding = SessionState(uid: 'u1', loading: false);
-  const needsPairing = SessionState(
+  const unpaired = SessionState(
     uid: 'u1',
     loading: false,
     profile: UserProfile(uid: 'u1', onboarded: true),
@@ -40,25 +40,25 @@ void main() {
     expect(redirect(needsOnboarding, AppRoutes.onboarding), isNull);
   });
 
-  test('onboarded but unpaired users go to pairing and cannot open home', () {
-    expect(redirect(needsPairing, AppRoutes.splash), AppRoutes.pairing);
-    expect(redirect(needsPairing, AppRoutes.home), AppRoutes.pairing);
-    expect(redirect(needsPairing, AppRoutes.pairing), isNull);
+  test('unpaired users reach Home, the tabs and pairing, not onboarding', () {
+    expect(redirect(unpaired, AppRoutes.splash), AppRoutes.home);
+    expect(redirect(unpaired, AppRoutes.home), isNull);
+    expect(redirect(unpaired, AppRoutes.pairing), isNull);
+    expect(redirect(unpaired, AppRoutes.settings), isNull);
+    expect(redirect(unpaired, AppRoutes.games), isNull);
+    expect(redirect(unpaired, AppRoutes.location), isNull);
+    expect(redirect(unpaired, AppRoutes.aiFixer), isNull);
   });
 
-  test('paired users go to home and may open settings', () {
+  test('onboarded users are kept off sign-in and onboarding', () {
+    expect(redirect(unpaired, AppRoutes.signIn), AppRoutes.home);
+    expect(redirect(unpaired, AppRoutes.onboarding), AppRoutes.home);
+  });
+
+  test('paired users go to home and may open every tab', () {
     expect(redirect(paired, AppRoutes.splash), AppRoutes.home);
-    expect(redirect(paired, AppRoutes.pairing), AppRoutes.home);
+    expect(redirect(paired, AppRoutes.pairing), isNull);
     expect(redirect(paired, AppRoutes.settings), isNull);
     expect(redirect(paired, AppRoutes.home), isNull);
-  });
-
-  test('unpairing sends the user back to pairing from settings', () {
-    const unpaired = SessionState(
-      uid: 'u1',
-      loading: false,
-      profile: UserProfile(uid: 'u1', onboarded: true),
-    );
-    expect(redirect(unpaired, AppRoutes.settings), AppRoutes.pairing);
   });
 }

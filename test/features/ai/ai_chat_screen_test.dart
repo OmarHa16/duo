@@ -3,15 +3,21 @@ import 'package:duo/core/localization/generated/app_localizations.dart';
 import 'package:duo/features/ai/application/ai_chat_controller.dart';
 import 'package:duo/features/ai/data/in_memory_ai_backend.dart';
 import 'package:duo/features/ai/presentation/ai_chat_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/session_override.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 
 Widget _app(InMemoryAiBackend backend) {
   return ProviderScope(
-    overrides: [aiBackendProvider.overrideWithValue(backend)],
+    overrides: [
+      signedOutSession(),
+      aiBackendProvider.overrideWithValue(backend),
+    ],
     child: const MaterialApp(
       locale: AppLocales.en,
       supportedLocales: AppLocales.supported,

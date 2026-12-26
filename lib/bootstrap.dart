@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:duo/app.dart';
-import 'package:duo/core/config/app_config.dart';
 import 'package:duo/core/config/env.dart';
 import 'package:duo/core/config/shared_preferences_provider.dart';
 import 'package:duo/core/notifications/push_providers.dart';
@@ -19,20 +18,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// How long the splash stays up before the router may leave it.
-const Duration _splashHold = Duration(milliseconds: 1500);
+const Duration _splashHold = Duration(milliseconds: 600);
 
 void _startPush(ProviderContainer container) {
   container.read(pushSyncProvider);
 }
 
-/// Starts Duo for the given [config]. Called by each flavor entry point.
-Future<void> bootstrap(AppConfig config) async {
+/// Starts Duo.
+Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   final prefs = await SharedPreferences.getInstance();
   final container = ProviderContainer(
     overrides: [
-      appConfigProvider.overrideWithValue(config),
       sharedPreferencesProvider.overrideWithValue(prefs),
       duoBackendProvider.overrideWithValue(
         FirebaseDuoBackend(

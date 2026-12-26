@@ -1,10 +1,13 @@
 import 'dart:math';
 
+import 'package:duo/core/config/clock.dart';
 import 'package:duo/core/localization/generated/app_localizations.dart';
 import 'package:duo/core/widgets/time_gradient_background.dart';
 import 'package:duo/features/games/application/games_providers.dart';
+import 'package:duo/features/games/domain/daily_seed.dart';
 import 'package:duo/features/games/domain/game_content.dart';
 import 'package:duo/features/games/presentation/pass_phone_view.dart';
+import 'package:duo/features/home/application/home_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,8 +31,10 @@ class GuessMyDayScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.gamesGuessTitle)),
       body: TimeGradientBackground(
         child: content.when(
-          data: (bank) =>
-              _GuessRound(pool: bank.guessQuestions, random: random),
+          data: (bank) => _GuessRound(
+            pool: bank.guessQuestions,
+            random: random ?? _dailyRandom(ref),
+          ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, _) => Center(child: Text(l10n.homeLoadError)),
         ),
@@ -37,6 +42,12 @@ class GuessMyDayScreen extends ConsumerWidget {
     );
   }
 }
+
+/// Today's question set for this couple. Changes daily, same for both phones.
+Random _dailyRandom(WidgetRef ref) => dailyRandom(
+  coupleId: ref.read(coupleIdProvider) ?? 'solo',
+  now: ref.read(clockProvider)(),
+);
 
 enum _Phase { handoffAnswer, answering, handoffGuess, guessing, result }
 

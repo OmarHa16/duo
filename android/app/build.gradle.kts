@@ -17,7 +17,7 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
-    // Reads google-services.json for Firebase (dev flavor now; prod in Section 12).
+    // Reads google-services.json for Firebase (android/app/google-services.json).
     id("com.google.gms.google-services")
 }
 
@@ -40,7 +40,7 @@ android {
         // build tool rewrites this line on every build. See README.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        // Launcher label; overridden per flavor below.
+        // Launcher label.
         manifestPlaceholders["appLabel"] = "Duo"
         // Google Maps key from android/local.properties (MAPS_API_KEY). Empty
         // until set, so the map stays blank rather than using a placeholder key.
@@ -71,7 +71,25 @@ android {
     }
 
     buildTypes {
+        // Profile builds (DevTools testing) use the same key as release so the
+        // Google sign-in SHA-1 registered in Firebase matches.
+        // Flutter creates the profile build type after this script runs, so match it by name.
+        all {
+            if (name == "profile") {
+                signingConfig = if (hasUploadKey) {
+                    signingConfigs.getByName("upload")
+                } else {
+                    signingConfigs.getByName("debug")
+                }
+            }
+        }
         release {
+            // Keep WorkManager/Room generated classes that R8 would otherwise strip.
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             // Release bundles use the upload key from android/key.properties. Without that
             // file (a fresh clone), fall back to the debug key so `flutter run --release` works.
             signingConfig = if (hasUploadKey) {
@@ -82,19 +100,6 @@ android {
         }
     }
 
-    // Flavors: `dev` installs beside prod (separate app ID and label).
-    // Run with: flutter run --flavor dev -t lib/main_dev.dart
-    flavorDimensions += "env"
-    productFlavors {
-        create("dev") {
-            dimension = "env"
-            applicationIdSuffix = ".dev"
-            manifestPlaceholders["appLabel"] = "Duo DEV"
-        }
-        create("prod") {
-            dimension = "env"
-        }
-    }
 }
 
 kotlin {

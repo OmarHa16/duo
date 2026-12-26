@@ -31,10 +31,17 @@ class AdmobRewardedService implements RewardedAdService {
   }
 
   @override
-  Future<bool> showRewarded() async {
+  Future<bool> showRewarded({
+    required String userId,
+    required String day,
+  }) async {
     await _ensureSdk();
     final ad = await _load();
     if (ad == null) return false;
+    // AdMob sends this to our server with the reward, signed by Google.
+    await ad.setServerSideOptions(
+      ServerSideVerificationOptions(userId: userId, customData: day),
+    );
 
     final outcome = Completer<bool>();
     var earned = false;

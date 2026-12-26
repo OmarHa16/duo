@@ -10,9 +10,12 @@ import 'package:duo/features/games/data/in_memory_same_brain_backend.dart';
 import 'package:duo/features/games/presentation/same_brain_question_card.dart';
 import 'package:duo/features/games/presentation/same_brain_screen.dart';
 import 'package:duo/features/home/application/home_providers.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/session_override.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 
@@ -21,6 +24,7 @@ final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 Widget _host(InMemorySameBrainBackend backend, DateTime Function() clock) {
   return ProviderScope(
     overrides: [
+      signedOutSession(),
       clockProvider.overrideWithValue(clock),
       coupleIdProvider.overrideWithValue('couple-1'),
       selfUidProvider.overrideWithValue('me'),

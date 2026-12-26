@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:duo/core/config/clock.dart';
 import 'package:duo/core/localization/app_locale_controller.dart';
 import 'package:duo/core/localization/generated/app_localizations.dart';
 import 'package:duo/features/ads/application/rewarded_ad_provider.dart';
@@ -14,10 +15,12 @@ import 'package:duo/features/games/presentation/games_hub_screen.dart';
 import 'package:duo/features/games/presentation/guess_my_day_screen.dart';
 import 'package:duo/features/games/presentation/would_you_rather_screen.dart';
 import 'package:duo/features/home/application/home_providers.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/session_override.dart';
 import '../../helpers/test_app.dart';
 import '../ads/fake_rewarded_ad_service.dart';
 
@@ -35,19 +38,34 @@ GamesContent _content() => GamesContent(
   ),
 );
 
+/// An ad that, once earned, reaches the backend the way AdMob's verified
+/// callback does: the server counts it for the couple on that day.
+RewardedAdService _serverBackedAds(InMemoryGamesBackend backend) {
+  return FakeRewardedAdService(
+    onServerReward: (userId, day) async {
+      await backend.recordRewardedAd(coupleId: _couple, day: day);
+    },
+  );
+}
+
 /// Wraps [home] in a localized app that uses the same delegates as the real
 /// app, with a paired user and [backend] behind the games providers.
 Widget _host(
   Widget home,
   InMemoryGamesBackend backend, {
-  RewardedAdService ads = const FakeRewardedAdService(),
+  RewardedAdService? ads,
 }) => ProviderScope(
   overrides: [
+    signedOutSession(),
+    // The fake backend and the sheet must agree on today's date.
+    clockProvider.overrideWithValue(() => _fixedNow),
     coupleIdProvider.overrideWithValue(_couple),
     selfUidProvider.overrideWithValue(_uid),
     gamesBackendProvider.overrideWithValue(backend),
     gamesContentProvider.overrideWith((ref) async => _content()),
-    rewardedAdServiceProvider.overrideWithValue(ads),
+    rewardedAdServiceProvider.overrideWithValue(
+      ads ?? _serverBackedAds(backend),
+    ),
   ],
   child: MaterialApp(
     locale: AppLocales.en,

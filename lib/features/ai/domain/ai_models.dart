@@ -18,14 +18,50 @@ enum AiFlag {
 
 /// One message in the mediation chat.
 class AiTurn {
-  /// Creates a chat turn.
-  const AiTurn({required this.role, required this.text});
+  /// Creates a chat turn. [authorName] and [isMine] describe who wrote a
+  /// partner message; [isAdvice] marks a note the mediator left for this
+  /// partner.
+  const AiTurn({
+    required this.role,
+    required this.text,
+    this.authorName = '',
+    this.isMine = true,
+    this.isAdvice = false,
+  });
 
   /// Who wrote it.
   final AiRole role;
 
   /// What was written.
   final String text;
+
+  /// The partner's name for a message written by the other partner, or empty.
+  final String authorName;
+
+  /// True when this partner wrote it.
+  final bool isMine;
+
+  /// True for a note the mediator left for this partner.
+  final bool isAdvice;
+}
+
+/// The couple's shared active session, as this partner can see it.
+class AiCurrentSession {
+  /// Creates the snapshot.
+  const AiCurrentSession({
+    this.sessionId,
+    this.turns = const [],
+    this.advice = const [],
+  });
+
+  /// The active session, or null when there is none.
+  final String? sessionId;
+
+  /// Both partners' messages, oldest first.
+  final List<AiTurn> turns;
+
+  /// Notes the mediator left for this partner since they last looked.
+  final List<String> advice;
 }
 
 /// What the server returned for one message.

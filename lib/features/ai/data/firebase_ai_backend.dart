@@ -33,6 +33,31 @@ class FirebaseAiBackend implements AiBackend {
   }
 
   @override
+  Future<AiCurrentSession> currentSession() async {
+    final data = await _call('aiCurrentSession', const {});
+    final rows = data['messages'] as List<dynamic>? ?? const [];
+    final notes = data['advice'] as List<dynamic>? ?? const [];
+    return AiCurrentSession(
+      sessionId: data['sessionId'] as String?,
+      turns: [
+        for (final row in rows)
+          _turnFrom(Map<String, dynamic>.from(row as Map)),
+      ],
+      advice: [for (final note in notes) note as String],
+    );
+  }
+
+  AiTurn _turnFrom(Map<String, dynamic> row) {
+    final isUser = row['role'] == 'user';
+    return AiTurn(
+      role: isUser ? AiRole.user : AiRole.ai,
+      text: row['text'] as String? ?? '',
+      authorName: row['authorName'] as String? ?? '',
+      isMine: row['isMine'] as bool? ?? true,
+    );
+  }
+
+  @override
   Future<void> startApology(String sessionId) async {
     await _apology('aiStartApology', {'sessionId': sessionId});
   }

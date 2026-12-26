@@ -16,9 +16,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get splashTagline => 'Más cerca, incluso a distancia.';
 
   @override
-  String get devBadge => 'DEV';
-
-  @override
   String get signInTitle => 'Bienvenido a Duo';
 
   @override
@@ -435,7 +432,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gamesUnlockBody =>
-      'Mira 3 anuncios cortos para jugar a todos los juegos hoy, o hazte Premium.';
+      'Mira 3 anuncios cortos para jugar a todos los juegos hoy.';
 
   @override
   String gamesAdsProgress(int done, int total) {
@@ -444,17 +441,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gamesWatchAd => 'Ver un anuncio';
-
-  @override
-  String get gamesUpgrade => 'Hazte Premium';
-
-  @override
-  String get gamesUpgradeSoon =>
-      'Premium llegará en una actualización posterior.';
-
-  @override
-  String get gamesAdDevNote =>
-      'Versión de desarrollo: el anuncio simulado cuenta al instante.';
 
   @override
   String get gamesPassPhone => 'Pasa el móvil a tu pareja. ¡Nada de mirar!';
@@ -913,4 +899,155 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get adRewardMissed =>
       'No hay anuncio disponible ahora. Mira un anuncio completo para desbloquear.';
+
+  @override
+  String get adRewardPending =>
+      'Tu recompensa aún se está confirmando. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navGames => 'Juegos';
+
+  @override
+  String get navMap => 'Mapa';
+
+  @override
+  String get navAi => 'IA';
+
+  @override
+  String get navProfile => 'Perfil';
+
+  @override
+  String get pairHomeTitle => 'Empareja con tu pareja';
+
+  @override
+  String get pairGateTitle => 'Empareja primero para usar esto';
+
+  @override
+  String get pairCardBody =>
+      'Vincula vuestras cuentas para compartir estados de ánimo, encuentros, juegos y el mapa.';
+
+  @override
+  String get pairCardAction => 'Emparejar ahora';
+
+  @override
+  String get profileSave => 'Guardar';
+
+  @override
+  String get settingsName => 'Nombre';
+
+  @override
+  String get settingsBirthday => 'Cumpleaños';
+
+  @override
+  String get settingsChangePhoto => 'Cambiar foto';
+
+  @override
+  String get settingsRemovePhoto => 'Quitar foto';
+
+  @override
+  String get photoTooLarge =>
+      'Esa foto es demasiado grande. Prueba con una más pequeña.';
+
+  @override
+  String get gamesHowTo => 'Cómo se juega';
+
+  @override
+  String get howToPlayTitle => 'Cómo se juega';
+
+  @override
+  String get howToGuessGoal =>
+      'Uno responde cinco preguntas y el otro adivina las respuestas.';
+
+  @override
+  String get howToGuessStep1 =>
+      'Responde por ti. Elige una opción, un emoji o un número en el deslizador.';
+
+  @override
+  String get howToGuessStep2 =>
+      'Pasa el teléfono. Tu pareja adivina lo que elegiste.';
+
+  @override
+  String get howToGuessStep3 =>
+      'Al final ves cuántas adivinanzas fueron correctas.';
+
+  @override
+  String get howToWyrGoal =>
+      'Los dos eligen entre dos opciones y luego comparan.';
+
+  @override
+  String get howToWyrStep1 => 'Lee las dos opciones y elige la que prefieras.';
+
+  @override
+  String get howToWyrStep2 =>
+      'Desliza a la derecha para la opción A, a la izquierda para la B, o toca un botón.';
+
+  @override
+  String get howToWyrStep3 =>
+      'Añade una razón corta si quieres y mira en qué coincidieron.';
+
+  @override
+  String get howToTwoTruthsGoal =>
+      'Uno esconde la mentira y el otro la encuentra.';
+
+  @override
+  String get howToTwoTruthsStep1 =>
+      'Escribe tres afirmaciones sobre ti. Marca la que es mentira.';
+
+  @override
+  String get howToTwoTruthsStep2 =>
+      'Escóndela y pasa el teléfono. Tu pareja adivina cuál es la mentira.';
+
+  @override
+  String get howToTwoTruthsStep3 =>
+      'La mentira se revela después de cada adivinanza.';
+
+  @override
+  String get howToStoryGoal =>
+      'Escriban una historia juntos, por turnos, de ocho turnos en total.';
+
+  @override
+  String get howToStoryStep1 =>
+      'Lee la frase inicial y escribe la siguiente, o elige una rama.';
+
+  @override
+  String get howToStoryStep2 =>
+      'Pasa el teléfono después de tu turno para que tu pareja continúe.';
+
+  @override
+  String get howToStoryStep3 =>
+      'Tras ocho turnos la historia termina. Puedes compartirla como tarjeta.';
+
+  @override
+  String get howToSameGoal =>
+      'Responde diez preguntas y descubre lo parecido que pensáis.';
+
+  @override
+  String get howToSameStep1 =>
+      'Invita a tu pareja. Cada uno se une a la ronda desde su propio teléfono.';
+
+  @override
+  String get howToSameStep2 =>
+      'Responde cada pregunta en diez segundos. Tu respuesta queda oculta hasta que los dos respondáis.';
+
+  @override
+  String get howToSameStep3 =>
+      'Mira cuántas coincidieron y comparte tu tarjeta de puntuación.';
+
+  @override
+  String get aiAdviceLabel => 'Una nota amable del mediador para ti';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
 }

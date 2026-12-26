@@ -1,5 +1,4 @@
 import 'package:duo/app.dart';
-import 'package:duo/core/config/app_config.dart';
 import 'package:duo/core/config/clock.dart';
 import 'package:duo/core/config/shared_preferences_provider.dart';
 import 'package:flutter/material.dart';
@@ -29,9 +28,6 @@ Future<void> _pumpSplash(
       overrides: [
         // Pin the clock so the time-of-day tint matches the stored goldens.
         clockProvider.overrideWithValue(() => DateTime(2026, 12, 7, 18, 12)),
-        appConfigProvider.overrideWithValue(
-          const AppConfig(flavor: Flavor.prod),
-        ),
         sharedPreferencesProvider.overrideWithValue(prefs),
       ],
       child: const DuoApp(),

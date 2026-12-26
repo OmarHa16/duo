@@ -14,9 +14,11 @@ initializeApp();
 const db = getFirestore();
 const REGION = "us-central1";
 
-export { aiMediate } from "./ai";
+export { aiCurrentSession, aiMediate } from "./ai";
 
 export { deleteAccount } from "./account";
+
+export { admobRewardCallback } from "./ad_rewards";
 
 export {
   inviteSameBrain,

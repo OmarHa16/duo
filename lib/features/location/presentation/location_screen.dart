@@ -1,11 +1,13 @@
 import 'package:duo/core/localization/generated/app_localizations.dart';
 import 'package:duo/features/location/application/location_providers.dart';
 import 'package:duo/features/location/domain/geo.dart';
+import 'package:duo/features/location/domain/live_location.dart';
 import 'package:duo/features/location/domain/saved_place.dart';
 import 'package:duo/features/location/presentation/location_labels.dart';
 import 'package:duo/features/location/presentation/location_map.dart';
 import 'package:duo/features/location/presentation/location_panel.dart';
 import 'package:duo/features/location/presentation/place_sheet.dart';
+import 'package:duo/features/settings/presentation/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -20,8 +22,13 @@ class LocationScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final places = ref.watch(savedPlacesProvider).value ?? const [];
-    final selfPin = ref.watch(selfLocationProvider)?.pin;
-    final partnerPin = ref.watch(partnerLocationProvider)?.pin;
+    // Watch only the pin coordinates: a change to the sharing flag or the
+    // timestamp alone must not rebuild the map. Records compare by value, so
+    // an unchanged position does not trigger a rebuild.
+    final selfPin = _pinFrom(ref.watch(selfLocationProvider.select(_coordsOf)));
+    final partnerPin = _pinFrom(
+      ref.watch(partnerLocationProvider.select(_coordsOf)),
+    );
     final data = _mapData(
       l10n: l10n,
       routeColor: Theme.of(context).colorScheme.primary,
@@ -30,7 +37,10 @@ class LocationScreen extends ConsumerWidget {
       partnerPin: partnerPin,
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.locationTitle)),
+      appBar: AppBar(
+        title: Text(l10n.locationTitle),
+        actions: const [ProfileAvatarAction()],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showPlaceSheet(context),
         icon: const Icon(Icons.add_location_alt_outlined),
@@ -47,6 +57,20 @@ class LocationScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// A pin's coordinates as a record, which compares by value.
+typedef _Coords = ({double latitude, double longitude});
+
+_Coords? _coordsOf(LiveLocation? location) {
+  final pin = location?.pin;
+  if (pin == null) return null;
+  return (latitude: pin.latitude, longitude: pin.longitude);
+}
+
+GeoFix? _pinFrom(_Coords? coords) {
+  if (coords == null) return null;
+  return GeoFix(latitude: coords.latitude, longitude: coords.longitude);
 }
 
 LocationMapData _mapData({

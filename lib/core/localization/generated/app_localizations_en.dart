@@ -16,9 +16,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashTagline => 'Closer, even apart.';
 
   @override
-  String get devBadge => 'DEV';
-
-  @override
   String get signInTitle => 'Welcome to Duo';
 
   @override
@@ -429,8 +426,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gamesUnlockTitle => 'Unlock today';
 
   @override
-  String get gamesUnlockBody =>
-      'Watch 3 short ads to play every game today, or go Premium.';
+  String get gamesUnlockBody => 'Watch 3 short ads to play every game today.';
 
   @override
   String gamesAdsProgress(int done, int total) {
@@ -439,15 +435,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesWatchAd => 'Watch an ad';
-
-  @override
-  String get gamesUpgrade => 'Upgrade to Premium';
-
-  @override
-  String get gamesUpgradeSoon => 'Premium arrives in a later update.';
-
-  @override
-  String get gamesAdDevNote => 'Dev build: a mock ad counts straight away.';
 
   @override
   String get gamesPassPhone => 'Pass the phone to your partner. No peeking!';
@@ -906,4 +893,153 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adRewardMissed =>
       'No ad to show right now. Watch a full ad to earn the unlock.';
+
+  @override
+  String get adRewardPending =>
+      'Your reward is still being confirmed. Try again in a moment.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navGames => 'Games';
+
+  @override
+  String get navMap => 'Map';
+
+  @override
+  String get navAi => 'AI';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get pairHomeTitle => 'Pair with your partner';
+
+  @override
+  String get pairGateTitle => 'Pair first to use this';
+
+  @override
+  String get pairCardBody =>
+      'Link your accounts to share moods, meetups, games and the map.';
+
+  @override
+  String get pairCardAction => 'Pair now';
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get settingsName => 'Name';
+
+  @override
+  String get settingsBirthday => 'Birthday';
+
+  @override
+  String get settingsChangePhoto => 'Change photo';
+
+  @override
+  String get settingsRemovePhoto => 'Remove photo';
+
+  @override
+  String get photoTooLarge => 'That photo is too large. Try a smaller one.';
+
+  @override
+  String get gamesHowTo => 'How to play';
+
+  @override
+  String get howToPlayTitle => 'How to play';
+
+  @override
+  String get howToGuessGoal =>
+      'One of you answers five questions, the other guesses the answers.';
+
+  @override
+  String get howToGuessStep1 =>
+      'Answer for yourself. Pick a choice, an emoji or a number on the slider.';
+
+  @override
+  String get howToGuessStep2 =>
+      'Pass the phone. Your partner guesses what you picked.';
+
+  @override
+  String get howToGuessStep3 =>
+      'At the end you see how many guesses were right.';
+
+  @override
+  String get howToWyrGoal => 'You both pick between two options, then compare.';
+
+  @override
+  String get howToWyrStep1 =>
+      'Read both options and pick the one you would choose.';
+
+  @override
+  String get howToWyrStep2 =>
+      'Swipe right for option A, left for option B, or tap a button.';
+
+  @override
+  String get howToWyrStep3 =>
+      'Add a short reason if you like, then see where you matched.';
+
+  @override
+  String get howToTwoTruthsGoal =>
+      'One of you hides the lie, the other finds it.';
+
+  @override
+  String get howToTwoTruthsStep1 =>
+      'Write three statements about yourself. Mark the one that is a lie.';
+
+  @override
+  String get howToTwoTruthsStep2 =>
+      'Hide it and pass the phone. Your partner guesses which one is the lie.';
+
+  @override
+  String get howToTwoTruthsStep3 => 'The lie is revealed after each guess.';
+
+  @override
+  String get howToStoryGoal =>
+      'Write one story together, taking turns, eight turns long.';
+
+  @override
+  String get howToStoryStep1 =>
+      'Read the opening line and write the next sentence, or pick a branch.';
+
+  @override
+  String get howToStoryStep2 =>
+      'Pass the phone after your turn so your partner can continue.';
+
+  @override
+  String get howToStoryStep3 =>
+      'After eight turns the story ends. You can share it as a card.';
+
+  @override
+  String get howToSameGoal =>
+      'Answer ten questions and see how alike you think.';
+
+  @override
+  String get howToSameStep1 =>
+      'Invite your partner. Each of you joins the round on your own phone.';
+
+  @override
+  String get howToSameStep2 =>
+      'Answer each question within ten seconds. Your answer stays hidden until you both answer.';
+
+  @override
+  String get howToSameStep3 =>
+      'See how many matched, and share your score card.';
+
+  @override
+  String get aiAdviceLabel => 'A gentle note from the mediator for you';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
 }

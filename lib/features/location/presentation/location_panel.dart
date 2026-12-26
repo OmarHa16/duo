@@ -23,7 +23,8 @@ class LocationPanel extends ConsumerWidget {
     final status = ref.watch(locationSharingProvider);
     final self = ref.watch(selfLocationProvider);
     final partner = ref.watch(partnerLocationProvider);
-    final places = ref.watch(savedPlacesProvider).value ?? const [];
+    final placesAsync = ref.watch(savedPlacesProvider);
+    final places = placesAsync.value ?? const [];
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
       children: [
@@ -36,7 +37,12 @@ class LocationPanel extends ConsumerWidget {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 8),
-        if (places.isEmpty)
+        if (!placesAsync.hasValue && placesAsync.isLoading)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 16),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (places.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(l10n.locationNoPlaces),

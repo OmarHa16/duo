@@ -32,6 +32,11 @@ class InMemoryAiBackend implements AiBackend {
   }
 
   @override
+  Future<AiCurrentSession> currentSession() async {
+    return const AiCurrentSession();
+  }
+
+  @override
   Future<void> startApology(String sessionId) async {
     _phases[sessionId] = AiPhase.apology;
   }

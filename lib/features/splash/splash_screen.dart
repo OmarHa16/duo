@@ -1,6 +1,4 @@
-import 'package:duo/core/config/app_config.dart';
 import 'package:duo/core/localization/generated/app_localizations.dart';
-import 'package:duo/core/theme/duo_colors.dart';
 import 'package:duo/core/theme/duo_motion.dart';
 import 'package:duo/core/widgets/time_gradient_background.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +16,6 @@ class SplashScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final config = ref.watch(appConfigProvider);
     final reduced = DuoMotion.reduced(context);
     final scheme = Theme.of(context).colorScheme;
 
@@ -39,17 +36,6 @@ class SplashScreen extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (config.isDev)
-                    stagger(
-                      Chip(
-                        label: Text(l10n.devBadge),
-                        backgroundColor: DuoColors.accent.withValues(
-                          alpha: 0.2,
-                        ),
-                        side: BorderSide.none,
-                      ),
-                      0,
-                    ),
                   stagger(
                     Semantics(
                       label: l10n.appName,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:duo/core/config/shared_preferences_provider.dart';
+import 'package:duo/core/notifications/push_providers.dart';
 import 'package:duo/features/auth/data/duo_backend.dart';
 import 'package:duo/features/auth/data/in_memory_duo_backend.dart';
 import 'package:duo/features/auth/domain/user_profile.dart';
@@ -112,6 +113,10 @@ class SessionController extends Notifier<SessionState> {
 
   /// Signs out and forgets the session.
   Future<void> signOut() async {
+    final uid = state.uid;
+    if (uid != null) {
+      await ref.read(pushServiceProvider).clearToken(uid);
+    }
     await _profileSub?.cancel();
     _profileSub = null;
     await ref.read(sharedPreferencesProvider).remove(_sessionKey);
