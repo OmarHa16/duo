@@ -448,6 +448,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wyrLdErrorGeneric => 'Algo salió mal. Inténtalo de nuevo.';
 
   @override
+  String get tnlLdSubmit => 'Enviar a tu pareja';
+
+  @override
   String get tnlLdWaitingGuess =>
       'Esperando a que tu pareja adivine la mentira...';
 

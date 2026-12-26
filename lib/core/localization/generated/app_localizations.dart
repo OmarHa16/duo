@@ -865,6 +865,12 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Try again.'**
   String get wyrLdErrorGeneric;
 
+  /// No description provided for @tnlLdSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to your partner'**
+  String get tnlLdSubmit;
+
   /// No description provided for @tnlLdWaitingGuess.
   ///
   /// In en, this message translates to:

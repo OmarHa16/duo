@@ -127,6 +127,7 @@
   "wyrLdErrorBusy": "Ya hay una partida abierta.",
   "wyrLdErrorExpired": "Esa invitación caducó.",
   "wyrLdErrorGeneric": "Algo salió mal. Inténtalo de nuevo.",
+  "tnlLdSubmit": "Enviar a tu pareja",
   "tnlLdWaitingGuess": "Esperando a que tu pareja adivine la mentira...",
   "tnlLdErrorBusy": "Todavía hay una ronda esperando su respuesta.",
   "tnlLdErrorGeneric": "Algo salió mal. Inténtalo de nuevo.",

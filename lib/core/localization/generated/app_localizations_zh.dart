@@ -428,6 +428,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wyrLdErrorGeneric => '出了点问题，请重试。';
 
   @override
+  String get tnlLdSubmit => '发送给伴侣';
+
+  @override
   String get tnlLdWaitingGuess => '等待伴侣猜出谎言……';
 
   @override

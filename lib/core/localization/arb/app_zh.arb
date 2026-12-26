@@ -127,6 +127,7 @@
   "wyrLdErrorBusy": "已有一局正在进行。",
   "wyrLdErrorExpired": "该邀请已过期。",
   "wyrLdErrorGeneric": "出了点问题，请重试。",
+  "tnlLdSubmit": "发送给伴侣",
   "tnlLdWaitingGuess": "等待伴侣猜出谎言……",
   "tnlLdErrorBusy": "还有一局在等待猜测。",
   "tnlLdErrorGeneric": "出错了，请重试。",

@@ -127,6 +127,7 @@
   "wyrLdErrorBusy": "एक खेल पहले से खुला है।",
   "wyrLdErrorExpired": "यह आमंत्रण समाप्त हो गया है।",
   "wyrLdErrorGeneric": "कुछ गलत हुआ। फिर से कोशिश करें।",
+  "tnlLdSubmit": "साथी को भेजें",
   "tnlLdWaitingGuess": "आपके साथी के झूठ पहचानने का इंतज़ार है...",
   "tnlLdErrorBusy": "एक राउंड अभी भी अनुमान का इंतज़ार कर रहा है।",
   "tnlLdErrorGeneric": "कुछ गलत हो गया। फिर से कोशिश करें।",

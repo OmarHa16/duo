@@ -189,10 +189,7 @@ class _TnlLongDistanceScreenState extends ConsumerState<TnlLongDistanceScreen> {
           ),
         ],
         const SizedBox(height: 24),
-        DuoButton(
-          label: l10n.twoTruthsSubmit,
-          onPressed: _busy ? null : _submit,
-        ),
+        DuoButton(label: l10n.tnlLdSubmit, onPressed: _busy ? null : _submit),
       ],
     );
   }

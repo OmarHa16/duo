@@ -452,6 +452,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wyrLdErrorGeneric => 'Une erreur est survenue. Réessayez.';
 
   @override
+  String get tnlLdSubmit => 'Envoyer à ton ou ta partenaire';
+
+  @override
   String get tnlLdWaitingGuess =>
       'En attente de la réponse de ton ou ta partenaire...';
 

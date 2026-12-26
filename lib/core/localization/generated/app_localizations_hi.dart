@@ -441,6 +441,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wyrLdErrorGeneric => 'कुछ गलत हुआ। फिर से कोशिश करें।';
 
   @override
+  String get tnlLdSubmit => 'साथी को भेजें';
+
+  @override
   String get tnlLdWaitingGuess => 'आपके साथी के झूठ पहचानने का इंतज़ार है...';
 
   @override

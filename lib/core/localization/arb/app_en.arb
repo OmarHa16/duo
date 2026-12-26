@@ -213,6 +213,7 @@
   "wyrLdErrorBusy": "A round is already open.",
   "wyrLdErrorExpired": "That invite has expired.",
   "wyrLdErrorGeneric": "Something went wrong. Try again.",
+  "tnlLdSubmit": "Send to your partner",
   "tnlLdWaitingGuess": "Waiting for your partner to guess the lie...",
   "tnlLdErrorBusy": "There is still a round waiting for its guess.",
   "tnlLdErrorGeneric": "Something went wrong. Try again.",

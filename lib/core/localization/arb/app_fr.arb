@@ -127,6 +127,7 @@
   "wyrLdErrorBusy": "Une partie est déjà ouverte.",
   "wyrLdErrorExpired": "Cette invitation a expiré.",
   "wyrLdErrorGeneric": "Une erreur est survenue. Réessayez.",
+  "tnlLdSubmit": "Envoyer à ton ou ta partenaire",
   "tnlLdWaitingGuess": "En attente de la réponse de ton ou ta partenaire...",
   "tnlLdErrorBusy": "Une manche attend encore sa réponse.",
   "tnlLdErrorGeneric": "Une erreur s'est produite. Réessaie.",

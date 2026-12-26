@@ -441,6 +441,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wyrLdErrorGeneric => 'حدث خطأ. حاول مرة أخرى.';
 
   @override
+  String get tnlLdSubmit => 'أرسل إلى شريكك';
+
+  @override
   String get tnlLdWaitingGuess => 'في انتظار أن يخمّن شريكك الكذبة...';
 
   @override
