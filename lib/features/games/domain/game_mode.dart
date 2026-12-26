@@ -26,5 +26,6 @@ bool isGameModeReady(GameId game, GameMode mode) {
   return game == GameId.sameBrain ||
       game == GameId.guessMyDay ||
       game == GameId.wouldYouRather ||
-      game == GameId.twoTruths;
+      game == GameId.twoTruths ||
+      game == GameId.storyBuilder;
 }

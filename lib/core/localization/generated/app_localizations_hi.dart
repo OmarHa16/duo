@@ -595,6 +595,24 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get sbLdWaiting => 'आपके साथी के अगली पंक्ति लिखने का इंतज़ार है...';
+
+  @override
+  String get sbLdStart => 'नई कहानी शुरू करें';
+
+  @override
+  String get sbLdErrorBusy => 'एक और कहानी अभी लिखी जा रही है।';
+
+  @override
+  String get sbLdErrorGeneric => 'कुछ गलत हो गया। फिर से कोशिश करें।';
+
+  @override
+  String get sbLdYou => 'आप';
+
+  @override
+  String get sbLdPartner => 'साथी';
+
+  @override
   String get storyBuilderTitle => 'कहानी बनाने वाला';
 
   @override

@@ -598,6 +598,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sbLdWaiting =>
+      'Waiting for your partner to write the next line...';
+
+  @override
+  String get sbLdStart => 'Start a new story';
+
+  @override
+  String get sbLdErrorBusy => 'Another story is still being written.';
+
+  @override
+  String get sbLdErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get sbLdYou => 'You';
+
+  @override
+  String get sbLdPartner => 'Partner';
+
+  @override
   String get storyBuilderTitle => 'Story Builder';
 
   @override

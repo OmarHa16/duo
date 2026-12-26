@@ -11,6 +11,7 @@ import 'package:duo/features/games/presentation/guess_my_day_screen.dart';
 import 'package:duo/features/games/presentation/how_to_play_screen.dart';
 import 'package:duo/features/games/presentation/same_brain_screen.dart';
 import 'package:duo/features/games/presentation/story_builder_screen.dart';
+import 'package:duo/features/games/presentation/story_long_distance_screen.dart';
 import 'package:duo/features/games/presentation/tnl_long_distance_screen.dart';
 import 'package:duo/features/games/presentation/two_truths_screen.dart';
 import 'package:duo/features/games/presentation/would_you_rather_screen.dart';
@@ -240,14 +241,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.storyBuilder,
         name: 'storyBuilder',
         // Today's seed and branch picks, the same for both phones on a day.
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) => StoryBuilderScreen(
-            random: dailyRandom(
-              coupleId: ref.read(coupleIdProvider) ?? 'solo',
-              now: ref.read(clockProvider)(),
-            ),
-          ),
-        ),
+        // `?mode=long` opens the two-phone version.
+        builder: (context, state) => state.uri.queryParameters['mode'] == 'long'
+            ? const StoryLongDistanceScreen()
+            : Consumer(
+                builder: (context, ref, _) => StoryBuilderScreen(
+                  random: dailyRandom(
+                    coupleId: ref.read(coupleIdProvider) ?? 'solo',
+                    now: ref.read(clockProvider)(),
+                  ),
+                ),
+              ),
       ),
       GoRoute(
         path: AppRoutes.sameBrain,

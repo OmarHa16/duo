@@ -580,6 +580,24 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get sbLdWaiting => '等待伴侣写下下一句……';
+
+  @override
+  String get sbLdStart => '开始新故事';
+
+  @override
+  String get sbLdErrorBusy => '另一个故事仍在编写中。';
+
+  @override
+  String get sbLdErrorGeneric => '出错了，请重试。';
+
+  @override
+  String get sbLdYou => '你';
+
+  @override
+  String get sbLdPartner => '伴侣';
+
+  @override
   String get storyBuilderTitle => '故事接龙';
 
   @override

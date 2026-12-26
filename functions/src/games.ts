@@ -24,6 +24,15 @@ import {
   isWyrComplete,
 } from "./wyr_logic";
 import {
+  STORY_OPTION_COUNT,
+  isStoryComplete,
+  isValidStoryBranchIndex,
+  isValidStoryGenre,
+  isValidStoryOptions,
+  isValidStorySentence,
+  storyTurnUid,
+} from "./story_logic";
+import {
   isTnlCorrect,
   isValidTnlIndex,
   isValidTnlStatements,
@@ -494,6 +503,109 @@ export const guessTnl = onCall({ region: REGION }, async (request) => {
       lieIndex,
       correct: isTnlCorrect(lieIndex, guess),
     });
+  });
+  return {};
+});
+
+// ---- Story Builder, long distance -------------------------------------------
+// One round document per couple: couples/{id}/storyRounds/current, readable by
+// both partners. Turns alternate between the two members, starting with the
+// partner who started the round. The offered options for the next turn are
+// stored on the round so both phones show the same choices.
+
+function storyRoundRef(coupleId: string) {
+  return db().collection("couples").doc(coupleId).collection("storyRounds").doc("current");
+}
+
+/** Starts a story. Refused while a story is still being written. */
+export const startStoryRound = onCall({ region: REGION }, async (request) => {
+  const uid = requireUid(request);
+  const seedText = request.data?.seedText;
+  const genre = request.data?.genre;
+  const options = request.data?.options;
+  if (!isValidStorySentence(seedText)) {
+    throw new HttpsError("invalid-argument", "invalidSeed");
+  }
+  if (!isValidStoryGenre(genre)) {
+    throw new HttpsError("invalid-argument", "invalidGenre");
+  }
+  if (!isValidStoryOptions(options)) {
+    throw new HttpsError("invalid-argument", "invalidOptions");
+  }
+  const coupleId = await coupleFor(uid);
+  const coupleSnap = await db().collection("couples").doc(coupleId).get();
+  const members = (coupleSnap.get("members") as string[] | undefined) ?? [];
+  if (members.length !== 2 || !members.includes(uid)) {
+    throw new HttpsError("failed-precondition", "notPaired");
+  }
+  const partner = members.find((m) => m !== uid) as string;
+  const roundRef = storyRoundRef(coupleId);
+
+  await db().runTransaction(async (tx) => {
+    const snap = await tx.get(roundRef);
+    if (snap.exists && snap.get("status") === "playing") {
+      throw new HttpsError("failed-precondition", "roundInProgress");
+    }
+    tx.set(roundRef, {
+      roundId: randomUUID(),
+      status: "playing",
+      players: [uid, partner],
+      genre,
+      seedText: seedText.trim(),
+      options,
+      turns: [],
+      createdAt: FieldValue.serverTimestamp(),
+    });
+  });
+  return {};
+});
+
+/**
+ * Plays the current turn. Pass [sentence] to write one, or [branchIndex] to
+ * take one of the stored options. Every turn except the last also stores the
+ * next turn's options.
+ */
+export const playStoryTurn = onCall({ region: REGION }, async (request) => {
+  const uid = requireUid(request);
+  const sentence = request.data?.sentence;
+  const branchIndex = request.data?.branchIndex;
+  const nextOptions = request.data?.nextOptions;
+  const usesBranch = branchIndex !== undefined && branchIndex !== null;
+  if (usesBranch ? !isValidStoryBranchIndex(branchIndex) : !isValidStorySentence(sentence)) {
+    throw new HttpsError("invalid-argument", "invalidTurn");
+  }
+  const coupleId = await coupleFor(uid);
+  const roundRef = storyRoundRef(coupleId);
+
+  await db().runTransaction(async (tx) => {
+    const snap = await tx.get(roundRef);
+    if (!snap.exists || snap.get("status") !== "playing") {
+      throw new HttpsError("failed-precondition", "notPlaying");
+    }
+    const players = snap.get("players") as string[];
+    const turns = (snap.get("turns") as { uid: string; text: string }[] | undefined) ?? [];
+    if (storyTurnUid(players, turns.length) !== uid) {
+      throw new HttpsError("failed-precondition", "notYourTurn");
+    }
+    const offered = snap.get("options") as string[];
+    let text: string;
+    if (usesBranch) {
+      if (!isValidStoryBranchIndex(branchIndex) || branchIndex >= offered.length) {
+        throw new HttpsError("invalid-argument", "badBranch");
+      }
+      text = offered[branchIndex];
+    } else {
+      text = (sentence as string).trim();
+    }
+    const newTurns = [...turns, { uid, text }];
+    if (isStoryComplete(newTurns.length)) {
+      tx.update(roundRef, { turns: newTurns, status: "done", options: [] });
+      return;
+    }
+    if (!isValidStoryOptions(nextOptions)) {
+      throw new HttpsError("invalid-argument", "invalidOptions");
+    }
+    tx.update(roundRef, { turns: newTurns, options: nextOptions });
   });
   return {};
 });

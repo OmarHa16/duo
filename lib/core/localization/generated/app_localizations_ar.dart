@@ -594,6 +594,24 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get sbLdWaiting => 'في انتظار أن يكتب شريكك الجملة التالية...';
+
+  @override
+  String get sbLdStart => 'ابدأ قصة جديدة';
+
+  @override
+  String get sbLdErrorBusy => 'ما زالت قصة أخرى قيد الكتابة.';
+
+  @override
+  String get sbLdErrorGeneric => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
+  String get sbLdYou => 'أنت';
+
+  @override
+  String get sbLdPartner => 'شريكك';
+
+  @override
   String get storyBuilderTitle => 'منشئ القصص';
 
   @override

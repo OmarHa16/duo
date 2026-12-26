@@ -610,6 +610,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sbLdWaiting =>
+      'En attente de la prochaine phrase de ton ou ta partenaire...';
+
+  @override
+  String get sbLdStart => 'Commencer une nouvelle histoire';
+
+  @override
+  String get sbLdErrorBusy => 'Une autre histoire est encore en cours.';
+
+  @override
+  String get sbLdErrorGeneric => 'Une erreur s\'est produite. Réessaie.';
+
+  @override
+  String get sbLdYou => 'Toi';
+
+  @override
+  String get sbLdPartner => 'Partenaire';
+
+  @override
   String get storyBuilderTitle => 'Créateur d\'histoires';
 
   @override

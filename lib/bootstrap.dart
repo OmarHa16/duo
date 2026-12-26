@@ -11,6 +11,7 @@ import 'package:duo/features/games/application/games_providers.dart';
 import 'package:duo/features/games/data/firebase_games_backend.dart';
 import 'package:duo/features/games/data/firebase_guess_round_backend.dart';
 import 'package:duo/features/games/data/firebase_same_brain_backend.dart';
+import 'package:duo/features/games/data/firebase_story_backend.dart';
 import 'package:duo/features/games/data/firebase_tnl_backend.dart';
 import 'package:duo/features/games/data/firebase_wyr_backend.dart';
 import 'package:duo/features/location/application/location_providers.dart';
@@ -52,6 +53,9 @@ Future<void> bootstrap() async {
       ),
       tnlBackendProvider.overrideWithValue(
         FirebaseTnlBackend(region: backendRegion),
+      ),
+      storyBackendProvider.overrideWithValue(
+        FirebaseStoryBackend(region: backendRegion),
       ),
       guessRoundBackendProvider.overrideWithValue(
         FirebaseGuessRoundBackend(region: backendRegion),

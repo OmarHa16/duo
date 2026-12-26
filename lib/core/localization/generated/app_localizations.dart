@@ -1141,6 +1141,42 @@ abstract class AppLocalizations {
   /// **'The lie was statement {number}.'**
   String twoTruthsRevealLie(int number);
 
+  /// No description provided for @sbLdWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to write the next line...'**
+  String get sbLdWaiting;
+
+  /// No description provided for @sbLdStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new story'**
+  String get sbLdStart;
+
+  /// No description provided for @sbLdErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another story is still being written.'**
+  String get sbLdErrorBusy;
+
+  /// No description provided for @sbLdErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get sbLdErrorGeneric;
+
+  /// No description provided for @sbLdYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get sbLdYou;
+
+  /// No description provided for @sbLdPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get sbLdPartner;
+
   /// No description provided for @storyBuilderTitle.
   ///
   /// In en, this message translates to:

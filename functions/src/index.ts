@@ -38,6 +38,8 @@ export {
   submitWyrPick,
   submitTnlRound,
   guessTnl,
+  startStoryRound,
+  playStoryTurn,
 } from "./games";
 
 /** Creates the user's profile document the first time they sign in. */

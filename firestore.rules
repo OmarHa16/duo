@@ -193,6 +193,12 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Long-distance Story Builder. Both partners read the story; callables write it.
+    match /couples/{coupleId}/storyRounds/{roundId} {
+      allow read: if isMember(coupleId);
+      allow write: if false;
+    }
+
     // Long-distance Guess My Day (callables write it). The answers stay private
     // to the answerer until the round is done, so the guesser cannot read them.
     match /couples/{coupleId}/guessRounds/{roundId} {
