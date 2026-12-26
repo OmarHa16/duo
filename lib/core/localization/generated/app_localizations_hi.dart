@@ -1166,4 +1166,84 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get themeDark => 'डार्क';
+
+  @override
+  String get paywallTitle => 'Duo प्रीमियम';
+
+  @override
+  String get paywallBody =>
+      'असीमित AI सत्र और हर दिन सारे गेम। एक खरीद में आप दोनों शामिल हैं।';
+
+  @override
+  String get paywallBenefitAi => 'AI समस्या-समाधान के असीमित सत्र';
+
+  @override
+  String get paywallBenefitGames => 'पाँचों गेम, हर दिन, बिना विज्ञापन देखे';
+
+  @override
+  String get paywallBenefitBoth => 'एक खरीद में आप और आपका साथी दोनों शामिल';
+
+  @override
+  String get paywallMonthly => 'मासिक';
+
+  @override
+  String get paywallYearly => 'वार्षिक';
+
+  @override
+  String paywallPriceMonth(String price) {
+    return '$price / माह';
+  }
+
+  @override
+  String paywallPriceYear(String price) {
+    return '$price / वर्ष';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return '$percent% बचाएँ';
+  }
+
+  @override
+  String paywallPromoEnds(int days, int hours, int minutes) {
+    return 'लॉन्च ऑफ़र $days दिन $hours घंटे $minutes मिनट में समाप्त';
+  }
+
+  @override
+  String get paywallPurchase => 'प्रीमियम लें';
+
+  @override
+  String get paywallRestore => 'खरीद पुनर्स्थापित करें';
+
+  @override
+  String get paywallUnavailable =>
+      'अभी खरीद उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।';
+
+  @override
+  String get paywallPurchased => 'आप प्रीमियम हैं। हर सत्र का आनंद लें।';
+
+  @override
+  String get paywallRestored => 'खरीद पुनर्स्थापित हो गई।';
+
+  @override
+  String get aiGoPremium => 'प्रीमियम लें';
+
+  @override
+  String get gamesUpgrade => 'प्रीमियम में अपग्रेड करें';
+
+  @override
+  String get paywallLifetime => 'आजीवन';
+
+  @override
+  String paywallPriceOnce(String price) {
+    return '$price एक बार, आप दोनों के लिए';
+  }
+
+  @override
+  String paywallOff(int percent) {
+    return '$percent% छूट';
+  }
+
+  @override
+  String get paywallNewYearBanner => 'नव वर्ष ऑफ़र: 31 जनवरी 2027 तक 50% छूट';
 }

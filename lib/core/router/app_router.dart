@@ -21,6 +21,7 @@ import 'package:duo/features/home/presentation/home_screen.dart';
 import 'package:duo/features/location/presentation/location_screen.dart';
 import 'package:duo/features/onboarding/onboarding_screen.dart';
 import 'package:duo/features/pairing/pairing_screen.dart';
+import 'package:duo/features/paywall/presentation/paywall_screen.dart';
 import 'package:duo/features/settings/settings_screen.dart';
 import 'package:duo/features/splash/splash_screen.dart';
 import 'package:flutter/foundation.dart';
@@ -58,6 +59,9 @@ abstract final class AppRoutes {
 
   /// AI problem fixer session history (spec §2.4).
   static const String aiHistory = '/ai/history';
+
+  /// Premium offer: benefits, products, promo countdown, restore (§2.9).
+  static const String paywall = '/premium';
 
   /// Guess My Day round.
   static const String guessMyDay = '/games/guess-my-day';
@@ -208,6 +212,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       // Pages opened on top of the tabs, covering the bottom bar.
+      GoRoute(
+        path: AppRoutes.paywall,
+        name: 'paywall',
+        builder: (context, state) => const PaywallScreen(),
+      ),
       GoRoute(
         path: AppRoutes.aiHistory,
         name: 'aiHistory',

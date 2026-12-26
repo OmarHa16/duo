@@ -1171,4 +1171,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeDark => 'Dark';
+
+  @override
+  String get paywallTitle => 'Duo Premium';
+
+  @override
+  String get paywallBody =>
+      'Unlimited AI sessions and every game, every day. One purchase covers you both.';
+
+  @override
+  String get paywallBenefitAi => 'Unlimited AI Problem Fixer sessions';
+
+  @override
+  String get paywallBenefitGames =>
+      'All five games, every day, without watching ads';
+
+  @override
+  String get paywallBenefitBoth => 'One purchase covers you and your partner';
+
+  @override
+  String get paywallMonthly => 'Monthly';
+
+  @override
+  String get paywallYearly => 'Yearly';
+
+  @override
+  String paywallPriceMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String paywallPriceYear(String price) {
+    return '$price / year';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String paywallPromoEnds(int days, int hours, int minutes) {
+    return 'Launch offer ends in ${days}d ${hours}h ${minutes}m';
+  }
+
+  @override
+  String get paywallPurchase => 'Go premium';
+
+  @override
+  String get paywallRestore => 'Restore purchases';
+
+  @override
+  String get paywallUnavailable =>
+      'Purchases aren\'t available right now. Please try again later.';
+
+  @override
+  String get paywallPurchased => 'You\'re premium. Enjoy every session.';
+
+  @override
+  String get paywallRestored => 'Purchases restored.';
+
+  @override
+  String get aiGoPremium => 'Go premium';
+
+  @override
+  String get gamesUpgrade => 'Upgrade to Premium';
+
+  @override
+  String get paywallLifetime => 'Lifetime';
+
+  @override
+  String paywallPriceOnce(String price) {
+    return '$price once, covers you both';
+  }
+
+  @override
+  String paywallOff(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String get paywallNewYearBanner =>
+      'New Year offer: 50% off until January 31, 2027';
 }

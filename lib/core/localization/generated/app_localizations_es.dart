@@ -1178,4 +1178,87 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeDark => 'Oscuro';
+
+  @override
+  String get paywallTitle => 'Duo Premium';
+
+  @override
+  String get paywallBody =>
+      'Sesiones de IA ilimitadas y todos los juegos, todos los días. Una compra los cubre a los dos.';
+
+  @override
+  String get paywallBenefitAi =>
+      'Sesiones ilimitadas del Solucionador de problemas con IA';
+
+  @override
+  String get paywallBenefitGames =>
+      'Los cinco juegos, todos los días, sin ver anuncios';
+
+  @override
+  String get paywallBenefitBoth => 'Una compra cubre a ti y a tu pareja';
+
+  @override
+  String get paywallMonthly => 'Mensual';
+
+  @override
+  String get paywallYearly => 'Anual';
+
+  @override
+  String paywallPriceMonth(String price) {
+    return '$price / mes';
+  }
+
+  @override
+  String paywallPriceYear(String price) {
+    return '$price / año';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'Ahorra $percent%';
+  }
+
+  @override
+  String paywallPromoEnds(int days, int hours, int minutes) {
+    return 'La oferta de lanzamiento termina en ${days}d ${hours}h ${minutes}m';
+  }
+
+  @override
+  String get paywallPurchase => 'Hazte premium';
+
+  @override
+  String get paywallRestore => 'Restaurar compras';
+
+  @override
+  String get paywallUnavailable =>
+      'Las compras no están disponibles ahora. Inténtalo más tarde.';
+
+  @override
+  String get paywallPurchased => 'Ya eres premium. Disfruta cada sesión.';
+
+  @override
+  String get paywallRestored => 'Compras restauradas.';
+
+  @override
+  String get aiGoPremium => 'Hazte premium';
+
+  @override
+  String get gamesUpgrade => 'Pasar a Premium';
+
+  @override
+  String get paywallLifetime => 'Para siempre';
+
+  @override
+  String paywallPriceOnce(String price) {
+    return '$price una vez, os cubre a los dos';
+  }
+
+  @override
+  String paywallOff(int percent) {
+    return '$percent% de descuento';
+  }
+
+  @override
+  String get paywallNewYearBanner =>
+      'Oferta de Año Nuevo: 50 % de descuento hasta el 31 de enero de 2027';
 }

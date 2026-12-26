@@ -25,7 +25,14 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.homeTitle),
-        actions: const [ProfileAvatarAction()],
+        actions: [
+          IconButton(
+            tooltip: l10n.paywallTitle,
+            icon: const Icon(Icons.star_rounded),
+            onPressed: () => context.push(AppRoutes.paywall),
+          ),
+          const ProfileAvatarAction(),
+        ],
       ),
       body: isPaired
           ? TimeGradientBackground(

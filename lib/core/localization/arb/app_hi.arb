@@ -344,5 +344,75 @@
   "settingsTheme": "थीम",
   "themeSystem": "सिस्टम",
   "themeLight": "लाइट",
-  "themeDark": "डार्क"
+  "themeDark": "डार्क",
+  "paywallTitle": "Duo प्रीमियम",
+  "paywallBody": "असीमित AI सत्र और हर दिन सारे गेम। एक खरीद में आप दोनों शामिल हैं।",
+  "paywallBenefitAi": "AI समस्या-समाधान के असीमित सत्र",
+  "paywallBenefitGames": "पाँचों गेम, हर दिन, बिना विज्ञापन देखे",
+  "paywallBenefitBoth": "एक खरीद में आप और आपका साथी दोनों शामिल",
+  "paywallMonthly": "मासिक",
+  "paywallYearly": "वार्षिक",
+  "paywallPriceMonth": "{price} / माह",
+  "@paywallPriceMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPriceYear": "{price} / वर्ष",
+  "@paywallPriceYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallSave": "{percent}% बचाएँ",
+  "@paywallSave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPromoEnds": "लॉन्च ऑफ़र {days} दिन {hours} घंटे {minutes} मिनट में समाप्त",
+  "@paywallPromoEnds": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPurchase": "प्रीमियम लें",
+  "paywallRestore": "खरीद पुनर्स्थापित करें",
+  "paywallUnavailable": "अभी खरीद उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।",
+  "paywallPurchased": "आप प्रीमियम हैं। हर सत्र का आनंद लें।",
+  "paywallRestored": "खरीद पुनर्स्थापित हो गई।",
+  "aiGoPremium": "प्रीमियम लें",
+  "gamesUpgrade": "प्रीमियम में अपग्रेड करें",
+  "paywallLifetime": "आजीवन",
+  "paywallPriceOnce": "{price} एक बार, आप दोनों के लिए",
+  "@paywallPriceOnce": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOff": "{percent}% छूट",
+  "@paywallOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallNewYearBanner": "नव वर्ष ऑफ़र: 31 जनवरी 2027 तक 50% छूट"
 }

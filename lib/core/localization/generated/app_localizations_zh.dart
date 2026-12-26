@@ -1108,4 +1108,82 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get themeDark => '深色';
+
+  @override
+  String get paywallTitle => 'Duo 高级版';
+
+  @override
+  String get paywallBody => '每天无限次 AI 会话，畅玩所有游戏。一次购买，两人共享。';
+
+  @override
+  String get paywallBenefitAi => '无限次 AI 问题调解会话';
+
+  @override
+  String get paywallBenefitGames => '每天畅玩全部五款游戏，无需观看广告';
+
+  @override
+  String get paywallBenefitBoth => '一次购买，您和伴侣共享';
+
+  @override
+  String get paywallMonthly => '按月';
+
+  @override
+  String get paywallYearly => '按年';
+
+  @override
+  String paywallPriceMonth(String price) {
+    return '$price / 月';
+  }
+
+  @override
+  String paywallPriceYear(String price) {
+    return '$price / 年';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return '节省 $percent%';
+  }
+
+  @override
+  String paywallPromoEnds(int days, int hours, int minutes) {
+    return '上线优惠将在 $days 天 $hours 小时 $minutes 分钟后结束';
+  }
+
+  @override
+  String get paywallPurchase => '升级高级版';
+
+  @override
+  String get paywallRestore => '恢复购买';
+
+  @override
+  String get paywallUnavailable => '目前无法购买，请稍后再试。';
+
+  @override
+  String get paywallPurchased => '您已是高级用户，尽情享用吧。';
+
+  @override
+  String get paywallRestored => '购买已恢复。';
+
+  @override
+  String get aiGoPremium => '升级高级版';
+
+  @override
+  String get gamesUpgrade => '升级到高级版';
+
+  @override
+  String get paywallLifetime => '终身';
+
+  @override
+  String paywallPriceOnce(String price) {
+    return '$price 一次性购买，两人共享';
+  }
+
+  @override
+  String paywallOff(int percent) {
+    return '减 $percent%';
+  }
+
+  @override
+  String get paywallNewYearBanner => '新年优惠：50% 折扣，截至 2027 年 1 月 31 日';
 }

@@ -344,5 +344,75 @@
   "settingsTheme": "المظهر",
   "themeSystem": "النظام",
   "themeLight": "فاتح",
-  "themeDark": "داكن"
+  "themeDark": "داكن",
+  "paywallTitle": "Duo المميز",
+  "paywallBody": "جلسات ذكاء اصطناعي غير محدودة وكل الألعاب كل يوم. عملية شراء واحدة تشملكما معًا.",
+  "paywallBenefitAi": "جلسات غير محدودة مع مساعد حل المشكلات بالذكاء الاصطناعي",
+  "paywallBenefitGames": "الألعاب الخمس كل يوم دون مشاهدة إعلانات",
+  "paywallBenefitBoth": "عملية شراء واحدة تشملك وشريكك",
+  "paywallMonthly": "شهري",
+  "paywallYearly": "سنوي",
+  "paywallPriceMonth": "{price} / شهر",
+  "@paywallPriceMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPriceYear": "{price} / سنة",
+  "@paywallPriceYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallSave": "وفر {percent}%",
+  "@paywallSave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPromoEnds": "ينتهي عرض الإطلاق خلال {days} يوم و{hours} ساعة و{minutes} دقيقة",
+  "@paywallPromoEnds": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPurchase": "اشترك في المميز",
+  "paywallRestore": "استعادة المشتريات",
+  "paywallUnavailable": "المشتريات غير متاحة الآن. حاول لاحقًا.",
+  "paywallPurchased": "أنت الآن مميز. استمتع بكل جلسة.",
+  "paywallRestored": "تمت استعادة المشتريات.",
+  "aiGoPremium": "اشترك في المميز",
+  "gamesUpgrade": "الترقية إلى المميز",
+  "paywallLifetime": "مدى الحياة",
+  "paywallPriceOnce": "{price} مرة واحدة، يشملكما معًا",
+  "@paywallPriceOnce": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOff": "خصم {percent}%",
+  "@paywallOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallNewYearBanner": "عرض رأس السنة: خصم 50% حتى 31 يناير 2027"
 }

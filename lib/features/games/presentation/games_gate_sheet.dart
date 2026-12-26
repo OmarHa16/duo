@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:duo/core/config/clock.dart';
 import 'package:duo/core/localization/generated/app_localizations.dart';
+import 'package:duo/core/router/app_router.dart';
 import 'package:duo/core/widgets/duo_button.dart';
 import 'package:duo/features/ads/application/rewarded_ad_provider.dart';
 import 'package:duo/features/games/application/games_providers.dart';
@@ -10,6 +11,7 @@ import 'package:duo/features/games/domain/round_access.dart';
 import 'package:duo/features/home/application/home_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// Opens the sheet that unlocks today by watching ads. Resolves to true once
 /// today is unlocked, or false if the user closes it first.
@@ -59,6 +61,14 @@ class _GamesGateSheet extends ConsumerWidget {
           DuoButton(
             label: l10n.gamesWatchAd,
             onPressed: state.dayUnlocked ? null : () => _watchAd(context, ref),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(false);
+              unawaited(context.push(AppRoutes.paywall));
+            },
+            child: Text(l10n.gamesUpgrade),
           ),
         ],
       ),

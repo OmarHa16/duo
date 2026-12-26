@@ -1147,4 +1147,84 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeDark => 'داكن';
+
+  @override
+  String get paywallTitle => 'Duo المميز';
+
+  @override
+  String get paywallBody =>
+      'جلسات ذكاء اصطناعي غير محدودة وكل الألعاب كل يوم. عملية شراء واحدة تشملكما معًا.';
+
+  @override
+  String get paywallBenefitAi =>
+      'جلسات غير محدودة مع مساعد حل المشكلات بالذكاء الاصطناعي';
+
+  @override
+  String get paywallBenefitGames => 'الألعاب الخمس كل يوم دون مشاهدة إعلانات';
+
+  @override
+  String get paywallBenefitBoth => 'عملية شراء واحدة تشملك وشريكك';
+
+  @override
+  String get paywallMonthly => 'شهري';
+
+  @override
+  String get paywallYearly => 'سنوي';
+
+  @override
+  String paywallPriceMonth(String price) {
+    return '$price / شهر';
+  }
+
+  @override
+  String paywallPriceYear(String price) {
+    return '$price / سنة';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'وفر $percent%';
+  }
+
+  @override
+  String paywallPromoEnds(int days, int hours, int minutes) {
+    return 'ينتهي عرض الإطلاق خلال $days يوم و$hours ساعة و$minutes دقيقة';
+  }
+
+  @override
+  String get paywallPurchase => 'اشترك في المميز';
+
+  @override
+  String get paywallRestore => 'استعادة المشتريات';
+
+  @override
+  String get paywallUnavailable => 'المشتريات غير متاحة الآن. حاول لاحقًا.';
+
+  @override
+  String get paywallPurchased => 'أنت الآن مميز. استمتع بكل جلسة.';
+
+  @override
+  String get paywallRestored => 'تمت استعادة المشتريات.';
+
+  @override
+  String get aiGoPremium => 'اشترك في المميز';
+
+  @override
+  String get gamesUpgrade => 'الترقية إلى المميز';
+
+  @override
+  String get paywallLifetime => 'مدى الحياة';
+
+  @override
+  String paywallPriceOnce(String price) {
+    return '$price مرة واحدة، يشملكما معًا';
+  }
+
+  @override
+  String paywallOff(int percent) {
+    return 'خصم $percent%';
+  }
+
+  @override
+  String get paywallNewYearBanner => 'عرض رأس السنة: خصم 50% حتى 31 يناير 2027';
 }

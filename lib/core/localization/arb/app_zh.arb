@@ -344,5 +344,75 @@
   "settingsTheme": "主题",
   "themeSystem": "跟随系统",
   "themeLight": "浅色",
-  "themeDark": "深色"
+  "themeDark": "深色",
+  "paywallTitle": "Duo 高级版",
+  "paywallBody": "每天无限次 AI 会话，畅玩所有游戏。一次购买，两人共享。",
+  "paywallBenefitAi": "无限次 AI 问题调解会话",
+  "paywallBenefitGames": "每天畅玩全部五款游戏，无需观看广告",
+  "paywallBenefitBoth": "一次购买，您和伴侣共享",
+  "paywallMonthly": "按月",
+  "paywallYearly": "按年",
+  "paywallPriceMonth": "{price} / 月",
+  "@paywallPriceMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPriceYear": "{price} / 年",
+  "@paywallPriceYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallSave": "节省 {percent}%",
+  "@paywallSave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPromoEnds": "上线优惠将在 {days} 天 {hours} 小时 {minutes} 分钟后结束",
+  "@paywallPromoEnds": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPurchase": "升级高级版",
+  "paywallRestore": "恢复购买",
+  "paywallUnavailable": "目前无法购买，请稍后再试。",
+  "paywallPurchased": "您已是高级用户，尽情享用吧。",
+  "paywallRestored": "购买已恢复。",
+  "aiGoPremium": "升级高级版",
+  "gamesUpgrade": "升级到高级版",
+  "paywallLifetime": "终身",
+  "paywallPriceOnce": "{price} 一次性购买，两人共享",
+  "@paywallPriceOnce": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOff": "减 {percent}%",
+  "@paywallOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallNewYearBanner": "新年优惠：50% 折扣，截至 2027 年 1 月 31 日"
 }

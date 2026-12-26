@@ -2172,6 +2172,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeDark;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duo Premium'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited AI sessions and every game, every day. One purchase covers you both.'**
+  String get paywallBody;
+
+  /// No description provided for @paywallBenefitAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited AI Problem Fixer sessions'**
+  String get paywallBenefitAi;
+
+  /// No description provided for @paywallBenefitGames.
+  ///
+  /// In en, this message translates to:
+  /// **'All five games, every day, without watching ads'**
+  String get paywallBenefitGames;
+
+  /// No description provided for @paywallBenefitBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'One purchase covers you and your partner'**
+  String get paywallBenefitBoth;
+
+  /// No description provided for @paywallMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get paywallMonthly;
+
+  /// No description provided for @paywallYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get paywallYearly;
+
+  /// No description provided for @paywallPriceMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String paywallPriceMonth(String price);
+
+  /// No description provided for @paywallPriceYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / year'**
+  String paywallPriceYear(String price);
+
+  /// No description provided for @paywallSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String paywallSave(int percent);
+
+  /// No description provided for @paywallPromoEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch offer ends in {days}d {hours}h {minutes}m'**
+  String paywallPromoEnds(int days, int hours, int minutes);
+
+  /// No description provided for @paywallPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Go premium'**
+  String get paywallPurchase;
+
+  /// No description provided for @paywallRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get paywallRestore;
+
+  /// No description provided for @paywallUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases aren\'t available right now. Please try again later.'**
+  String get paywallUnavailable;
+
+  /// No description provided for @paywallPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re premium. Enjoy every session.'**
+  String get paywallPurchased;
+
+  /// No description provided for @paywallRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored.'**
+  String get paywallRestored;
+
+  /// No description provided for @aiGoPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Go premium'**
+  String get aiGoPremium;
+
+  /// No description provided for @gamesUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium'**
+  String get gamesUpgrade;
+
+  /// No description provided for @paywallLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime'**
+  String get paywallLifetime;
+
+  /// No description provided for @paywallPriceOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} once, covers you both'**
+  String paywallPriceOnce(String price);
+
+  /// No description provided for @paywallOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String paywallOff(int percent);
+
+  /// No description provided for @paywallNewYearBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year offer: 50% off until January 31, 2027'**
+  String get paywallNewYearBanner;
 }
 
 class _AppLocalizationsDelegate

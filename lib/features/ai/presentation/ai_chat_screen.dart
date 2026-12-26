@@ -207,9 +207,18 @@ class _UpgradeCard extends StatelessWidget {
             Text(l10n.aiUpgradeBody),
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: onDismiss,
-                child: Text(l10n.aiUpgradeAction),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  TextButton(
+                    onPressed: onDismiss,
+                    child: Text(l10n.aiUpgradeAction),
+                  ),
+                  FilledButton(
+                    onPressed: () => context.push(AppRoutes.paywall),
+                    child: Text(l10n.aiGoPremium),
+                  ),
+                ],
               ),
             ),
           ],

@@ -1194,4 +1194,88 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get themeDark => 'Sombre';
+
+  @override
+  String get paywallTitle => 'Duo Premium';
+
+  @override
+  String get paywallBody =>
+      'Sessions IA illimitées et tous les jeux, chaque jour. Un achat vous couvre tous les deux.';
+
+  @override
+  String get paywallBenefitAi =>
+      'Sessions illimitées de l\'Assistant de résolution IA';
+
+  @override
+  String get paywallBenefitGames =>
+      'Les cinq jeux, chaque jour, sans regarder de publicités';
+
+  @override
+  String get paywallBenefitBoth => 'Un achat couvre vous et votre partenaire';
+
+  @override
+  String get paywallMonthly => 'Mensuel';
+
+  @override
+  String get paywallYearly => 'Annuel';
+
+  @override
+  String paywallPriceMonth(String price) {
+    return '$price / mois';
+  }
+
+  @override
+  String paywallPriceYear(String price) {
+    return '$price / an';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'Économisez $percent %';
+  }
+
+  @override
+  String paywallPromoEnds(int days, int hours, int minutes) {
+    return 'L\'offre de lancement se termine dans $days j $hours h $minutes min';
+  }
+
+  @override
+  String get paywallPurchase => 'Passer premium';
+
+  @override
+  String get paywallRestore => 'Restaurer les achats';
+
+  @override
+  String get paywallUnavailable =>
+      'Les achats ne sont pas disponibles pour le moment. Réessayez plus tard.';
+
+  @override
+  String get paywallPurchased =>
+      'Vous êtes premium. Profitez de chaque session.';
+
+  @override
+  String get paywallRestored => 'Achats restaurés.';
+
+  @override
+  String get aiGoPremium => 'Passer premium';
+
+  @override
+  String get gamesUpgrade => 'Passer à Premium';
+
+  @override
+  String get paywallLifetime => 'À vie';
+
+  @override
+  String paywallPriceOnce(String price) {
+    return '$price une fois, vous couvre tous les deux';
+  }
+
+  @override
+  String paywallOff(int percent) {
+    return '-$percent %';
+  }
+
+  @override
+  String get paywallNewYearBanner =>
+      'Offre du Nouvel An : 50 % de réduction jusqu\'au 31 janvier 2027';
 }

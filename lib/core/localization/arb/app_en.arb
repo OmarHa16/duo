@@ -543,5 +543,75 @@
   "settingsTheme": "Theme",
   "themeSystem": "System",
   "themeLight": "Light",
-  "themeDark": "Dark"
+  "themeDark": "Dark",
+  "paywallTitle": "Duo Premium",
+  "paywallBody": "Unlimited AI sessions and every game, every day. One purchase covers you both.",
+  "paywallBenefitAi": "Unlimited AI Problem Fixer sessions",
+  "paywallBenefitGames": "All five games, every day, without watching ads",
+  "paywallBenefitBoth": "One purchase covers you and your partner",
+  "paywallMonthly": "Monthly",
+  "paywallYearly": "Yearly",
+  "paywallPriceMonth": "{price} / month",
+  "@paywallPriceMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPriceYear": "{price} / year",
+  "@paywallPriceYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallSave": "Save {percent}%",
+  "@paywallSave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPromoEnds": "Launch offer ends in {days}d {hours}h {minutes}m",
+  "@paywallPromoEnds": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPurchase": "Go premium",
+  "paywallRestore": "Restore purchases",
+  "paywallUnavailable": "Purchases aren't available right now. Please try again later.",
+  "paywallPurchased": "You're premium. Enjoy every session.",
+  "paywallRestored": "Purchases restored.",
+  "aiGoPremium": "Go premium",
+  "gamesUpgrade": "Upgrade to Premium",
+  "paywallLifetime": "Lifetime",
+  "paywallPriceOnce": "{price} once, covers you both",
+  "@paywallPriceOnce": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOff": "{percent}% off",
+  "@paywallOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallNewYearBanner": "New Year offer: 50% off until January 31, 2027"
 }

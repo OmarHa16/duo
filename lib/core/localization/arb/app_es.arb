@@ -344,5 +344,75 @@
   "settingsTheme": "Tema",
   "themeSystem": "Sistema",
   "themeLight": "Claro",
-  "themeDark": "Oscuro"
+  "themeDark": "Oscuro",
+  "paywallTitle": "Duo Premium",
+  "paywallBody": "Sesiones de IA ilimitadas y todos los juegos, todos los días. Una compra los cubre a los dos.",
+  "paywallBenefitAi": "Sesiones ilimitadas del Solucionador de problemas con IA",
+  "paywallBenefitGames": "Los cinco juegos, todos los días, sin ver anuncios",
+  "paywallBenefitBoth": "Una compra cubre a ti y a tu pareja",
+  "paywallMonthly": "Mensual",
+  "paywallYearly": "Anual",
+  "paywallPriceMonth": "{price} / mes",
+  "@paywallPriceMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPriceYear": "{price} / año",
+  "@paywallPriceYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallSave": "Ahorra {percent}%",
+  "@paywallSave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPromoEnds": "La oferta de lanzamiento termina en {days}d {hours}h {minutes}m",
+  "@paywallPromoEnds": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPurchase": "Hazte premium",
+  "paywallRestore": "Restaurar compras",
+  "paywallUnavailable": "Las compras no están disponibles ahora. Inténtalo más tarde.",
+  "paywallPurchased": "Ya eres premium. Disfruta cada sesión.",
+  "paywallRestored": "Compras restauradas.",
+  "aiGoPremium": "Hazte premium",
+  "gamesUpgrade": "Pasar a Premium",
+  "paywallLifetime": "Para siempre",
+  "paywallPriceOnce": "{price} una vez, os cubre a los dos",
+  "@paywallPriceOnce": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallOff": "{percent}% de descuento",
+  "@paywallOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallNewYearBanner": "Oferta de Año Nuevo: 50 % de descuento hasta el 31 de enero de 2027"
 }
